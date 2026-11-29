@@ -1,5 +1,7 @@
 # Roblox Survival Arena Game: Research & Prep Brief
 
+> **Update:** the game concept is now in `GAME_DESIGN.md` (Holds + capital + the Tithe). Sections 2–3 here are superseded; the technical and platform notes still apply.
+
 The goal is a Roblox **"survival games"** experience: a last-one-standing arena match with a lobby, a timed start, a central loot cache, scavenging, a shrinking or hostile arena, and a single winner. The dystopian-televised-contest *genre* is fair game. The specific franchise is not. Everything below is written so we build an **original** game that fits a well-established genre (Minecraft "Survival Games", Roblox "Survival Games", Fortnite/PUBG battle royales). It is not a reskin.
 
 ---
