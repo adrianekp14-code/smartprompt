@@ -1,0 +1,7 @@
+# Build outputs
+*.rbxl
+*.rbxlx
+*.rbxm
+sourcemap.json
+*.png
+__pycache__/
