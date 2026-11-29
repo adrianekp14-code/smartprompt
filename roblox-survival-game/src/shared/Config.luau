@@ -75,7 +75,7 @@ Config.Bots = {
 
 Config.World = {
 	-- Bump this when the map code changes so saved/pre-built copies are rebuilt.
-	BuildVersion = 3,
+	BuildVersion = 4,
 	-- Terrain is owned by the map code. Clear it before rebuilding.
 	ClearTerrainOnBuild = true,
 	-- Holds that get their full, hand-tuned build. Others get the shared kit until they are polished.

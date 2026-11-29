@@ -17,6 +17,7 @@ local Layout = require(Shared.Layout)
 
 local HoldKit = require(script.Parent.HoldKit)
 local Intake = require(script.Parent.Intake)
+local Prefab = require(script.Parent.Prefab)
 
 type Builder = (parent: Instance, hold: Holds.HoldInfo, origin: CFrame) -> Model
 
@@ -37,6 +38,7 @@ function RealmBuilder.Build(opts: Options?): Model
 	if existing then
 		existing:Destroy()
 	end
+	Prefab.Clear()
 	if Config.World.ClearTerrainOnBuild then
 		Workspace.Terrain:Clear()
 	end

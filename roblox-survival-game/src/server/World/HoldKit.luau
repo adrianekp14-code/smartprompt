@@ -300,7 +300,7 @@ function HoldKit.Pens(parent: Instance, cf: CFrame, halfWidth: number, front: nu
 	HoldKit.CrowdBarrier(m, pt(-halfWidth, front), pt(-halfWidth, back))
 	HoldKit.CrowdBarrier(m, pt(halfWidth, front), pt(halfWidth, back))
 	-- Standing marks: where every worker must stand during the Calling.
-	local markColor = Color3.fromRGB(150, 128, 64)
+	local markColor = Color3.fromRGB(118, 102, 60)
 	for _, s in { -1, 1 } do
 		local x0, x1 = aisle + 4, halfWidth - 3
 		local cols = math.floor((x1 - x0) / 5)
@@ -310,7 +310,7 @@ function HoldKit.Pens(parent: Instance, cf: CFrame, halfWidth: number, front: nu
 				Build.part(m, at(s * (x0 + c * 5), y + 0.02, front + 3 + r * 6), Vector3.new(1.6, 0.04, 1.6), {
 					Material = Enum.Material.SmoothPlastic,
 					Color = markColor,
-					Transparency = 0.35,
+					Transparency = 0.55,
 					CanCollide = false,
 					CastShadow = false,
 				})
@@ -329,7 +329,9 @@ end
 ------------------------------------------------------------------------
 -- The Calling stage
 
-function HoldKit.CallingStage(parent: Instance, cf: CFrame, hold: HoldInfo): Model
+-- backdrop = false leaves out the free-standing screen frame, banners and sun (use it when the
+-- stage stands in front of the Hold Authority hall, which carries the screen itself).
+function HoldKit.CallingStage(parent: Instance, cf: CFrame, hold: HoldInfo, backdrop: boolean?): Model
 	local pal = Build.palette()
 	local m = Build.model(parent, "CallingStage")
 	local at = Build.frame(cf)
@@ -351,8 +353,9 @@ function HoldKit.CallingStage(parent: Instance, cf: CFrame, hold: HoldInfo): Mod
 		CastShadow = false,
 	})
 
-	-- Screen and frame
 	local sz = -D + 1
+	if backdrop ~= false then
+	-- Screen and frame
 	for _, s in { -1, 1 } do
 		Build.part(m, at(s * 24, H + 17, sz - 0.5), Vector3.new(2, 34, 2), { swatch = pal.darkMetal })
 		Build.part(m, at(s * 24, H + 2, sz - 2.5), Vector3.new(2, 4, 4), { swatch = pal.concrete })
@@ -398,6 +401,8 @@ function HoldKit.CallingStage(parent: Instance, cf: CFrame, hold: HoldInfo): Mod
 		local a = math.rad(i * 30)
 		local ray = sunCf * CFrame.Angles(0, 0, a) * CFrame.new(0, 5.3, 0)
 		Build.part(m, ray, Vector3.new(0.6, 3, 0.4), { Material = Enum.Material.Metal, Color = dim(pal.capitalGold, 0.8), CastShadow = false })
+	end
+
 	end
 
 	-- The Calling Urns: one for boys, one for girls.
@@ -462,7 +467,7 @@ function HoldKit.CallingStage(parent: Instance, cf: CFrame, hold: HoldInfo): Mod
 	heraldPoint.Parent = pad
 
 	-- Capital banners
-	for _, s in { -1, 1 } do
+	for _, s in (if backdrop ~= false then { -1, 1 } else {}) :: { number } do
 		local pole = at(s * 31, 0, -D + 2)
 		Build.vcyl(m, pole * CFrame.new(0, 18, 0), 36, 0.7, { swatch = pal.darkMetal })
 		Build.ball(m, pole * CFrame.new(0, 36.4, 0), 1.2, { Material = Enum.Material.Metal, Color = dim(pal.capitalGold, 0.8) })
@@ -512,8 +517,8 @@ function HoldKit.CallingStage(parent: Instance, cf: CFrame, hold: HoldInfo): Mod
 	end
 
 	-- PA speakers on the frame
-	HoldKit.Speaker(m, at(-27.5, 0, -D + 3), 26)
-	HoldKit.Speaker(m, at(27.5, 0, -D + 3), 26)
+	HoldKit.Speaker(m, at(-27.5, 0, -D + 3), if backdrop ~= false then 26 else 16)
+	HoldKit.Speaker(m, at(27.5, 0, -D + 3), if backdrop ~= false then 26 else 16)
 
 	-- Hold name plate on the stage front
 	local nameplate = Build.part(m, at(-18, H / 2, 0.45), Vector3.new(14, 2.6, 0.1), {
@@ -1157,21 +1162,54 @@ function HoldKit.NoticeBoard(parent: Instance, cf: CFrame, hold: HoldInfo): Mode
 end
 
 ------------------------------------------------------------------------
+-- Victors' plinth (empty until the Hold has a Victor)
+
+function HoldKit.VictorsPlinth(parent: Instance, cf: CFrame, hold: HoldInfo)
+	local pal = Build.palette()
+	local m = Build.model(parent, "VictorsPlinth", Enum.ModelStreamingMode.Atomic)
+	local at = Build.frame(cf)
+	Build.part(m, at(0, 0.6, 0), Vector3.new(8, 1.2, 8), { swatch = pal.concrete })
+	Build.part(m, at(0, 2.6, 0), Vector3.new(5, 2.8, 5), { Material = Enum.Material.Marble, Color = Color3.fromRGB(150, 146, 140) })
+	Build.part(m, at(0, 4.2, 0), Vector3.new(5.6, 0.4, 5.6), { Material = Enum.Material.Marble, Color = Color3.fromRGB(130, 126, 120) })
+	local plaque = Build.part(m, at(0, 2.6, 2.52), Vector3.new(4, 1.8, 0.05), {
+		Material = Enum.Material.Metal,
+		Color = Color3.fromRGB(110, 92, 60),
+		CanCollide = false,
+	})
+	Build.sign(plaque, FRONT, "VICTORS OF " .. hold.name:upper() .. "\n— none yet —", {
+		TextColor3 = Color3.fromRGB(40, 32, 22),
+		Font = Enum.Font.Garamond,
+		Name = "Text",
+	})
+	Build.tag(m, "VictorPlinth")
+	m:SetAttribute("Hold", hold.id)
+end
+
+------------------------------------------------------------------------
 -- Ground + rim hills shared by every Hold. Returns nothing; writes to Terrain.
 
-function HoldKit.Ground(origin: CFrame, hold: HoldInfo, opts: { size: number?, rimRadius: number?, rimHeight: number? }?)
+export type GroundOptions = {
+	size: number?,
+	rimRadius: number?,
+	rimHeight: number?,
+	ground: Enum.Material?,
+	patch: Enum.Material?,
+	rim: { Enum.Material }?,
+}
+
+function HoldKit.Ground(origin: CFrame, hold: HoldInfo, opts: GroundOptions?)
 	local pal = Build.palette()
-	local o: { size: number?, rimRadius: number?, rimHeight: number? } = opts or {}
+	local o: GroundOptions = opts or {}
 	local size = o.size or 1000
 	local at = Build.frame(origin)
-	Build.terrainBlock(at(0, -30, 0), Vector3.new(size, 60, size), pal.ground)
+	Build.terrainBlock(at(0, -30, 0), Vector3.new(size, 60, size), o.ground or pal.ground)
 	local rng = Random.new(hold.index * 101)
 	-- Patches of slate and mud so the ground isn't flat colour
 	for _ = 1, 26 do
 		local x = rng:NextNumber(-size / 2.4, size / 2.4)
 		local z = rng:NextNumber(-size / 2.4, size / 2.4)
 		local w = rng:NextNumber(20, 60)
-		Build.paint(at(x, 0, z, rng:NextNumber(0, 90)), Vector3.new(w, 4, w * rng:NextNumber(0.5, 1)), if rng:NextNumber() < 0.5 then pal.groundAlt else pal.path)
+		Build.paint(at(x, 0, z, rng:NextNumber(0, 90)), Vector3.new(w, 4, w * rng:NextNumber(0.5, 1)), if rng:NextNumber() < 0.5 then (o.patch or pal.groundAlt) else pal.path)
 	end
 	-- Rim hills so the Hold feels enclosed (and nobody walks into the void).
 	local rimR = o.rimRadius or 440
@@ -1181,7 +1219,8 @@ function HoldKit.Ground(origin: CFrame, hold: HoldInfo, opts: { size: number?, r
 		local r = rimR + rng:NextNumber(-20, 30)
 		local radius = rng:NextNumber(55, 90)
 		local center = at(math.sin(a) * r, rimH * rng:NextNumber(0.2, 0.7) - radius * 0.35, math.cos(a) * r).Position
-		Build.terrainBall(center, radius, if rng:NextNumber() < 0.6 then pal.rock else pal.groundAlt)
+		local rim = o.rim or { pal.rock, pal.rock, pal.groundAlt }
+		Build.terrainBall(center, radius, rim[rng:NextInteger(1, #rim)])
 	end
 end
 
@@ -1189,27 +1228,14 @@ end
 -- Default layout for a Hold that hasn't had its polish pass yet.
 
 function HoldKit.BuildDefault(parent: Instance, hold: HoldInfo, origin: CFrame): Model
+	-- Required lazily: Town depends on HoldKit.
+	local Town = (require :: any)(script.Parent.Town)
 	local m = Build.model(parent, hold.id)
 	local at = Build.frame(origin)
 	HoldKit.Ground(origin, hold)
-	Build.paint(at(0, 0, 130), Vector3.new(20, 4, 160), Build.palette().path)
-	HoldKit.Square(m, at(0, 0, 0), 140, 104)
-	HoldKit.CallingStage(m, at(0, 0.8, -22), hold)
-	HoldKit.Pens(m, at(0, 0, 0), 52, -12, 40, 4)
-	HoldKit.PactStone(m, at(60, 0.8, 44, -126), hold)
-	HoldKit.RationDepot(m, at(-96, 0, -6, 90), hold)
-	HoldKit.ViewingScreen(m, at(84, 0, -10, -90), hold)
-	HoldKit.NoticeBoard(m, at(62, 0.8, -44, -110), hold)
-	for i, z in { -36, -12, 12, 36 } do
-		HoldKit.Lamp(m, at(-66, 0.8, z, 90), i == 2)
-		HoldKit.Lamp(m, at(66, 0.8, z, -90), false)
-	end
-	for i, z in { 82, 128 } do
-		HoldKit.Bunkhouse(m, at(-26, 0, z, 90), hold, i * 2 - 1, hold.index * 50 + i)
-		HoldKit.Bunkhouse(m, at(26, 0, z, -90), hold, i * 2, hold.index * 50 + i + 10)
-	end
-	HoldKit.Station(m, at(0, 0, 200), hold, 200)
-	HoldKit.FireBarrel(m, at(-50, 0.8, 48))
+	Town.Build(m, at, hold)
+	HoldKit.Checkpoint(m, at(0, 0, 210), 12)
+	HoldKit.Station(m, at(0, 0, 240), hold, 200)
 	-- Marker for the Hold's industry until its polish pass.
 	local marker = Build.part(m, at(0, 6, -120), Vector3.new(30, 8, 1), { Color = Color3.fromRGB(30, 30, 30) })
 	Build.sign(marker, FRONT, ("%s WORKS\n(%s) · UNDER CONSTRUCTION"):format(hold.name:upper(), hold.industry:upper()), {

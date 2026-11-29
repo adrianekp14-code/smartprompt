@@ -223,6 +223,9 @@ def main() -> int:
     ap.add_argument("--out", default=None)
     ap.add_argument("--half", type=float, default=520, help="half-width of the render in studs")
     ap.add_argument("--ppu", type=float, default=1.6, help="pixels per stud")
+    ap.add_argument("--shots", default=None, help="directory to write 3D preview shots into")
+    ap.add_argument("--only-shot", default=None, help="render just this shot name")
+    ap.add_argument("--width", type=int, default=1280)
     args = ap.parse_args()
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -239,7 +242,7 @@ def main() -> int:
 
     failed = False
     for line in lines:
-        if not line.startswith(("P|", "T|")):
+        if not line.startswith(("P|", "T|", "L|")):
             print(line)
             if line.startswith("WARN") and "failed" in line:
                 failed = True
@@ -253,6 +256,19 @@ def main() -> int:
     if args.out:
         render(lines, args.hold, args.out, args.half, args.ppu)
         print("Rendered", args.out)
+    if args.shots:
+        sys.path.insert(0, HERE)
+        from render3d import load_scene, render as render_shot
+        from shots import SHOTS, DEFAULT
+        os.makedirs(args.shots, exist_ok=True)
+        scene = load_scene(lines, args.hold)
+        print(f"Scene: {len(scene.T)} triangles, {len(scene.lights)} lights")
+        for name, (pos, target, fov) in SHOTS.get(args.hold, DEFAULT).items():
+            if args.only_shot and name != args.only_shot:
+                continue
+            out = os.path.join(args.shots, f"{args.hold.lower()}_{name}.png")
+            render_shot(scene, pos, target, out, W=args.width, H=args.width * 9 // 16, fov=fov)
+            print("Rendered", out)
     if failed:
         print("mapcheck: a builder raised an error (see WARN above)", file=sys.stderr)
         return 1

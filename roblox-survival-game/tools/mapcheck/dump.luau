@@ -26,6 +26,10 @@ for _, holdModel in holdsFolder:GetChildren() do
 			local c = d.Color or M.Color3.new(0.6, 0.6, 0.6)
 			print(table.concat({ "P", id, d.ClassName, tostring(d.Shape or "Block"), vec(cf.Position), vec(ax), vec(ay), vec(az),
 				fmt(c.R), fmt(c.G), fmt(c.B), fmt(d.Transparency or 0), tostring(d.Material) }, "|"))
+		elseif d:IsA("Light") and d.Parent and d.Parent:IsA("BasePart") then
+			local pos = inv * d.Parent.CFrame.Position
+			local c = d.Color or M.Color3.new(1, 1, 1)
+			print(table.concat({ "L", id, d.ClassName, vec(pos), fmt(d.Range or 8), fmt(d.Brightness or 1), fmt(c.R), fmt(c.G), fmt(c.B) }, "|"))
 		end
 	end
 end

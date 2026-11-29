@@ -182,6 +182,7 @@ local BASEPARTS = { Part = true, WedgePart = true, CornerWedgePart = true, Truss
 local LIGHTS = { PointLight = true, SpotLight = true, SurfaceLight = true }
 
 local Inst = {}
+local tags = {}
 local allInstances = {}
 M.All = allInstances
 
@@ -230,11 +231,70 @@ end
 function methods:WaitForChild(name) return self:FindFirstChild(name) end
 function methods:Destroy() self.Parent = nil end
 function methods:GetPivot()
-	local pp = rawget(self, "__props").PrimaryPart
+	local props = rawget(self, "__props")
+	if props.CFrame then return props.CFrame end
+	if props.WorldPivot then return props.WorldPivot end
+	local pp = props.PrimaryPart
 	if pp then return pp.CFrame end
 	return CFrame.new(0, 0, 0)
 end
-function methods:PivotTo(cf) end
+function methods:PivotTo(cf)
+	local delta = cf * self:GetPivot():Inverse()
+	local props = rawget(self, "__props")
+	if props.CFrame then
+		props.CFrame = cf
+	end
+	for _, d in self:GetDescendants() do
+		local p = rawget(d, "__props")
+		if p.CFrame and d:IsA("BasePart") then
+			p.CFrame = delta * p.CFrame
+		end
+	end
+	if props.WorldPivot then
+		props.WorldPivot = cf
+	end
+end
+function methods:Clone()
+	local function copy(src)
+		local c = M.InstanceNew(rawget(src, "__class"))
+		local props = rawget(c, "__props")
+		for k, v in rawget(src, "__props") do
+			if k ~= "Parent" then props[k] = v end
+		end
+		for k, v in rawget(src, "__attrs") do
+			rawget(c, "__attrs")[k] = v
+			if type(k) == "string" and k:sub(1, 6) == "__tag_" then
+				local tag = k:sub(7)
+				tags[tag] = (tags[tag] or 0) + 1
+			end
+		end
+		for k, v in src do
+			if type(k) == "string" and k:sub(1, 2) ~= "__" then rawset(c, k, v) end
+		end
+		for _, child in rawget(src, "__children") do
+			local cc = copy(child)
+			rawget(cc, "__props").Parent = c
+			table.insert(rawget(c, "__children"), cc)
+		end
+		return c
+	end
+	local map = {}
+	local function walk(a, b)
+		map[a] = b
+		local ka, kb = rawget(a, "__children"), rawget(b, "__children")
+		for i = 1, #ka do walk(ka[i], kb[i]) end
+	end
+	local c = copy(self)
+	walk(self, c)
+	for old, new in map do
+		local p = rawget(new, "__props")
+		if p.PrimaryPart and map[p.PrimaryPart] then p.PrimaryPart = map[p.PrimaryPart] end
+		for _, k in { "Part0", "Part1" } do
+			if p[k] and map[p[k]] then p[k] = map[p[k]] end
+		end
+	end
+	return c
+end
 function methods:GetPropertyChangedSignal() return { Connect = function() end } end
 
 Inst.__index = function(self, k)
@@ -307,7 +367,6 @@ local services = {
 	Lighting = service("Lighting"),
 }
 local collection = service("CollectionService")
-local tags = {}
 M.Tags = tags
 rawset(collection, "AddTag", function(_, inst, tag)
 	tags[tag] = (tags[tag] or 0) + 1

@@ -314,7 +314,7 @@ end
 
 local function spawnTarget(profile: DataService.Profile): CFrame
 	if profile.registered and Holds.IsValid(profile.hold) then
-		local jitter = CFrame.new((math.random() - 0.5) * 28, 0, (math.random() - 0.5) * 3)
+		local jitter = CFrame.new((math.random() - 0.5) * 30, 0, (math.random() - 0.5) * 3)
 		return Layout.HoldSpawn(profile.hold) * jitter
 	end
 	return intakeSpawn()

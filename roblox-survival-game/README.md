@@ -72,7 +72,11 @@ src/server/  -> ServerScriptService.Server
   Services/CallingService    the 20-minute Calling cycle (timer, phases, eligibility, entries, draw)
   Calling/Draw               pure draw rules: 2 boys + 2 girls, gender backups, fair cap, bots
   World/Build                construction helpers (parts, terrain, lights, signs, particles)
-  World/HoldKit              shared Hold set pieces (square, Calling stage, Pact Stone, bunkhouses, station...)
+  World/Prefab               build-once / clone-many templates, recoloured per Hold (Role = Accent/Window/Sign)
+  World/Arch                 the architecture kit: window, entrance, shopfront, balcony, roof kit ->
+                             tenement, barracks, Hold Authority hall, street lamp, bench, roads, sidewalks
+  World/Town                 the planned town centre every Hold shares (hall, square, tenements, avenue, barracks)
+  World/HoldKit              shared Hold set pieces (Calling stage, pens, Pact Stone, Viewing screen, station...)
   World/Holds/Ironvale       Hold I, fully built
   World/Intake               the registry room for new players
   World/RealmBuilder         builds Workspace.Realm
@@ -81,7 +85,7 @@ src/client/  -> StarterPlayerScripts.Client
   Controllers/HudController       Hold badge, Calling countdown, announcements
   Controllers/AmbienceController  flickering lights, beacons, spinning wheels, searchlights, screens, Hold atmosphere tint
 tests/Draw.spec.luau      draw-rule tests (run: luau tests/Draw.spec.luau)
-tools/mapcheck/           runs the map builders outside Roblox and renders a top-down PNG of a Hold
+tools/mapcheck/           runs the map builders outside Roblox; top-down PNG + 3D preview shots (render3d.py)
 ```
 
 ## 4. Rules we follow
@@ -97,3 +101,15 @@ luau tests/Draw.spec.luau
 ```bash
 python3 tools/mapcheck/mapcheck.py --luau luau --hold Ironvale --out ironvale.png
 ```
+```bash
+python3 tools/mapcheck/mapcheck.py --luau luau --hold Ironvale --shots previews
+```
+The second command renders the camera shots in `tools/mapcheck/shots.py` (sun and shadows, lamps, fog) so builds can be judged without Studio. It's an approximation: signs and particles aren't drawn.
+
+## 6. How the architecture works
+Every Hold was "built from the same ministry plan", so buildings are **prefabs**: each archetype is built once as a template, and every placement is a clone. After cloning, parts tagged with a `Role` attribute are varied per copy:
+- `Accent` takes the Hold's colour (doors, awnings, shutters)
+- `Window` is lit or dark (seeded)
+- `Sign` gets its text (shop names, block numbers)
+
+Change `Arch.luau` once and every tenement in every Hold updates. The palette is `Arch.Palette`.

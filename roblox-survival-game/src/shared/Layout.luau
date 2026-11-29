@@ -30,7 +30,7 @@ end
 
 -- Where players of this Hold appear (in the square, facing the Calling stage).
 function Layout.HoldSpawn(holdId: string): CFrame
-	return Layout.HoldOrigin(holdId) * CFrame.new(0, 4, 47)
+	return Layout.HoldOrigin(holdId) * CFrame.new(0, 4, 40)
 end
 
 -- Rough radius of a Hold's built area, for "which Hold am I in" checks.

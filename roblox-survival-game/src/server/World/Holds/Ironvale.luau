@@ -21,6 +21,8 @@
 
 local Build = require(script.Parent.Parent.Build)
 local HoldKit = require(script.Parent.Parent.HoldKit)
+local Town = require(script.Parent.Parent.Town)
+local Arch = require(script.Parent.Parent.Arch)
 local Holds = require(game:GetService("ReplicatedStorage").Shared.Holds)
 
 type HoldInfo = Holds.HoldInfo
@@ -42,7 +44,13 @@ local function terrain(origin: CFrame, hold: HoldInfo)
 	local at = Build.frame(origin)
 	local rng = Random.new(1001)
 
-	HoldKit.Ground(origin, hold, { rimRadius = 410, rimHeight = 100 })
+	HoldKit.Ground(origin, hold, {
+		rimRadius = 410,
+		rimHeight = 100,
+		ground = Enum.Material.Ground,
+		patch = Enum.Material.Slate,
+		rim = { Enum.Material.Basalt, pal.rock, Enum.Material.Slate },
+	})
 
 	-- The quarried cliff: a hard vertical face where the adit is cut, roughened above.
 	Build.terrainBlock(at(0, 50, -262), Vector3.new(300, 100, 132), pal.rock)
@@ -439,32 +447,43 @@ local function tippleAndConveyor(parent: Instance, at: At, smelterIntake: Vector
 			CastShadow = false,
 		})
 	end
-	-- Conveyor gallery up to the smelter
+	-- Enclosed conveyor gallery up to the smelter, on steel trestles
+	local AP = Arch.Palette
 	local a = at(cx + 6, 21, cz).Position
 	local b = smelterIntake
 	local length = (b - a).Magnitude
 	local look = CFrame.lookAt((a + b) / 2, b)
-	Build.part(m, look, Vector3.new(4, 0.5, length), { Material = Enum.Material.Rubber, Color = Color3.fromRGB(30, 30, 30) })
-	for _, x in { -2.3, 2.3 } do
-		Build.part(m, look * CFrame.new(x, 0.9, 0), Vector3.new(0.3, 1.6, length), { swatch = pal.rust, CastShadow = false })
-	end
-	Build.part(m, look * CFrame.new(0, 4, 0), Vector3.new(5.4, 0.3, length), { swatch = pal.rust })
-	for d = -length / 2 + 4, length / 2 - 4, 8 do
-		local p = (look * CFrame.new(0, 0, d)).Position
-		for _, x in { -2.3, 2.3 } do
-			Build.strut(m, (look * CFrame.new(x, 0.9, d)).Position, (look * CFrame.new(x, 4, d)).Position, 0.25, { swatch = pal.darkMetal, CastShadow = false })
+	Build.part(m, look * CFrame.new(0, 2, 0), Vector3.new(5, 4.4, length), AP.rust)
+	Build.part(m, look * CFrame.new(0, 4.35, 0), Vector3.new(5.8, 0.4, length + 0.6), AP.metal)
+	Build.part(m, look * CFrame.new(0, -0.35, 0), Vector3.new(5.6, 0.5, length), AP.metal)
+	-- Grimy windows along both sides, a few lit by work lamps
+	local n = math.floor(length / 6)
+	for i = 0, n - 1 do
+		local d = -length / 2 + 3 + i * 6
+		for _, sx in { -1, 1 } do
+			Build.part(m, look * CFrame.new(sx * 2.53, 2.6, d), Vector3.new(0.1, 1.2, 3.2), {
+				Material = if i % 4 == 1 then Enum.Material.Neon else Enum.Material.Glass,
+				Color = if i % 4 == 1 then Color3.fromRGB(110, 76, 44) else Color3.fromRGB(30, 30, 32),
+				CastShadow = false,
+			})
 		end
-		if math.floor(d / 8) % 2 == 0 then
-			Build.ball(m, CFrame.new(p) * CFrame.new(0, 0.9, 0), 1, { Material = Enum.Material.Basalt, Color = Color3.fromRGB(58, 50, 46), CastShadow = false })
-		end
+		Build.part(m, look * CFrame.new(0, 2, d + 3), Vector3.new(5.3, 4.6, 0.4), { Material = AP.metal.Material, Color = AP.metal.Color, CastShadow = false })
 	end
-	-- Support trestles every ~24 studs
-	for d = -length / 2 + 16, length / 2 - 10, 24 do
-		local p = (look * CFrame.new(0, 0, d)).Position
-		local ground = Vector3.new(p.X, at(0, 0, 0).Position.Y, p.Z)
-		for _, off in { -2, 2 } do
-			local side = look.RightVector * off
-			Build.strut(m, ground + side, p + side - Vector3.new(0, 0.3, 0), 0.8, { swatch = pal.darkMetal })
+	-- Trestles every ~22 studs
+	local groundY = at(0, 0, 0).Position.Y
+	for d = -length / 2 + 14, length / 2 - 10, 22 do
+		local p = (look * CFrame.new(0, -0.6, d)).Position
+		local h = p.Y - groundY
+		local base = CFrame.new(p.X, groundY, p.Z) * (look - look.Position)
+		for _, sx in { -2.4, 2.4 } do
+			Build.part(m, base * CFrame.new(sx, h / 2, 0) * CFrame.Angles(0, 0, 0), Vector3.new(0.8, h, 0.8), AP.metal)
+			Build.part(m, base * CFrame.new(sx, 0.6, 0), Vector3.new(1.8, 1.2, 1.8), AP.concreteDark)
+		end
+		for k = 0, math.floor(h / 6) - 1 do
+			local y0, y1 = 1.5 + k * 6, 1.5 + (k + 1) * 6
+			if y1 < h then
+				Build.strut(m, (base * CFrame.new(-2.4, y0, 0)).Position, (base * CFrame.new(2.4, y1, 0)).Position, 0.25, { Material = AP.metal.Material, Color = AP.metal.Color, CastShadow = false })
+			end
 		end
 	end
 end
@@ -518,27 +537,64 @@ local function smelter(parent: Instance, cf: CFrame, hold: HoldInfo): Vector3
 	local m = Build.model(parent, "Smelter")
 	local at = Build.frame(cf)
 	local L, D, H = 60, 34, 24 -- L along local X, front (+Z) faces the mine yard
-	local wall = { swatch = pal.rust }
-	Build.part(m, at(0, 0.5, 0), Vector3.new(L + 2, 1, D + 2), { swatch = pal.concrete })
-	Build.part(m, at(0, H / 2 + 1, -D / 2), Vector3.new(L, H, 1), wall)
-	Build.part(m, at(-L / 2, H / 2 + 1, 0), Vector3.new(1, H, D), wall)
-	Build.part(m, at(L / 2, H / 2 + 1, 0), Vector3.new(1, H, D), wall)
-	-- Front wall with a big furnace bay
-	Build.part(m, at(-20, H / 2 + 1, D / 2), Vector3.new(20, H, 1), wall)
-	Build.part(m, at(20, H / 2 + 1, D / 2), Vector3.new(20, H, 1), wall)
-	Build.part(m, at(0, H - 2, D / 2), Vector3.new(20, 6, 1), wall)
-	for x = -L / 2 + 1.5, L / 2 - 1.5, 3 do
-		if math.abs(x) > 10.5 then
-			Build.part(m, at(x, H / 2 + 1, D / 2 + 0.55), Vector3.new(0.3, H, 0.15), { swatch = pal.rust, CastShadow = false })
+	local AP = Arch.Palette
+	local LOW = 10 -- brick lower walls, corrugated above
+	Build.part(m, at(0, 0.6, 0), Vector3.new(L + 2, 1.2, D + 2), AP.concreteDark)
+	-- Lower brick walls (front has the furnace bay, 20 wide)
+	Build.part(m, at(0, 1.2 + LOW / 2, -D / 2), Vector3.new(L, LOW, 1), AP.brick)
+	Build.part(m, at(-L / 2, 1.2 + LOW / 2, 0), Vector3.new(1, LOW, D), AP.brick)
+	Build.part(m, at(L / 2, 1.2 + LOW / 2, 0), Vector3.new(1, LOW, D), AP.brick)
+	Build.part(m, at(-20, 1.2 + LOW / 2, D / 2), Vector3.new(20, LOW, 1), AP.brick)
+	Build.part(m, at(20, 1.2 + LOW / 2, D / 2), Vector3.new(20, LOW, 1), AP.brick)
+	-- Upper corrugated walls
+	local up = H - LOW
+	local wallY = 1.2 + LOW + up / 2
+	Build.part(m, at(0, wallY, -D / 2), Vector3.new(L, up, 1), AP.rust)
+	Build.part(m, at(-L / 2, wallY, 0), Vector3.new(1, up, D), AP.rust)
+	Build.part(m, at(L / 2, wallY, 0), Vector3.new(1, up, D), AP.rust)
+	Build.part(m, at(-20, wallY, D / 2), Vector3.new(20, up, 1), AP.rust)
+	Build.part(m, at(20, wallY, D / 2), Vector3.new(20, up, 1), AP.rust)
+	Build.part(m, at(0, 1.2 + LOW + 4 + (up - 4) / 2, D / 2), Vector3.new(20, up - 4, 1), AP.rust)
+	for x = -L / 2 + 1.25, L / 2 - 1.25, 1.25 do
+		Build.part(m, at(x, wallY, D / 2 + 0.55), Vector3.new(0.3, up, 0.15), { Material = AP.rust.Material, Color = AP.rust.Color, CastShadow = false })
+	end
+	-- Concrete frame: pilasters and a ring beam where brick meets iron
+	for x = -L / 2, L / 2, 10 do
+		Build.part(m, at(x, 1.2 + H / 2, D / 2 + 0.4), Vector3.new(1.4, H, 1), AP.concrete)
+		Build.part(m, at(x, 1.2 + H / 2, -D / 2 - 0.4), Vector3.new(1.4, H, 1), AP.concrete)
+	end
+	for z = -D / 2, D / 2, D / 3 do
+		for _, sx in { -1, 1 } do
+			Build.part(m, at(sx * (L / 2 + 0.4), 1.2 + H / 2, z), Vector3.new(1, H, 1.4), AP.concrete)
 		end
 	end
-	-- Sawtooth roof: four bays, glazed north lights glowing faintly
+	Build.part(m, at(0, 1.2 + LOW, 0), Vector3.new(L + 1.2, 0.8, D + 1.2), AP.concrete)
+	Build.part(m, at(0, 1.2 + H + 0.4, 0), Vector3.new(L + 1.4, 0.8, D + 1.4), AP.concrete)
+	-- Clerestory: a band of high windows glowing with furnace light
+	local glow = { Material = Enum.Material.Neon, Color = dim(pal.fireGlow, 0.32), CastShadow = false, CanCollide = false }
+	for x = -L / 2 + 5, L / 2 - 5, 10 do
+		if math.abs(x) > 10 then
+			Build.part(m, at(x, 1.2 + LOW + 6, D / 2 + 0.55), Vector3.new(7, 3, 0.1), glow)
+		end
+		Build.part(m, at(x, 1.2 + LOW + 6, -D / 2 - 0.55), Vector3.new(7, 3, 0.1), glow)
+	end
+	for z = -D / 2 + D / 6, D / 2, D / 3 do
+		for _, sx in { -1, 1 } do
+			Build.part(m, at(sx * (L / 2 + 0.55), 1.2 + LOW + 6, z), Vector3.new(0.1, 3, D / 3 - 3), glow)
+		end
+	end
+	-- Furnace bay frame
+	for _, sx in { -1, 1 } do
+		Build.part(m, at(sx * 10.4, 1.2 + 9, D / 2 + 0.6), Vector3.new(1.6, 18, 1.4), AP.concreteDark)
+	end
+	Build.part(m, at(0, 1.2 + 18.4, D / 2 + 0.6), Vector3.new(22.4, 1.6, 1.4), AP.concreteDark)
+	-- Roof: sawtooth bays with glazed north lights, plus a ridge monitor venting heat
 	for i = 0, 3 do
 		local x = -L / 2 + L / 8 + i * L / 4
-		Build.wedge(m, at(x, H + 1 + 3, 0, 90), Vector3.new(D + 1, 6, L / 4), { swatch = pal.darkMetal })
-		Build.part(m, at(x + L / 8 - 0.2, H + 4, 0), Vector3.new(0.3, 5.6, D), {
+		Build.wedge(m, at(x, H + 1.2 + 3.8, 0, 90), Vector3.new(D + 1, 6, L / 4), AP.roof)
+		Build.part(m, at(x + L / 8 - 0.2, H + 1.2 + 3.8, 0), Vector3.new(0.3, 5.6, D), {
 			Material = Enum.Material.Neon,
-			Color = dim(pal.fireGlow, 0.35),
+			Color = dim(pal.fireGlow, 0.28),
 			Transparency = 0.3,
 			CanCollide = false,
 			CastShadow = false,
@@ -595,27 +651,6 @@ end
 
 ------------------------------------------------------------------------
 -- Town details
-
-local function victorsPlinth(parent: Instance, cf: CFrame, hold: HoldInfo)
-	local pal = Build.palette()
-	local m = Build.model(parent, "VictorsPlinth", Enum.ModelStreamingMode.Atomic)
-	local at = Build.frame(cf)
-	Build.part(m, at(0, 0.6, 0), Vector3.new(8, 1.2, 8), { swatch = pal.concrete })
-	Build.part(m, at(0, 2.6, 0), Vector3.new(5, 2.8, 5), { Material = Enum.Material.Marble, Color = Color3.fromRGB(150, 146, 140) })
-	Build.part(m, at(0, 4.2, 0), Vector3.new(5.6, 0.4, 5.6), { Material = Enum.Material.Marble, Color = Color3.fromRGB(130, 126, 120) })
-	local plaque = Build.part(m, at(0, 2.6, 2.52), Vector3.new(4, 1.8, 0.05), {
-		Material = Enum.Material.Metal,
-		Color = Color3.fromRGB(110, 92, 60),
-		CanCollide = false,
-	})
-	Build.sign(plaque, FRONT, "VICTORS OF " .. hold.name:upper() .. "\n— none yet —", {
-		TextColor3 = Color3.fromRGB(40, 32, 22),
-		Font = Enum.Font.Garamond,
-		Name = "Text",
-	})
-	Build.tag(m, "VictorPlinth")
-	m:SetAttribute("Hold", hold.id)
-end
 
 local function waterPump(parent: Instance, cf: CFrame)
 	local pal = Build.palette()
@@ -760,8 +795,8 @@ local function outskirts(parent: Instance, at: At, origin: CFrame)
 		Vector2.new(100, 110), Vector2.new(100, 150), Vector2.new(100, 190), Vector2.new(80, 222),
 	})
 	powerLine(m, at, {
-		Vector2.new(-110, -120), Vector2.new(-110, -80), Vector2.new(-118, -40), Vector2.new(-122, 70),
-		Vector2.new(-100, 110), Vector2.new(-100, 150), Vector2.new(-100, 190), Vector2.new(-80, 222),
+		Vector2.new(-96, -118), Vector2.new(-92, -78), Vector2.new(-92, -38), Vector2.new(-92, 2), Vector2.new(-92, 42),
+		Vector2.new(-96, 82), Vector2.new(-100, 122), Vector2.new(-100, 162), Vector2.new(-96, 200), Vector2.new(-80, 224),
 	})
 	-- Spoil heaps: centuries of waste rock.
 	for _, p in { { -196, -70, 30 }, { -210, 120, 34 }, { 190, 150, 30 }, { 214, 60, 24 } } do
@@ -771,7 +806,7 @@ local function outskirts(parent: Instance, at: At, origin: CFrame)
 	-- Dead trees, mostly beyond the fence where nobody bothered to cut them.
 	local spots = {
 		{ -270, -60 }, { -300, 40 }, { -280, 150 }, { -300, 250 }, { -170, 300 }, { -60, 320 }, { 60, 315 },
-		{ 160, 300 }, { 270, 240 }, { 290, 120 }, { 280, 10 }, { 262, -80 }, { -160, -10 }, { -150, 120 },
+		{ 160, 300 }, { 270, 240 }, { 290, 120 }, { 280, 10 }, { 262, -80 }, { -170, 60 }, { -150, 120 },
 		{ 150, 120 }, { 180, 20 },
 	}
 	for i, s in spots do
@@ -792,29 +827,8 @@ function Ironvale.Build(parent: Instance, hold: HoldInfo, origin: CFrame): Model
 
 	terrain(origin, hold)
 
-	-- The square and the Calling
-	HoldKit.Square(m, at(0, 0, 0), 140, 104)
-	HoldKit.CallingStage(m, at(0, 0.8, -22), hold)
-	HoldKit.Pens(m, at(0, 0, 0), 52, -12, 40, 4)
-	HoldKit.PactStone(m, at(60, 0.8, 44, -126), hold)
-	HoldKit.NoticeBoard(m, at(62, 0.8, -44, -110), hold)
-	victorsPlinth(m, at(-52, 0.8, 44, 140), hold)
-	HoldKit.RationDepot(m, at(-96, 0, -6, 90), hold)
-	HoldKit.ViewingScreen(m, at(84, 0, -10, -90), hold)
-	HoldKit.Watchtower(m, at(-88, 0, 66), 34)
-	HoldKit.Speaker(m, at(-70, 0.8, 52), 18)
-	HoldKit.Speaker(m, at(70, 0.8, -52), 18)
-	for i, z in { -40, -14, 12, 38 } do
-		HoldKit.Lamp(m, at(-66, 0.8, z, 90), i == 3)
-		HoldKit.Lamp(m, at(66, 0.8, z, -90), i == 1)
-	end
-	for _, x in { -40, -16, 16, 40 } do
-		HoldKit.Lamp(m, at(x, 0.8, 49, 180), false)
-	end
-	HoldKit.FireBarrel(m, at(-58, 0.8, -46))
-	HoldKit.FireBarrel(m, at(46, 0.8, 47))
-	HoldKit.Puddle(m, at(-24, 0.8, 30), 7, 4)
-	HoldKit.Puddle(m, at(34, 0.8, -30), 5, 3)
+	-- The planned town centre (shared by every Hold), in Ironvale's colours
+	Town.Build(m, at, hold)
 	ashfall(m, at(0, 70, 20))
 
 	-- The mine
@@ -825,13 +839,14 @@ function Ironvale.Build(parent: Instance, hold: HoldInfo, origin: CFrame): Model
 	oreCart(m, at(0, 0, -214), false)
 	headframe(m, at(-70, 0, -160), hold)
 	windingHouse(m, at(-132, 0, -160, 0))
-	shiftOffice(m, at(-40, 0, -86, 90), hold)
+	shiftOffice(m, at(-80, 0, -104, 90), hold)
 	timberStack(m, at(-34, 0, -122, 90), 1)
 	timberStack(m, at(-30, 0, -136, 80), 2)
 	HoldKit.FireBarrel(m, at(-16, 0, -104))
-	HoldKit.Lamp(m, at(-15, 0, -70, 90), true)
-	HoldKit.Lamp(m, at(15, 0, -100, -90), false)
-	HoldKit.Lamp(m, at(-15, 0, -140, 90), false)
+	Arch.Lamp(m, at(-13, 0, -96, 90), true)
+	Arch.Lamp(m, at(13, 0, -110, -90), false)
+	Arch.Lamp(m, at(-13, 0, -150, 90), false)
+	Arch.Lamp(m, at(-55, 0.25, -100, 90), false)
 	for i = 0, 3 do
 		HoldKit.Barrel(m, at(18 + i * 2.6, 0, -96))
 	end
@@ -843,32 +858,13 @@ function Ironvale.Build(parent: Instance, hold: HoldInfo, origin: CFrame): Model
 	tippleAndConveyor(m, at, intake)
 
 	-- The Pit
-	HoldKit.Pit(m, at(-152, 0, 24), hold)
+	HoldKit.Pit(m, at(-132, 0, -6), hold)
 
-	-- Bunkhouses along the station road (numbered B-01..B-10)
-	local n = 0
-	for _, z in { 82, 124, 166 } do
-		n += 1
-		HoldKit.Bunkhouse(m, at(-26, 0, z, 90), hold, n, 1000 + n)
-		n += 1
-		HoldKit.Bunkhouse(m, at(26, 0, z, -90), hold, n, 1000 + n)
-	end
-	for _, z in { 103, 145 } do
-		n += 1
-		HoldKit.Bunkhouse(m, at(-62, 0, z, 90), hold, n, 1000 + n)
-		n += 1
-		HoldKit.Bunkhouse(m, at(62, 0, z, -90), hold, n, 1000 + n)
-	end
-	waterPump(m, at(-13, 0, 104, 90))
-	HoldKit.FireBarrel(m, at(12, 0, 145))
-	for _, z in { 70, 110, 150, 190 } do
-		HoldKit.Lamp(m, at(-12, 0, z, 90), z == 150)
-	end
-	HoldKit.Poster(m, at(-26, 6, 63.6, 180), "CURFEW KEEPS YOU SAFE", "The night belongs to the Enforcers.")
-	HoldKit.Poster(m, at(26, 6, 63.6, 180), "REPORT IDLERS", "Idleness starves the Hold.")
+	waterPump(m, at(-40, 0, 167, 90))
+	HoldKit.FireBarrel(m, at(-40, 0, 140))
 
 	-- Checkpoint and station
-	HoldKit.Checkpoint(m, at(0, 0, 210), 22)
+	HoldKit.Checkpoint(m, at(0, 0, 210), 12)
 	HoldKit.Station(m, at(0, 0, 240), hold, 200)
 
 	outskirts(m, at, origin)
