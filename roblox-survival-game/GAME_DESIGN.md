@@ -11,7 +11,7 @@ You wake up as a worker in one of **12 poor Holds** that serve the future-rich c
 - **The Calling**: the selection ceremony.
 - **Champions**: the people picked.
 - **The Arena**: where the Tithe takes place. Each arena map has its own name.
-- **Aurelion**: the capital. *(The owner wrote "Aurelian"; pick one spelling before launch.)*
+- **Aurelion**: the capital.
 
 ### Same structure, our own world
 We keep the full structure (12 poor regions, a rich capital, a forced lottery, training, ceremonies, rising lifts into an arena, sponsors, victors). We change everything you can *see and say* (names, lore, jobs, art, arena rules) and add systems of our own: climbing into the capital, Hold standings, Pacts between friends, Edicts that change every match, and the Uprising.
@@ -260,7 +260,7 @@ This matters most, because most players are watching in any given Tithe.
 
 ---
 
-## 10. The Uprising (proposed, owner deciding)
+## 10. The Uprising (approved)
 
 A server-wide event that happens occasionally and breaks the routine.
 
@@ -295,7 +295,7 @@ A server-wide event that happens occasionally and breaks the routine.
 | Topic | Decision |
 |---|---|
 | Game name / name for the games | **The Tithe** |
-| Capital | **Aurelion** (spelling to confirm: Aurelion vs Aurelian) |
+| Capital | **Aurelion** |
 | Champions per Hold | **2 boys + 2 girls**, with backups (section 4) |
 | Bots | Use at launch for small player counts, phase out as the game grows |
 | Friends | Pacts: priority volunteering, Bound Fate charm, neighboring lifts |
@@ -307,4 +307,4 @@ A server-wide event that happens occasionally and breaks the routine.
 | Holds + capital | One shared place, kept the same except for seasonal themes |
 | Art | Dark dystopia. Capital = garish future-rich |
 | Capital player jobs | Later (NPCs at launch) |
-| Uprising | **Pending the owner's answer** |
+| Uprising | **Yes**, approved |
