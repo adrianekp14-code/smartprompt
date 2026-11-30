@@ -5,3 +5,4 @@
 sourcemap.json
 *.png
 __pycache__/
+!textures/*.png
