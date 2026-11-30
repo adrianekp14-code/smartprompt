@@ -366,7 +366,7 @@ SUN_DIR = np.array([-0.55, 0.42, 0.72])  # towards the sun (low, from the south-
 SUN_DIR = SUN_DIR / np.linalg.norm(SUN_DIR)
 
 
-def render(scene: Scene, pos, target, out_path, W=1280, H=720, fov=60, tint=(0.6, 0.45, 0.32), night=0.0):
+def render(scene: Scene, pos, target, out_path, W=1280, H=720, fov=60, tint=(0.6, 0.45, 0.32), night=0.0, fog_density=0.0042):
     pos = np.array(pos, float)
     r, u, f = look_basis(pos, target)
     focal = (H / 2) / math.tan(math.radians(fov) / 2)
@@ -453,7 +453,7 @@ def render(scene: Scene, pos, target, out_path, W=1280, H=720, fov=60, tint=(0.6
     # Fog (Atmosphere-ish), tinted towards the Hold's smog colour
     fog_col = srgb_to_lin(np.array([0.50, 0.47, 0.44]) * (1 - night * 0.8)) * 0.9 + srgb_to_lin(np.array(tint)) * 0.12
     dist = np.linalg.norm(world - pos, axis=-1)
-    fog = 1 - np.exp(-np.maximum(dist - 30, 0) * 0.0042)
+    fog = 1 - np.exp(-np.maximum(dist - 30, 0) * fog_density)
     color = color * (1 - fog[..., None]) + fog_col * fog[..., None]
 
     # Sky

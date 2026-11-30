@@ -17,6 +17,7 @@
 local Build = require(script.Parent.Build)
 local Arch = require(script.Parent.Arch)
 local HoldKit = require(script.Parent.HoldKit)
+local Library = require(script.Parent.Library)
 local Holds = require(game:GetService("ReplicatedStorage").Shared.Holds)
 
 type HoldInfo = Holds.HoldInfo
@@ -203,6 +204,8 @@ function Town.Build(m: Model, at: At, hold: HoldInfo)
 		Arch.Lamp(m, at(x, 0.85, 58.6, 180), false)
 	end
 
+	Town.Dress(m, at, hold)
+
 	-- Barracks south of the tenements
 	local b = 0
 	for _, z in { 148, 186 } do
@@ -211,6 +214,77 @@ function Town.Build(m: Model, at: At, hold: HoldInfo)
 			Arch.Barracks(m, at(s * 24, 0, z, if s < 0 then 90 else -90), accent, hold.index * 50 + b, ("B-%02d"):format(b))
 			b += 1
 			Arch.Barracks(m, at(s * 58, 0, z, if s < 0 then 90 else -90), accent, hold.index * 50 + b, ("B-%02d"):format(b))
+		end
+	end
+end
+
+-- Street dressing from the shared asset library: rubbish, weeds, bins, yard clutter, sick trees.
+-- Every Hold gets the same kinds of things in its own arrangement (seeded by the Hold).
+function Town.Dress(m: Model, at: At, hold: HoldInfo)
+	local d = Build.model(m, "Dressing")
+	local rng = Random.new(hold.index * 991 + 7)
+	local function pick(pool: { number }): number
+		return pool[rng:NextInteger(1, #pool)]
+	end
+	local rubbish = Library.Variants("Garbage", { type = "bags|cardboard|spilledbin|litter" })
+	local weeds = Library.Variants("Plant", { type = "grass|weeds" })
+	local bins = Library.Variants("Clutter", { type = "bin" })
+	local dumpsters = Library.Variants("Clutter", { type = "dumpster" })
+	local yard = Library.Variants("Clutter", { type = "drums|crates|pallets|barrow" })
+	local junk = Library.Variants("Garbage", { type = "tires|scrap|rubble|furniture|burn" })
+	local sick = Library.Variants("Tree", { mood = "dead|sickly|blighted" })
+	local yaw = function(): number
+		return rng:NextNumber(0, 360)
+	end
+
+	-- Alleys between the square's blocks: a dumpster and a rubbish heap in each
+	for _, s in { -1, 1 } do
+		Library.Place("Clutter", pick(dumpsters), d, at(s * 74, 0, 5, 90))
+		Library.Place("Garbage", pick(rubbish), d, at(s * 68.5, 0, 4.5, yaw()))
+	end
+
+	-- Weeds pushing up along the base of every frontage (on the sidewalk line)
+	for _, s in { -1, 1 } do
+		for z = -44, 42, 6 do
+			if rng:NextNumber() < 0.45 then
+				Library.Place("Plant", pick(weeds), d, at(s * 65.2, 0.85, z + rng:NextNumber(-2, 2), yaw()))
+			end
+		end
+		for x = 12, 64, 6 do
+			if rng:NextNumber() < 0.4 then
+				Library.Place("Plant", pick(weeds), d, at(s * x, 0.85, 61.4, yaw()))
+			end
+		end
+		for z = 76, 122, 6 do
+			if rng:NextNumber() < 0.4 then
+				Library.Place("Plant", pick(weeds), d, at(s * 9.4, 0.85, z, yaw()))
+			end
+		end
+	end
+
+	-- Bins and bags by doorways
+	for _, p in { { -64, -10 }, { 64, 14 }, { -64, 34 }, { 64, -40 } } do
+		Library.Place("Clutter", pick(bins), d, at(p[1], 0.85, p[2], yaw()))
+		if rng:NextNumber() < 0.6 then
+			Library.Place("Garbage", pick(rubbish), d, at(p[1], 0.85, p[2] + 3, yaw()))
+		end
+	end
+	for z = 80, 120, 14 do
+		local s = if rng:NextNumber() < 0.5 then -1 else 1
+		Library.Place("Garbage", pick(rubbish), d, at(s * 8.4, 0.85, z + rng:NextNumber(-3, 3), yaw()))
+	end
+
+	-- Barracks yards: drums, crates, pallets, junk and a few dying trees
+	for _, s in { -1, 1 } do
+		for _, z in { 140, 160, 178, 198 } do
+			Library.Place("Clutter", pick(yard), d, at(s * (41 + rng:NextNumber(-3, 3)), 0, z, yaw()))
+		end
+		for _, z in { 150, 188 } do
+			Library.Place("Garbage", pick(junk), d, at(s * (41 + rng:NextNumber(-4, 4)), 0, z + rng:NextNumber(-4, 4), yaw()))
+		end
+		Library.Place("Tree", pick(sick), d, at(s * 41, 0, 169, yaw()))
+		for _ = 1, 4 do
+			Library.Place("Plant", pick(weeds), d, at(s * (41 + rng:NextNumber(-6, 6)), 0, rng:NextNumber(132, 206), yaw()))
 		end
 	end
 end

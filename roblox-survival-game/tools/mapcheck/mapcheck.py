@@ -39,7 +39,7 @@ def module_name(filename: str) -> str:
     return name
 
 
-def bundle(textures: bool = False) -> str:
+def bundle(textures: bool = False, gallery: str | None = None) -> str:
     out: list[str] = []
     if textures:
         out.append("local _G = { __TEXTURE_PREVIEW = true }")
@@ -93,7 +93,11 @@ end
                 src = re.sub(r"^export type ", "type ", src, flags=re.M)
                 name = module_name(f)
                 out.append(f'do\n\tlocal inst = node({expr}, "{name}", "ModuleScript")\n\tloaders[inst] = function(script)\n{src}\n\tend\nend')
-    out.append(open(os.path.join(HERE, "dump.luau"), encoding="utf-8").read())
+    if gallery:
+        out.append(f'local __GALLERY_CATEGORY = "{gallery}"')
+        out.append(open(os.path.join(HERE, "gallery.luau"), encoding="utf-8").read())
+    else:
+        out.append(open(os.path.join(HERE, "dump.luau"), encoding="utf-8").read())
     return "\n".join(out)
 
 
@@ -218,6 +222,39 @@ def convex_hull(points):
     return lower[:-1] + upper[:-1]
 
 
+SPACING = {"Tree": 34, "Bush": 14, "Plant": 7, "Rock": 16, "Garbage": 12, "Clutter": 14}
+
+
+def gallery_shots(lines, args) -> int:
+    sys.path.insert(0, HERE)
+    from render3d import load_scene, render as render_shot, enable_textures
+    if args.textures:
+        enable_textures()
+    if not any(l.startswith("P|") for l in lines):
+        print("\n".join(lines[-20:]))
+        return 1
+    os.makedirs(args.shots or ".", exist_ok=True)
+    s = SPACING[args.gallery]
+    rows = range(5) if not args.rows else [int(r) for r in args.rows.split(",")]
+    for row in rows:
+        z = row * s
+        # keep only this row (and the ground slab) so other rows don't clutter the shot
+        def keep(l):
+            if not l.startswith("P|"):
+                return True
+            f = l.split("|")
+            pz = float(f[4].split(",")[2])
+            sx = abs(float(f[5].split(",")[0])) + abs(float(f[7].split(",")[0]))
+            return sx > s * 3 or (z - s / 2 <= pz < z + s / 2)
+        scene = load_scene([l for l in lines if keep(l)], "Gallery", terrain_half=0)
+        pos = (4.5 * s, s * 0.75, z - s * 4.2)
+        target = (4.5 * s, s * 0.2, z)
+        out = os.path.join(args.shots or ".", f"gallery_{args.gallery.lower()}_{row}.png")
+        render_shot(scene, pos, target, out, W=args.width, H=args.width * 9 // 16, fov=50, fog_density=0.0012)
+        print("Rendered", out)
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--luau", default=os.environ.get("LUAU", "luau"))
@@ -229,12 +266,14 @@ def main() -> int:
     ap.add_argument("--only-shot", default=None, help="render just this shot name")
     ap.add_argument("--width", type=int, default=1280)
     ap.add_argument("--textures", action="store_true", help="preview with the texture pack active")
+    ap.add_argument("--gallery", default=None, help="render the asset library showcase for a category")
+    ap.add_argument("--rows", default=None, help="comma list of gallery rows to render (0-based)")
     args = ap.parse_args()
 
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, "bundle.luau")
         with open(path, "w", encoding="utf-8") as fh:
-            fh.write(bundle(args.textures))
+            fh.write(bundle(args.textures, args.gallery))
         proc = subprocess.run([args.luau, path], capture_output=True, text=True)
     lines = proc.stdout.splitlines()
     if proc.returncode != 0 or "DONE" not in lines:
@@ -244,6 +283,8 @@ def main() -> int:
         return 1
 
     failed = False
+    if args.gallery:
+        return gallery_shots(lines, args)
     for line in lines:
         if not line.startswith(("P|", "T|", "L|")):
             print(line)

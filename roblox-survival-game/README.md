@@ -70,6 +70,31 @@ The map's grimy brick, stained concrete, corrugated iron, cobbles, asphalt and s
 
 Until the IDs are filled in, the map uses Roblox's built-in materials in the same colours.
 
+## 2c. The asset library (reuse everywhere)
+
+`World/Library` holds **300 reusable assets**: 50 variants each of Tree, Bush, Plant, Rock, Garbage and Clutter. Each variant is generated once and then cloned, so placing hundreds costs nothing extra to build. Use them in every Hold, the arena and the capital stages:
+
+```lua
+local Library = require(game.ServerScriptService.Server.World.Library)
+Library.Place("Tree", 12, workspace, CFrame.new(0, 0, 0))              -- one specific variant
+local deadTrees = Library.Variants("Tree", { mood = "dead|blighted" })  -- variants by tag
+Library.Scatter(workspace, "Plant", { center = CFrame.new(0, 0, 0), size = Vector2.new(80, 80), count = 40, seed = 3 })
+```
+
+To browse all 300 in Studio, run this in the Command Bar. It builds a labelled gallery at (0, 0, -6000):
+```lua
+require(game.ServerScriptService.Server.World.Library).Showcase()
+```
+
+| Category | Variants | Tags you can filter on |
+|---|---|---|
+| Tree | 1-10 pine, 11-20 broadleaf, 21-30 birch, 31-40 dead, 41-50 cypress (even = clipped) | `species`, `mood` (healthy, sickly, autumn, blighted, dead, manicured), `setting` |
+| Bush | 1-10 shrub, 11-20 hedge (odd clipped), 21-30 flowering, 31-40 bramble, 41-50 topiary | `type`, `mood`, `setting` (capital) |
+| Plant | cycles grass, weeds, fern, flowers, reeds, mushrooms, potted, succulent/cactus | `type`, `mood` (glowing...), `setting` (indoor, desert, wet, arena) |
+| Rock | 1-10 boulder, 11-20 slab, 21-30 cluster, 31-40 spire, 41-50 scree | `type`, `tone` (grey, dark, warm) |
+| Garbage | bags, cardboard, litter, tires, scrap, rubble, furniture, burn, bottles, spilledbin (5 each) | `type`, `mood` |
+| Clutter | dumpster, bin, drums, crates, pallets, sandbags, gas, barrow, cabinet, pipes (5 each) | `type`, `mood` |
+
 ## 3. Layout
 
 ```
@@ -95,6 +120,8 @@ src/server/  -> ServerScriptService.Server
                              tenement, barracks, Hold Authority hall, street lamp, bench, roads, sidewalks
   World/Town                 the planned town centre every Hold shares (hall, square, tenements, avenue, barracks)
   World/Materials            installs the texture pack as MaterialVariants + base-material overrides
+  World/Library              the reusable asset library API (Place, Variants, Scatter, Showcase)
+  World/Assets/*             generators: Trees, Bushes, Plants, Rocks, Garbage, Clutter (+ Kit helpers)
   World/HoldKit              shared Hold set pieces (Calling stage, pens, Pact Stone, Viewing screen, station...)
   World/Holds/Ironvale       Hold I, fully built
   World/Intake               the registry room for new players

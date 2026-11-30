@@ -133,6 +133,30 @@ local C3 = { __index = function(c, k)
 end }
 function Color3.new(r, g, b) return setmetatable({ r or 0, g or 0, b or 0 }, C3) end
 function Color3.fromRGB(r, g, b) return Color3.new((r or 0) / 255, (g or 0) / 255, (b or 0) / 255) end
+function Color3.ToHSV(c)
+	local r, g, b = c[1], c[2], c[3]
+	local mx, mn = math.max(r, g, b), math.min(r, g, b)
+	local d = mx - mn
+	local h = 0
+	if d > 0 then
+		if mx == r then h = ((g - b) / d) % 6
+		elseif mx == g then h = (b - r) / d + 2
+		else h = (r - g) / d + 4 end
+		h = h / 6
+	end
+	local s = if mx > 0 then d / mx else 0
+	return h, s, mx
+end
+function Color3.fromHSV(h, s, v)
+	local i = math.floor(h * 6) % 6
+	local f = h * 6 - math.floor(h * 6)
+	local p, q, t = v * (1 - s), v * (1 - f * s), v * (1 - (1 - f) * s)
+	local r, g, b
+	if i == 0 then r, g, b = v, t, p elseif i == 1 then r, g, b = q, v, p
+	elseif i == 2 then r, g, b = p, v, t elseif i == 3 then r, g, b = p, q, v
+	elseif i == 4 then r, g, b = t, p, v else r, g, b = v, p, q end
+	return Color3.new(r, g, b)
+end
 function Color3.Lerp(a, b, t) return Color3.new(a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t) end
 M.Color3 = Color3
 

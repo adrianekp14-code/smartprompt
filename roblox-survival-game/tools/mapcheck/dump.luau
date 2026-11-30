@@ -24,7 +24,12 @@ for _, holdModel in holdsFolder:GetChildren() do
 			local ay = cf.UpVector * (s.Y / 2)
 			local az = cf.LookVector * (-s.Z / 2)
 			local c = d.Color or M.Color3.new(0.6, 0.6, 0.6)
-			print(table.concat({ "P", id, d.ClassName, tostring(d.Shape or "Block"), vec(cf.Position), vec(ax), vec(ay), vec(az),
+			local shape = tostring(d.Shape or "Block")
+			local mesh = d:FindFirstChildOfClass("SpecialMesh")
+			if mesh and tostring(mesh.MeshType) == "MeshType.Sphere" then
+				shape = "Ball"
+			end
+			print(table.concat({ "P", id, d.ClassName, shape, vec(cf.Position), vec(ax), vec(ay), vec(az),
 				fmt(c.R), fmt(c.G), fmt(c.B), fmt(d.Transparency or 0), tostring(d.Material) }, "|"))
 		elseif d:IsA("Light") and d.Parent and d.Parent:IsA("BasePart") then
 			local pos = inv * d.Parent.CFrame.Position
