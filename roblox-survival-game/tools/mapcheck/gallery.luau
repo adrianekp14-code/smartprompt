@@ -10,7 +10,9 @@ for _, d in root:GetDescendants() do
 		local s = d.Size
 		local shape = tostring(d.Shape or "Block")
 		local mesh = d:FindFirstChildOfClass("SpecialMesh")
-		if mesh and tostring(mesh.MeshType) == "MeshType.Sphere" then
+		if mesh and tostring(mesh.MeshType) == "MeshType.Cylinder" then
+			shape = "Cylinder"
+		elseif mesh and tostring(mesh.MeshType) == "MeshType.Sphere" then
 			shape = "Ball"
 		end
 		local c = d.Color or M.Color3.new(0.64, 0.64, 0.65)

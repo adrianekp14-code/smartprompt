@@ -24,14 +24,15 @@ local GENERATORS: { [string]: Generator } = {
 	Rock = require(script.Parent.Assets.Rocks),
 	Garbage = require(script.Parent.Assets.Garbage),
 	Clutter = require(script.Parent.Assets.Clutter),
+	Citizen = require(script.Parent.Assets.Citizens),
 }
 
 local Library = {}
 
-Library.Categories = { "Tree", "Bush", "Plant", "Rock", "Garbage", "Clutter" }
+Library.Categories = { "Tree", "Bush", "Plant", "Rock", "Garbage", "Clutter", "Citizen" }
 
 -- Gallery spacing per category (studs between variants).
-local SPACING: { [string]: number } = { Tree = 34, Bush = 14, Plant = 7, Rock = 16, Garbage = 12, Clutter = 14 }
+local SPACING: { [string]: number } = { Tree = 34, Bush = 14, Plant = 7, Rock = 16, Garbage = 12, Clutter = 14, Citizen = 7 }
 
 local metaCache: { [string]: Meta } = {}
 

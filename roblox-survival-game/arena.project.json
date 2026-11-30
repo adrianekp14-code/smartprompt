@@ -1,0 +1,77 @@
+{
+  "name": "TheTithe-Arena",
+  "tree": {
+    "$className": "DataModel",
+
+    "ReplicatedStorage": {
+      "Shared": { "$path": "src/shared" }
+    },
+
+    "ServerScriptService": {
+      "Server": {
+        "$className": "Folder",
+        "World": { "$path": "src/server/World" },
+        "Util": { "$path": "src/server/Util" }
+      },
+      "Arena": { "$path": "src/arena" }
+    },
+
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": {
+          "$className": "Folder",
+          "Main": { "$path": "src/arenaclient/Main.client.luau" },
+          "StageController": { "$path": "src/arenaclient/StageController.luau" },
+          "Controllers": { "$path": "src/client/Controllers" },
+          "UI": { "$path": "src/client/UI" }
+        }
+      }
+    },
+
+    "Players": {
+      "$properties": { "CharacterAutoLoads": false, "RespawnTime": 4 }
+    },
+
+    "Workspace": {
+      "$properties": {
+        "StreamingEnabled": true,
+        "StreamingMinRadius": 128,
+        "StreamingTargetRadius": 900
+      }
+    },
+
+    "Lighting": {
+      "$properties": {
+        "Technology": "Future",
+        "Ambient": [0.2, 0.18, 0.22],
+        "OutdoorAmbient": [0.5, 0.48, 0.52],
+        "Brightness": 2.4,
+        "ClockTime": 15.2,
+        "GeographicLatitude": 30,
+        "EnvironmentDiffuseScale": 0.6,
+        "EnvironmentSpecularScale": 0.9,
+        "GlobalShadows": true,
+        "ShadowSoftness": 0.25
+      },
+      "Atmosphere": {
+        "$className": "Atmosphere",
+        "$properties": {
+          "Density": 0.28,
+          "Offset": 0.1,
+          "Color": [0.85, 0.78, 0.9],
+          "Decay": [0.7, 0.55, 0.75],
+          "Glare": 0.4,
+          "Haze": 1.2
+        }
+      },
+      "Grade": {
+        "$className": "ColorCorrectionEffect",
+        "$properties": { "Saturation": 0.12, "Contrast": 0.1, "TintColor": [1.0, 0.97, 1.0] }
+      },
+      "Bloom": {
+        "$className": "BloomEffect",
+        "$properties": { "Intensity": 0.9, "Size": 28, "Threshold": 1.4 }
+      }
+    }
+  }
+}

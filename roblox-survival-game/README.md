@@ -94,6 +94,28 @@ require(game.ServerScriptService.Server.World.Library).Showcase()
 | Rock | 1-10 boulder, 11-20 slab, 21-30 cluster, 31-40 spire, 41-50 scree | `type`, `tone` (grey, dark, warm) |
 | Garbage | bags, cardboard, litter, tires, scrap, rubble, furniture, burn, bottles, spilledbin (5 each) | `type`, `mood` |
 | Clutter | dumpster, bin, drums, crates, pallets, sandbags, gas, barrow, cabinet, pipes (5 each) | `type`, `mood` |
+| Citizen | 1-40 seated, 41-50 standing rich Aurelians (cheer, clap, wave, point, fan, drink) | `pose`, `action`, `setting` |
+
+## 2d. The Arena place (capital stages)
+
+The Tithe uses two places. The Realm (`default.project.json`) holds the Holds. The Arena (`arena.project.json`) holds the Send-off Stadium, the Launch Hall and the arena. Each Calling sends its Champions to a fresh reserved Arena server.
+
+**Set it up once:**
+1. Publish the Realm. In **Game Settings → Places**, choose **Add Place** and name it "Arena". Open it in Studio.
+2. Sync it with Rojo, on a second port so both places can sync at once:
+   ```bash
+   rojo serve arena.project.json --port 34873
+   ```
+   In the Arena place, use **Plugins → Rojo → Connect** to `localhost:34873`.
+3. Press **Play** in the Arena place to watch the whole show solo with 11 bot Champions:
+   the parade → each Champion's bow in the spotlight → descent to the Launch Hall → countdown → plates rise → countdown → GO.
+4. Publish the Arena place, copy its place id into `Config.Places.ArenaPlaceId` (in `src/shared/Config.luau`) and republish the Realm. From then on, Champions are teleported after every Calling. Teleports only work in a published game, not in Studio.
+
+To look at the stages in edit mode, run this in the Arena place's Command Bar:
+```lua
+require(game.ServerScriptService.Server.World.Capital.ArenaWorld).Build()
+```
+Show timings are in `Config.Arena`.
 
 ## 3. Layout
 
@@ -121,7 +143,11 @@ src/server/  -> ServerScriptService.Server
   World/Town                 the planned town centre every Hold shares (hall, square, tenements, avenue, barracks)
   World/Materials            installs the texture pack as MaterialVariants + base-material overrides
   World/Library              the reusable asset library API (Place, Variants, Scatter, Showcase)
-  World/Assets/*             generators: Trees, Bushes, Plants, Rocks, Garbage, Clutter (+ Kit helpers)
+  World/Assets/*             generators: Trees, Bushes, Plants, Rocks, Garbage, Clutter, Citizens (+ Kit helpers)
+  World/Capital/*            capital stages: CapitalKit (style), Stadium, LaunchHall, ArenaWorld
+src/arena/                 Arena place server: ArenaMain + Flow (parade, spotlight, launch hall, rise)
+src/arenaclient/           Arena place client: StageController (banners, name cards, camera, confetti, crowd)
+arena.project.json         Rojo project for the Arena place
   World/HoldKit              shared Hold set pieces (Calling stage, pens, Pact Stone, Viewing screen, station...)
   World/Holds/Ironvale       Hold I, fully built
   World/Intake               the registry room for new players

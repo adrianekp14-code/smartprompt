@@ -22,6 +22,7 @@ local Remotes = require(Shared.Remotes)
 
 local DataService = require(script.Parent.DataService)
 local Draw = require(script.Parent.Parent.Calling.Draw)
+local TitheTeleport = require(script.Parent.TitheTeleport)
 
 export type Phase = "Waiting" | "Bells" | "Drawing" | "Volunteers" | "Departure"
 
@@ -78,7 +79,11 @@ function CallingService.Eligibility(player: Player): (boolean, string?)
 	return true, nil
 end
 
+-- Champions of the latest draw, handed to TitheTeleport at departure.
+local lastRoster: { TitheTeleport.Entry } = {}
+
 local function runDraw(isGrand: boolean): { Draw.Slot }
+	table.clear(lastRoster)
 	local candidates: { Draw.Candidate } = {}
 	local byId: { [string]: Player } = {}
 	local eligiblePlayers: { Player } = {}
@@ -163,11 +168,13 @@ local function runDraw(isGrand: boolean): { Draw.Slot }
 			local profile = player and DataService.Get(player)
 			if profile then
 				table.insert(announced, { hold = slot.hold, name = profile.name, bot = false, onBehalfOf = slot.onBehalfOf })
+				table.insert(lastRoster, { name = profile.name, hold = slot.hold, gender = profile.gender, userId = player.UserId, bot = false })
 			end
 		elseif slot.kind == "Bot" then
 			botIndex += 1
 			local name = BOT_NAMES[(botIndex - 1) % #BOT_NAMES + 1]
 			table.insert(announced, { hold = slot.hold, name = name, bot = true, onBehalfOf = false })
+			table.insert(lastRoster, { name = name, hold = slot.hold, gender = if slot.gender == "Girl" then "Girl" else "Boy", bot = true })
 		end
 	end
 	news({ kind = "Drawn", champions = announced, grand = isGrand })
@@ -209,7 +216,16 @@ local function runCycle(callingAt: number)
 
 	local departEnd = volunteersEnd + cfg.DepartureSeconds
 	setPhase("Departure", departEnd)
-	-- TODO (build step 3/4): walk Champions to the train and TeleportService:ReserveServer into the Arena place.
+	-- Champions board the train to Aurelion (the Arena place). Walk-to-train cutscene comes with step 3.
+	local roster = table.clone(lastRoster)
+	task.spawn(function()
+		local okSend, errSend = pcall(function()
+			TitheTeleport.Send(roster)
+		end)
+		if not okSend then
+			warn("[CallingService] Teleport failed:", errSend)
+		end
+	end)
 	task.wait(math.max(0, departEnd - Workspace:GetServerTimeNow()))
 
 	for _, player in Players:GetPlayers() do

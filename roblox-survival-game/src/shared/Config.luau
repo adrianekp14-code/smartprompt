@@ -73,6 +73,22 @@ Config.Bots = {
 	MinChampions = 12,
 }
 
+Config.Places = {
+	-- Set this to the Arena place's id once the place is published (Game Settings > Places).
+	-- 0 = not set up yet: the Calling announces Champions but nobody is teleported.
+	ArenaPlaceId = 0,
+}
+
+Config.Arena = {
+	WaitForPlayersSeconds = 20, -- how long the Arena server waits for teleported Champions
+	StudioBotChampions = 11, -- solo Studio test: bots to ride alongside you
+	ParadeSeconds = 42, -- one lap of the track
+	SpotlightSeconds = 2.6, -- per Champion on the centre stage
+	HallCountdown = 10,
+	RiseSeconds = 9,
+	SurfaceCountdown = 10,
+}
+
 Config.World = {
 	-- Bump this when the map code changes so saved/pre-built copies are rebuilt.
 	BuildVersion = 6,

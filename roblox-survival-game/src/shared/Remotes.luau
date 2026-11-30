@@ -10,6 +10,7 @@ local EVENTS = {
 	"Notify", -- server -> client: { text, kind, duration }
 	"CallingNews", -- server -> all: { kind, ... } ceremony updates
 	"Assigned", -- server -> client: { holdId } after registration
+	"StageNews", -- server -> all (Arena place): { phase, ... } show and launch updates
 }
 
 local FUNCTIONS = {

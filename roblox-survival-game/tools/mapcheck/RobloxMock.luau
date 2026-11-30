@@ -187,7 +187,14 @@ end })
 local Random = {}
 Random.__index = Random
 function M.RandomNew(seed)
-	return setmetatable({ s = math.floor(math.abs(seed or 1)) % 2147483646 + 1 }, Random)
+	-- scramble the seed so neighbouring seeds don't give correlated first values (Roblox's PCG doesn't)
+	local x = math.floor(math.abs(seed or 1)) % 2147483646 + 1
+	for _ = 1, 3 do
+		x = (x * 48271 + 11) % 2147483647
+	end
+	local r = setmetatable({ s = (x * 69621) % 2147483646 + 1 }, Random)
+	for _ = 1, 8 do r:NextNumber() end
+	return r
 end
 function Random:NextNumber(a, b)
 	self.s = (self.s * 16807) % 2147483647

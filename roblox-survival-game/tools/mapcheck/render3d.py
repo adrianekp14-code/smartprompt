@@ -179,12 +179,25 @@ class Scene:
         self.alpha.append(np.full(n, 1.0 - transparency))
         self.mat.append(np.full(n, matid))
 
-    def add_terrain(self, ops, half, step=4.0):
+    def add_terrain(self, ops, half, step=4.0, center=(0.0, 0.0)):
         xs = np.arange(-half, half + step, step)
-        X, Z = np.meshgrid(xs, xs)
+        X, Z = np.meshgrid(xs + center[0], xs + center[1])
         H = np.full(X.shape, -80.0)
         M = np.full(X.shape, "", dtype=object)
         for op in ops:
+            if op[0] == "Cylinder":
+                c, h, r, mat = op[1], op[2], op[3], op[4]
+                d2 = (X - c[0]) ** 2 + (Z - c[2]) ** 2
+                mask = d2 < r * r
+                top, bottom = c[1] + h / 2, c[1] - h / 2
+                if mat == "Air":
+                    upd = mask & (H > bottom) & (H <= top + 60)
+                    H[upd] = bottom
+                else:
+                    upd = mask & (top >= H - 0.05)
+                    H[upd] = np.maximum(H[upd], top)
+                    M[upd] = mat
+                continue
             if op[0] == "Ball":
                 c, r, mat = op[1], op[2], op[3]
                 d2 = (X - c[0]) ** 2 + (Z - c[2]) ** 2
@@ -250,7 +263,7 @@ class Scene:
         self.valid = ln[:, 0] > 1e-9
 
 
-def load_scene(lines, hold, terrain_half=460):
+def load_scene(lines, hold, terrain_half=460, terrain_center=(0.0, 0.0), terrain_extent=None):
     s = Scene()
     ops = []
     for line in lines:
@@ -277,9 +290,14 @@ def load_scene(lines, hold, terrain_half=460):
             mat = f[-1].split(".")[-1]
             if f[2] == "Ball":
                 ops.append(("Ball", vec(f[3]), float(f[4]), mat))
+            elif f[2] == "Cylinder":
+                ops.append(("Cylinder", vec(f[3]), float(f[4]), float(f[5]), mat))
             elif f[2] == "Block":
                 ops.append(("Block", vec(f[3]), vec(f[4]), vec(f[5]), vec(f[6]), mat))
-    s.add_terrain(ops, terrain_half)
+    if terrain_extent:
+        s.add_terrain(ops, terrain_extent, center=terrain_center)
+    elif terrain_half:
+        s.add_terrain(ops, terrain_half)
     s.finalize()
     return s
 
@@ -366,7 +384,7 @@ SUN_DIR = np.array([-0.55, 0.42, 0.72])  # towards the sun (low, from the south-
 SUN_DIR = SUN_DIR / np.linalg.norm(SUN_DIR)
 
 
-def render(scene: Scene, pos, target, out_path, W=1280, H=720, fov=60, tint=(0.6, 0.45, 0.32), night=0.0, fog_density=0.0042):
+def render(scene: Scene, pos, target, out_path, W=1280, H=720, fov=60, tint=(0.6, 0.45, 0.32), night=0.0, fog_density=0.0042, shadow_center=None):
     pos = np.array(pos, float)
     r, u, f = look_basis(pos, target)
     focal = (H / 2) / math.tan(math.radians(fov) / 2)
@@ -414,13 +432,15 @@ def render(scene: Scene, pos, target, out_path, W=1280, H=720, fov=60, tint=(0.6
     sr, su, sf = look_basis(np.zeros(3), -SUN_DIR)
     SM = 2048
     extent = 520.0
-    tri_all = scene.T[scene.valid][opaque]
+    sc = np.array(shadow_center if shadow_center is not None else (0, 0, 0), float)
+    tri_all = scene.T[scene.valid][opaque] - sc
     ls = np.stack([tri_all @ sr, tri_all @ su, tri_all @ sf], -1)
     ssx = (ls[:, :, 0] / extent * 0.5 + 0.5) * SM
     ssy = (0.5 - ls[:, :, 1] / extent * 0.5) * SM
     sdepth = np.full((SM, SM), 1e9)
     rasterize(ssx, ssy, ls[:, :, 2], SM, SM, sdepth, None, None, closer_is_greater=False)
-    wl = np.stack([world @ sr, world @ su, world @ sf], -1)
+    wsc = world - sc
+    wl = np.stack([wsc @ sr, wsc @ su, wsc @ sf], -1)
     mx = np.clip(((wl[..., 0] / extent * 0.5 + 0.5) * SM).astype(int), 0, SM - 1)
     my = np.clip(((0.5 - wl[..., 1] / extent * 0.5) * SM).astype(int), 0, SM - 1)
     lit = (wl[..., 2] <= sdepth[my, mx] + 0.6).astype(float)
