@@ -403,6 +403,13 @@ rawset(collection, "AddTag", function(_, inst, tag)
 	tags[tag] = (tags[tag] or 0) + 1
 	rawget(inst, "__attrs")["__tag_" .. tag] = true
 end)
+rawset(collection, "RemoveTag", function(_, inst, tag)
+	local a = rawget(inst, "__attrs")
+	if a["__tag_" .. tag] then
+		a["__tag_" .. tag] = nil
+		tags[tag] = (tags[tag] or 1) - 1
+	end
+end)
 services.CollectionService = collection
 local run = service("RunService")
 rawset(run, "IsStudio", function() return true end)

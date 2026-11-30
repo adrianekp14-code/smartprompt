@@ -22,11 +22,11 @@ local SKIN = {
 	rgb(240, 214, 190), rgb(196, 148, 112), rgb(120, 84, 62), rgb(236, 236, 240), rgb(200, 230, 120),
 }
 local HAIR = {
-	rgb(255, 60, 180), rgb(170, 255, 40), rgb(245, 245, 250), rgb(40, 220, 200), rgb(226, 178, 40),
+	rgb(196, 86, 140), rgb(150, 176, 90), rgb(245, 245, 250), rgb(60, 140, 140), rgb(226, 178, 40),
 	rgb(130, 70, 220), rgb(255, 140, 60), rgb(30, 30, 36), rgb(120, 200, 255),
 }
 local CLOTH = {
-	rgb(255, 50, 180), rgb(170, 255, 40), rgb(226, 178, 40), rgb(20, 18, 24), rgb(240, 236, 228),
+	rgb(196, 86, 140), rgb(150, 176, 90), rgb(226, 178, 40), rgb(20, 18, 24), rgb(240, 236, 228),
 	rgb(120, 60, 200), rgb(40, 200, 190), rgb(255, 120, 80), rgb(200, 30, 60), rgb(196, 200, 214),
 }
 
@@ -78,7 +78,7 @@ local function face(m: Instance, head: CFrame, rng: Random)
 	end
 	box(m, front * CFrame.new(0, -0.28, 0), Vector3.new(0.34, 0.08, 0.04), M.smooth, Kit.pick(rng, { rgb(200, 20, 90), rgb(120, 30, 160), rgb(40, 40, 40), rgb(230, 120, 40) }))
 	-- face jewels
-	local jewel = Kit.pick(rng, { rgb(170, 255, 40), rgb(255, 50, 180), rgb(40, 220, 200), rgb(226, 178, 40) })
+	local jewel = Kit.pick(rng, { rgb(150, 176, 90), rgb(196, 86, 140), rgb(60, 140, 140), rgb(226, 178, 40) })
 	for _ = 1, rng:NextInteger(1, 4) do
 		Kit.ball(m, front * CFrame.new(rng:NextNumber(-0.42, 0.42), rng:NextNumber(-0.1, 0.42), 0.02), 0.1, M.neon, jewel, false, false)
 	end
@@ -136,7 +136,7 @@ local function arms(m: Instance, sL: Vector3, sR: Vector3, color: Color3, skin: 
 				Kit.wedge(m, CFrame.new(hand + Vector3.new(0, 0.6, 0.1)) * CFrame.Angles(0, 0, math.rad(15)), Vector3.new(0.05, 1.2, 1.2), M.fabric, Kit.pick(rng, CLOTH))
 			else
 				Kit.vcyl(m, CFrame.new(hand + Vector3.new(0, 0.45, 0)), 0.6, 0.35, M.glass, rgb(220, 240, 255))
-				Kit.vcyl(m, CFrame.new(hand + Vector3.new(0, 0.4, 0)), 0.4, 0.28, M.neon, Kit.pick(rng, { rgb(170, 255, 40), rgb(255, 50, 180), rgb(40, 220, 200) }))
+				Kit.vcyl(m, CFrame.new(hand + Vector3.new(0, 0.4, 0)), 0.4, 0.28, M.glass, Kit.pick(rng, { rgb(150, 176, 90), rgb(196, 86, 140), rgb(60, 140, 140) }))
 			end
 		else -- resting on the lap
 			arm(s, s + Vector3.new(x * 0.2, -1, 0.3), s + Vector3.new(x * 0.1, -1.4, 1.2))
@@ -151,7 +151,7 @@ function Citizens.Build(m: Model, v: number, rng: Random): Meta
 	local skin = Kit.vary(Kit.pick(rng, SKIN), rng, 0.04)
 	local top = Kit.pick(rng, CLOTH)
 	local bottom = Kit.pick(rng, CLOTH)
-	local trim = Kit.pick(rng, { rgb(212, 170, 70), rgb(196, 200, 214), rgb(255, 50, 180), rgb(170, 255, 40) })
+	local trim = Kit.pick(rng, { rgb(212, 170, 70), rgb(196, 200, 214), rgb(196, 86, 140), rgb(150, 176, 90) })
 	local pose = Kit.pick(rng, POSES)
 
 	-- Legs and hips
@@ -195,7 +195,7 @@ function Citizens.Build(m: Model, v: number, rng: Random): Meta
 	box(m, head, Vector3.new(1.2, 1.2, 1.2), M.smooth, skin)
 	face(m, head, rng)
 	if rng:NextNumber() < 0.2 then -- top hat instead of sculpted hair
-		local hat = Kit.pick(rng, { rgb(20, 18, 22), rgb(255, 50, 180), rgb(212, 170, 70), rgb(240, 236, 228) })
+		local hat = Kit.pick(rng, { rgb(20, 18, 22), rgb(196, 86, 140), rgb(212, 170, 70), rgb(240, 236, 228) })
 		Kit.vcyl(m, head * CFrame.new(0, 0.62, 0), 0.12, 1.9, M.smooth, hat)
 		Kit.vcyl(m, head * CFrame.new(0, 1.5, 0), 1.7, 1.2, M.smooth, hat)
 		Kit.vcyl(m, head * CFrame.new(0, 1.0, 0), 0.25, 1.25, M.fabric, trim)

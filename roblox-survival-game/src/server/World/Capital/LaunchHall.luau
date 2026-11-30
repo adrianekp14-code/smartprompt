@@ -52,10 +52,8 @@ local function buildPod(m: Model)
 	local disc = Build.vcyl(plate, CFrame.new(0, 0.6, 0), 0.6, 4.4, steel)
 	disc.Name = "Disc"
 	Build.vcyl(plate, CFrame.new(0, 0.92, 0), 0.04, 3.4, { Material = Enum.Material.DiamondPlate, Color = Color3.fromRGB(80, 82, 86), CastShadow = false })
-	for i = 0, 7 do
-		local a = i / 8 * math.pi * 2
-		CapitalKit.neon(plate, CFrame.Angles(0, a, 0) * CFrame.new(0, 0.6, 2.18), Vector3.new(0.7, 0.2, 0.1), C.cold)
-	end
+	-- safety-yellow edge band painted round the plate
+	Build.vcyl(plate, CFrame.new(0, 0.62, 0), 0.5, 4.5, { Material = Enum.Material.SmoothPlastic, Color = C.safetyYellow, CastShadow = false })
 	Build.vcyl(plate, CFrame.new(0, 0.3 - (R + 2) / 2, 0), R + 2, 1.6, { Material = Enum.Material.Metal, Color = Color3.fromRGB(150, 154, 160), Reflectance = 0.2 })
 	local stand = Instance.new("Attachment")
 	stand.Name = "Stand"
@@ -89,13 +87,16 @@ local function buildPod(m: Model)
 		})
 	end
 	-- Light ring at the top of the tube
-	local ringLight = CapitalKit.neon(m, CFrame.new(0, 10.6, 0) * CFrame.Angles(0, 0, math.rad(90)), Vector3.new(0.15, 5.2, 5.2), C.cold)
-	ringLight.Shape = Enum.PartType.Cylinder
+	-- downlight housing on a bracket above the tube
+	Build.part(m, CFrame.new(0, 11.4, 0), Vector3.new(0.3, 1.2, 0.3), steel)
+	Build.vcyl(m, CFrame.new(0, 11.8, 0), 0.6, 1.6, { Material = Enum.Material.Metal, Color = Color3.fromRGB(60, 62, 64) })
+	local ringLight = Build.vcyl(m, CFrame.new(0, 11.48, 0), 0.06, 1.2, { Material = Enum.Material.Neon, Color = C.tubeLight, CastShadow = false, CanCollide = false })
 	ringLight.Name = "TubeLight"
 
 	-- Status lamp beside the pod (red = locked, green = launch)
 	Build.part(m, CFrame.new(3.8, 2, 0.8), Vector3.new(0.5, 4, 0.5), concreteDark)
-	local lamp = CapitalKit.neon(m, CFrame.new(3.8, 4.2, 0.8), Vector3.new(0.7, 0.4, 0.7), C.warn)
+	Build.part(m, CFrame.new(3.8, 4.05, 0.8), Vector3.new(0.7, 0.1, 0.7), steel)
+	local lamp = Build.ball(m, CFrame.new(3.8, 4.25, 0.8), 0.45, { Material = Enum.Material.Neon, Color = C.warn, CastShadow = false, CanCollide = false })
 	lamp.Name = "PodLamp"
 	Build.tag(lamp, "PodLamp")
 
@@ -110,7 +111,11 @@ local function buildPod(m: Model)
 	for i = 0, 3 do
 		local face = CFrame.Angles(0, i * math.pi / 2, 0)
 		Build.part(m, face * CFrame.new(0, H + shaftH / 2, 3.4), Vector3.new(7.4, shaftH, 0.6), concreteDark)
-		CapitalKit.neon(m, face * CFrame.new(0, H + shaftH / 2, 3.08), Vector3.new(0.2, shaftH - 4, 0.05), C.cold, 0.3)
+		if i % 2 == 0 then
+			for y = H + 8, R - 6, 14 do
+				CapitalKit.workLight(m, face * CFrame.new(0, y, 3.1) * CFrame.Angles(math.rad(90), 0, 0), 2.2, false)
+			end
+		end
 	end
 end
 
@@ -130,8 +135,11 @@ function LaunchHall.Build(parent: Instance, origin: CFrame): ({ Pod }, Model)
 	Build.vcyl(m, at(0, H / 2, 0), H, 20, concrete)
 	Build.vcyl(m, at(0, 0.6, 0), 1.2, 24, concreteDark)
 	for _, y in { 4.5, 16 } do
-		local band = CapitalKit.neon(m, at(0, y, 0) * CFrame.Angles(0, 0, math.rad(90)), Vector3.new(0.3, 20.3, 20.3), C.warn)
-		band.Shape = Enum.PartType.Cylinder
+		-- painted safety band: yellow with black edge lines
+		Build.vcyl(m, at(0, y, 0), 1.4, 20.12, { Material = Enum.Material.SmoothPlastic, Color = C.safetyYellow, CastShadow = false })
+		for _, dy in { -0.8, 0.8 } do
+			Build.vcyl(m, at(0, y + dy, 0), 0.2, 20.12, { Material = Enum.Material.SmoothPlastic, Color = Color3.fromRGB(26, 26, 26), CastShadow = false })
+		end
 	end
 	for i = 0, 7 do
 		local face = at(0, 0, 0, i * 45) * CFrame.new(0, 0, 10.05)
@@ -151,13 +159,18 @@ function LaunchHall.Build(parent: Instance, origin: CFrame): ({ Pod }, Model)
 	for _, s in { -1, 1 } do
 		Build.part(m, doorFace * CFrame.new(s * 1.6, 4, 0.25), Vector3.new(3.1, 8, 0.4), steel)
 	end
-	CapitalKit.neon(m, doorFace * CFrame.new(0, 8.4, 0.3), Vector3.new(6.6, 0.25, 0.1), C.cold)
+	CapitalKit.workLight(m, doorFace * CFrame.new(0, 9.2, 0.6), 4, true)
+	local doorSign = Build.part(m, doorFace * CFrame.new(0, 10.4, 0.3), Vector3.new(6, 1, 0.1), { Color = C.safetyYellow, CanCollide = false })
+	Build.sign(doorSign, Enum.NormalId.Back, "LIFT · AUTHORISED ONLY", { TextColor3 = Color3.fromRGB(20, 20, 20), Font = Enum.Font.GothamBold })
 	for i = 0, 3 do
 		local a = i / 4 * math.pi * 2 + math.pi / 4
-		local lp = Build.part(m, at(0, H - 1.5, 0) * CFrame.Angles(0, a, 0) * CFrame.new(0, 0, 11), Vector3.new(1.4, 0.4, 1.4), {
+		local housing = at(0, H - 1.5, 0) * CFrame.Angles(0, a, 0) * CFrame.new(0, 0, 11)
+		Build.part(m, housing * CFrame.new(0, 0.3, 0), Vector3.new(1.8, 0.6, 1.8), { Material = Enum.Material.Metal, Color = Color3.fromRGB(60, 62, 64) })
+		local lp = Build.part(m, housing * CFrame.new(0, -0.02, 0), Vector3.new(1.4, 0.06, 1.4), {
 			Material = Enum.Material.Neon,
-			Color = C.cold,
+			Color = C.tubeLight,
 			CanCollide = false,
+			CastShadow = false,
 		})
 		Build.light(lp, "SpotLight", { Face = Enum.NormalId.Bottom, Range = 30, Angle = 80, Brightness = 1.4, Color = C.cold })
 	end
@@ -178,7 +191,7 @@ function LaunchHall.Build(parent: Instance, origin: CFrame): ({ Pod }, Model)
 		table.insert(pods, { index = i, model = pod, plate = plate, stand = disc.CFrame * CFrame.new(0, 0.3, 0) })
 		-- guide line on the floor
 		local mid = pos.Unit * ((R - 4 + 12) / 2)
-		CapitalKit.neon(m, origin * CFrame.lookAt(mid + Vector3.new(0, 0.03, 0), pos + Vector3.new(0, 0.03, 0)), Vector3.new(0.18, 0.04, R - 4 - 12), C.cold, 0.45)
+		CapitalKit.paint(m, origin * CFrame.lookAt(mid + Vector3.new(0, 0.03, 0), pos + Vector3.new(0, 0.03, 0)), Vector3.new(0.3, 0.05, R - 4 - 12), C.safetyYellow)
 	end
 
 	-- Ceiling: inner disc inside the shaft ring, outer ring segments beyond it
@@ -207,9 +220,16 @@ function LaunchHall.Build(parent: Instance, origin: CFrame): ({ Pod }, Model)
 		local seg = at(0, 0, 0) * CFrame.Angles(0, a, 0) * CFrame.new(0, 0, Rad + 1)
 		local w = 2 * math.pi * (Rad + 1) / wallSegs + 0.4
 		local panel = Build.part(m, seg * CFrame.new(0, H / 2, 0), Vector3.new(w, H, 2), concrete)
-		Build.part(m, seg * CFrame.new(w / 2, H / 2, -1.2), Vector3.new(0.8, H, 0.8), steel)
-		CapitalKit.neon(m, seg * CFrame.new(0, 3, -1.02), Vector3.new(w, 0.25, 0.05), C.cold, 0.2)
-		CapitalKit.neon(m, seg * CFrame.new(0, H - 2.5, -1.02), Vector3.new(w, 0.2, 0.05), C.warn, 0.3)
+		-- painted wall: green-grey above, dark wainscot below, a black kick line
+		Build.part(m, seg * CFrame.new(0, 10 + (H - 10) / 2, -1.05), Vector3.new(w, H - 10, 0.1), { Material = Enum.Material.Concrete, Color = C.institutional, CastShadow = false })
+		Build.part(m, seg * CFrame.new(0, 5, -1.05), Vector3.new(w, 10, 0.1), { Material = Enum.Material.Concrete, Color = Color3.fromRGB(56, 62, 58), CastShadow = false })
+		Build.part(m, seg * CFrame.new(w / 2, H / 2, -1.3), Vector3.new(0.8, H, 0.6), steel)
+		-- cable tray running round the hall
+		Build.part(m, seg * CFrame.new(0, H - 4, -1.6), Vector3.new(w, 0.3, 1), { Material = Enum.Material.Metal, Color = Color3.fromRGB(110, 114, 118), CastShadow = false })
+		Build.part(m, seg * CFrame.new(0, H - 3.7, -1.6), Vector3.new(w, 0.35, 0.8), { Material = Enum.Material.Rubber, Color = Color3.fromRGB(30, 30, 30), CastShadow = false })
+		if i % 3 == 0 then
+			CapitalKit.workLight(m, seg * CFrame.new(0, H - 6.5, -1.5) * CFrame.Angles(math.rad(90), 0, 0) * CFrame.Angles(math.rad(180), 0, 0), 4, i % 6 == 0)
+		end
 		local text = warnings[i]
 		if text then
 			local sign = Build.part(m, seg * CFrame.new(0, 12, -1.1), Vector3.new(w - 1, 2.4, 0.1), { Color = Color3.fromRGB(30, 30, 32), CanCollide = false })

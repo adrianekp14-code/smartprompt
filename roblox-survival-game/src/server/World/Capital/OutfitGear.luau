@@ -113,7 +113,7 @@ function OutfitGear.Apply(model: Model, outfit: Outfits.Outfit, allianceColor: C
 	-- Alliance band on the right upper arm
 	local arm = part(model, "RightUpperArm")
 	if arm and allianceColor then
-		gear(folder, arm, CFrame.new(0, 0.1, 0), Vector3.new(arm.Size.X + 0.08, 0.28, arm.Size.Z + 0.08), { Material = Enum.Material.Neon, Color = allianceColor })
+		gear(folder, arm, CFrame.new(0, 0.1, 0), Vector3.new(arm.Size.X + 0.08, 0.28, arm.Size.Z + 0.08), { Material = Enum.Material.Fabric, Color = allianceColor })
 	end
 end
 
@@ -144,7 +144,7 @@ function OutfitGear.Mannequin(parent: Instance, cf: CFrame): Model
 		p.Name = spec[1]
 	end
 	-- display stand
-	Build.vcyl(m, cf * CFrame.new(0, 0.4, 0), 0.8, 3, { Material = Enum.Material.Metal, Color = Color3.fromRGB(212, 170, 70) })
+	Build.vcyl(m, cf * CFrame.new(0, 0.4, 0), 0.8, 3, { Material = Enum.Material.Marble, Color = Color3.fromRGB(26, 24, 26) })
 	m.Parent = parent
 	return m
 end

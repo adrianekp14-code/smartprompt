@@ -633,7 +633,7 @@ local function buildHall(m: Model)
 		Color = Color3.fromRGB(10, 10, 14),
 		tags = { "PropagandaScreen" },
 	})
-	local sgui, slabel = Build.sign(screen, Enum.NormalId.Back, "AURELION PROVIDES", { TextColor3 = Color3.fromRGB(170, 255, 40), Name = "Slogan" })
+	local sgui, slabel = Build.sign(screen, Enum.NormalId.Back, "AURELION PROVIDES", { TextColor3 = Color3.fromRGB(240, 232, 210), Name = "Slogan" })
 	sgui.LightInfluence = 0
 	sgui.Brightness = 1.6
 	sgui.MaxDistance = 600

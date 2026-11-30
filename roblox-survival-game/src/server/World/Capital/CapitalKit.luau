@@ -1,10 +1,12 @@
 --!strict
 -- CapitalKit: Aurelion's visual language for the capital stages.
 --
--- Aurelion is rich in a way that looks wrong to us and fashionable to them: clashing acid lime,
--- bubblegum magenta, mustard and iridescent chrome; glossy black lacquer; gold on everything;
--- bulbous, "melted" ornaments; neon gradients. Underneath it (the Launch Hall) is the opposite:
--- raw, cold concrete and steel, where the show's machinery lives.
+-- Built from real references, not neon: EUR / Olympiastadion travertine arcades and statues for the
+-- Send-off stadium; Art Deco hotel salons (emerald silk, black marble, brass, crystal) for the
+-- Styling Suite; daylit timber-and-maple athletic centres for Training; and the painted steel,
+-- caged work lights and safety yellow of Cold War launch sites for the Launch Hall.
+-- Rule: only real light sources glow (bulbs, tubes, lamp lenses, screens, flames), white or warm.
+-- The old acid palette (lime, magenta, teal, violet) stays only for legacy callers.
 
 local Build = require(script.Parent.Parent.Build)
 
@@ -26,6 +28,18 @@ CapitalKit.C = {
 	ivory = rgb(236, 230, 216),
 	violet = rgb(120, 60, 200),
 	teal = rgb(40, 220, 200),
+	-- Reference palette (EUR travertine, Art Deco brass and velvet, institutional paint)
+	travertine = rgb(214, 204, 184),
+	travertineDark = rgb(176, 166, 148),
+	brass = rgb(176, 136, 66),
+	velvet = rgb(96, 26, 38),
+	emerald = rgb(34, 74, 58),
+	blackMarble = rgb(26, 24, 26),
+	courtLine = rgb(226, 222, 210),
+	safetyYellow = rgb(206, 166, 40),
+	institutional = rgb(98, 110, 102), -- launch-site green-grey paint
+	warmLight = rgb(255, 214, 160),
+	tubeLight = rgb(236, 244, 255),
 	-- Launch Hall (the machinery under the show)
 	bunker = rgb(78, 80, 82),
 	bunkerDark = rgb(46, 48, 50),
@@ -56,6 +70,82 @@ end
 
 function CapitalKit.lacquer(m: Instance, cf: CFrame, size: Vector3, color: Color3?): Part
 	return Build.part(m, cf, size, { Material = Enum.Material.SmoothPlastic, Color = color or C.lacquer, Reflectance = 0.08 })
+end
+
+------------------------------------------------------------------------
+-- Real materials and fixtures. Light comes from fixtures, never from coloured strips.
+
+function CapitalKit.travertine(m: Instance, cf: CFrame, size: Vector3, dark: boolean?): Part
+	return Build.part(m, cf, size, { Material = Enum.Material.Limestone, Color = if dark then C.travertineDark else C.travertine })
+end
+
+function CapitalKit.brass(m: Instance, cf: CFrame, size: Vector3): Part
+	return Build.part(m, cf, size, { Material = Enum.Material.Metal, Color = C.brass, Reflectance = 0.12 })
+end
+
+-- Painted floor marking (court lines, safety lines). Thin, matte, no glow.
+function CapitalKit.paint(m: Instance, cf: CFrame, size: Vector3, color: Color3): Part
+	return Build.part(m, cf, Vector3.new(size.X, math.max(size.Y, 0.05), size.Z), {
+		Material = Enum.Material.SmoothPlastic,
+		Color = color,
+		CastShadow = false,
+		CanCollide = false,
+	})
+end
+
+-- Caged fluorescent work light (launch-site style): steel housing, wire cage, one white tube.
+-- cf = centre of the fixture on its mounting surface, tube along X, light shining -Y (down).
+function CapitalKit.workLight(m: Instance, cf: CFrame, length: number, light: boolean?)
+	local steel = { Material = Enum.Material.Metal, Color = Color3.fromRGB(70, 74, 76) }
+	Build.part(m, cf * CFrame.new(0, -0.15, 0), Vector3.new(length, 0.3, 0.8), steel)
+	local tube = Build.cyl(m, cf * CFrame.new(0, -0.5, 0), length - 0.4, 0.28, { Material = Enum.Material.Neon, Color = C.tubeLight, CastShadow = false, CanCollide = false })
+	for x = -length / 2 + 0.3, length / 2 - 0.3, 0.9 do
+		Build.part(m, cf * CFrame.new(x, -0.55, 0), Vector3.new(0.06, 0.5, 0.7), { Material = Enum.Material.Metal, Color = Color3.fromRGB(50, 52, 54), CastShadow = false, CanCollide = false })
+	end
+	if light ~= false then
+		Build.light(tube, "SurfaceLight", { Face = Enum.NormalId.Bottom, Range = 18, Angle = 120, Brightness = 1.1, Color = C.tubeLight })
+	end
+end
+
+-- Art Deco wall sconce: brass back plate and arm, frosted glass shade, warm light.
+-- cf = on the wall surface, facing out (+Z).
+function CapitalKit.sconce(m: Instance, cf: CFrame, light: boolean?)
+	CapitalKit.brass(m, cf * CFrame.new(0, 0, 0.1), Vector3.new(0.8, 1.6, 0.2))
+	CapitalKit.brass(m, cf * CFrame.new(0, -0.2, 0.5), Vector3.new(0.15, 0.15, 0.8))
+	local shade = Build.part(m, cf * CFrame.new(0, 0.3, 0.95), Vector3.new(1.1, 1.4, 1.1), {
+		Material = Enum.Material.Glass,
+		Color = Color3.fromRGB(250, 236, 214),
+		Transparency = 0.15,
+		CastShadow = false,
+	})
+	local mesh = Instance.new("SpecialMesh")
+	mesh.MeshType = Enum.MeshType.Sphere
+	mesh.Parent = shade
+	Build.ball(m, cf * CFrame.new(0, 0.3, 0.95), 0.45, { Material = Enum.Material.Neon, Color = C.warmLight, CastShadow = false, CanCollide = false })
+	if light ~= false then
+		Build.light(shade, "PointLight", { Range = 14, Brightness = 0.9, Color = C.warmLight })
+	end
+end
+
+-- Pendant light: cable, brass canopy, opal glass globe. cf = ceiling point.
+function CapitalKit.pendant(m: Instance, cf: CFrame, drop: number, size: number?, light: boolean?)
+	local d = size or 2.4
+	Build.strut(m, cf.Position, (cf * CFrame.new(0, -drop, 0)).Position, 0.08, { Color = Color3.fromRGB(30, 30, 30), CastShadow = false, CanCollide = false })
+	CapitalKit.brass(m, cf * CFrame.new(0, -drop, 0), Vector3.new(d * 0.4, 0.3, d * 0.4))
+	local globe = Build.ball(m, cf * CFrame.new(0, -drop - d / 2, 0), d, { Material = Enum.Material.Glass, Color = Color3.fromRGB(248, 240, 226), Transparency = 0.1, CastShadow = false, CanCollide = false })
+	Build.ball(m, cf * CFrame.new(0, -drop - d / 2, 0), d * 0.45, { Material = Enum.Material.Neon, Color = C.warmLight, CastShadow = false, CanCollide = false })
+	if light ~= false then
+		Build.light(globe, "PointLight", { Range = 20, Brightness = 1, Color = C.warmLight })
+	end
+end
+
+-- Theatre spotlight can on a yoke, aimed at `target`.
+function CapitalKit.spot(m: Instance, at: Vector3, target: Vector3, range: number?)
+	local cf = CFrame.lookAt(at, target)
+	local can = Build.cyl(m, cf * CFrame.Angles(0, math.rad(90), 0), 2.2, 1.4, { Material = Enum.Material.Metal, Color = Color3.fromRGB(30, 30, 32) })
+	local lens = Build.part(m, cf * CFrame.new(0, 0, -1.12), Vector3.new(1.1, 1.1, 0.06), { Material = Enum.Material.Neon, Color = Color3.fromRGB(255, 246, 228), CastShadow = false, CanCollide = false })
+	Build.light(lens, "SpotLight", { Face = Enum.NormalId.Front, Range = range or 60, Angle = 24, Brightness = 2.4, Color = Color3.fromRGB(255, 240, 214) })
+	local _ = can
 end
 
 -- Ellipsoid ornament (the "melted" bulbs Aurelion puts on every roofline).

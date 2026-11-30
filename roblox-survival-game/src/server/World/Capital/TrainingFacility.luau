@@ -41,14 +41,13 @@ local function target(p: BasePart, station: string, order: number): BasePart
 	return p
 end
 
--- Hanging station sign: a lacquer board with lime lettering.
+-- Hanging station sign: a walnut board with brass lettering and a brass edge, on black steel rods.
 local function sign(m: Instance, cf: CFrame, text: string)
-	local board = CapitalKit.lacquer(m, cf, Vector3.new(16, 3, 0.4))
-	local gui = Build.sign(board, Enum.NormalId.Back, text, { TextColor3 = C.lime, Font = Enum.Font.Michroma })
-	gui.LightInfluence = 0
-	CapitalKit.neon(m, cf * CFrame.new(0, -1.6, 0.1), Vector3.new(16, 0.15, 0.2), C.magenta)
+	local board = Build.part(m, cf, Vector3.new(16, 3, 0.4), { Material = Enum.Material.Wood, Color = Color3.fromRGB(78, 50, 32) })
+	Build.sign(board, Enum.NormalId.Back, text, { TextColor3 = C.brass, Font = Enum.Font.Bodoni })
+	CapitalKit.brass(m, cf * CFrame.new(0, -1.6, 0), Vector3.new(16.2, 0.2, 0.5))
 	for _, x in { -6, 6 } do
-		CapitalKit.chrome(m, cf * CFrame.new(x, 6, 0), Vector3.new(0.12, 9, 0.12))
+		Build.part(m, cf * CFrame.new(x, 6, 0), Vector3.new(0.12, 9, 0.12), { Material = Enum.Material.Metal, Color = Color3.fromRGB(30, 30, 32) })
 	end
 end
 
@@ -68,7 +67,7 @@ local function buildDummy(m: Model)
 	end
 	-- painted strike marks
 	for _, y in { 4.2, 5.0 } do
-		Build.part(m, CFrame.new(0, y, -1.08), Vector3.new(0.5, 0.5, 0.08), { Material = Enum.Material.SmoothPlastic, Color = C.magenta, CanCollide = false })
+		Build.part(m, CFrame.new(0, y, -1.08), Vector3.new(0.5, 0.5, 0.08), { Material = Enum.Material.Leather, Color = C.velvet, CanCollide = false })
 	end
 end
 
@@ -99,7 +98,7 @@ local function buildArcheryTarget(m: Model)
 	for _, x in { -0.9, 0.9 } do
 		Build.strut(m, Vector3.new(x, 0, 0.8), Vector3.new(x * 0.6, 5.4, 0), 0.25, wood)
 	end
-	local rings: { { any } } = { { 4.6, Color3.fromRGB(236, 232, 220) }, { 3.6, Color3.fromRGB(40, 40, 44) }, { 2.6, C.teal }, { 1.6, C.magenta }, { 0.7, C.lime } }
+	local rings: { { any } } = { { 4.6, Color3.fromRGB(236, 232, 220) }, { 3.6, Color3.fromRGB(40, 40, 44) }, { 2.6, Color3.fromRGB(40, 110, 186) }, { 1.6, Color3.fromRGB(196, 42, 38) }, { 0.7, Color3.fromRGB(232, 194, 44) } }
 	for i, r in rings do
 		Build.cyl(m, CFrame.new(0, 4, -0.1 - i * 0.03) * CFrame.Angles(0, math.rad(90), 0), 0.4, r[1], { Material = Enum.Material.Fabric, Color = r[2] })
 	end
@@ -110,7 +109,8 @@ local function buildClimbingWall(m: Model)
 	Build.part(m, CFrame.new(0, H / 2, -0.5), Vector3.new(W, H, 1), { Material = Enum.Material.Concrete, Color = Color3.fromRGB(110, 106, 120) })
 	Build.part(m, CFrame.new(0, H + 0.3, -2.5), Vector3.new(W, 0.6, 5), lacquer)
 	CapitalKit.gold(m, CFrame.new(0, H + 1.4, 0), Vector3.new(W, 0.2, 0.2))
-	local colors = { C.lime, C.magenta, C.mustard, C.teal, C.violet }
+	-- climbing holds come in plain moulded-resin colours, one per route
+	local colors = { Color3.fromRGB(70, 150, 70), Color3.fromRGB(200, 70, 120), Color3.fromRGB(226, 178, 40), Color3.fromRGB(50, 110, 180), Color3.fromRGB(110, 70, 160) }
 	local rng = Random.new(5)
 	for route = 1, 5 do
 		local x = -12 + (route - 1) * 6
@@ -131,8 +131,8 @@ function TrainingFacility.Build(parent: Instance, origin: CFrame): Info
 	local at = Build.frame(origin)
 	local W, D, H = TrainingFacility.W, TrainingFacility.D, TrainingFacility.H
 
-	-- Shell: glossy floor, ivory finned walls with light strips, skylight roof
-	Build.part(m, at(0, -0.5, 0), Vector3.new(W, 1, D), lacquer)
+	-- Shell: maple sports floor, plaster walls with fins and an oak dado, glazed clerestory roof
+	Build.part(m, at(0, -0.5, 0), Vector3.new(W, 1, D), { Material = Enum.Material.WoodPlanks, Color = Color3.fromRGB(200, 162, 112) })
 	for _, side in { { 0, -D / 2, 0 }, { 0, D / 2, 180 }, { -W / 2, 0, 90 }, { W / 2, 0, -90 } } do
 		local len = if side[3] % 180 == 0 then W else D
 		local wallCf = at(side[1], 0, side[2], side[3])
@@ -140,8 +140,10 @@ function TrainingFacility.Build(parent: Instance, origin: CFrame): Info
 		for x = -len / 2 + 5, len / 2 - 5, 10 do
 			Build.part(m, wallCf * CFrame.new(x, H / 2, 0.6), Vector3.new(1.2, H, 1.2), ivory)
 		end
-		CapitalKit.neon(m, wallCf * CFrame.new(0, 3, 0.05), Vector3.new(len, 0.25, 0.1), C.lime, 0.2)
-		CapitalKit.neon(m, wallCf * CFrame.new(0, H - 2, 0.05), Vector3.new(len, 0.2, 0.1), C.magenta, 0.3)
+		-- oak dado to 4 studs between the fins, capped with a brass rail; dark skirting
+		Build.part(m, wallCf * CFrame.new(0, 2, 0.15), Vector3.new(len, 4, 0.3), { Material = Enum.Material.Wood, Color = Color3.fromRGB(150, 108, 70) })
+		CapitalKit.brass(m, wallCf * CFrame.new(0, 4.05, 0.3), Vector3.new(len, 0.15, 0.3))
+		Build.part(m, wallCf * CFrame.new(0, 0.3, 0.45), Vector3.new(len, 0.6, 0.3), { Material = Enum.Material.Wood, Color = Color3.fromRGB(60, 40, 28), CastShadow = false })
 	end
 	for x = -W / 2, W / 2, 17 do
 		Build.part(m, at(x, H + 0.6, 0), Vector3.new(1.2, 1.2, D), ivory)
@@ -151,11 +153,11 @@ function TrainingFacility.Build(parent: Instance, origin: CFrame): Info
 	end
 	Build.part(m, at(0, H + 0.3, 0), Vector3.new(W, 0.2, D), { Material = Enum.Material.Glass, Color = Color3.fromRGB(220, 235, 245), Transparency = 0.6, CastShadow = false })
 
-	-- Station bays marked out in lime on the floor
+	-- Station bays marked out with painted court lines on the maple
 	local function bay(cx: number, cz: number, w: number, d: number)
 		for _, s in { -1, 1 } do
-			CapitalKit.neon(m, at(cx, 0.02, cz + s * d / 2), Vector3.new(w, 0.04, 0.3), C.lime, 0.4)
-			CapitalKit.neon(m, at(cx + s * w / 2, 0.02, cz), Vector3.new(0.3, 0.04, d), C.lime, 0.4)
+			CapitalKit.paint(m, at(cx, 0.025, cz + s * d / 2), Vector3.new(w, 0.05, 0.3), C.courtLine)
+			CapitalKit.paint(m, at(cx + s * w / 2, 0.025, cz), Vector3.new(0.3, 0.05, d), C.courtLine)
 		end
 	end
 	local stations: { [string]: { sign: CFrame, targets: { BasePart } } } = {}
@@ -185,14 +187,14 @@ function TrainingFacility.Build(parent: Instance, origin: CFrame): Info
 	for i = 1, 5 do
 		local x = -16 + (i - 1) * 8
 		local post = Build.part(m, at(x, 1.6, -24), Vector3.new(1.2, 3.2, 1.2), lacquer)
-		CapitalKit.neon(m, at(x, 3.3, -24), Vector3.new(1.3, 0.2, 1.3), C.lime)
+		CapitalKit.brass(m, at(x, 3.3, -24), Vector3.new(1.3, 0.2, 1.3))
 		target(post, "Bows", i)
 		Prefab.Place("ArcheryTarget", buildArcheryTarget, m, at(x, 0, -44 - (i % 3) * 6, 0), { name = "Target" })
 		if i < 5 then
 			Build.part(m, at(x + 4, 1.2, -38), Vector3.new(0.3, 2.4, 26), ivory)
 		end
 	end
-	CapitalKit.neon(m, at(0, 0.03, -26), Vector3.new(44, 0.04, 0.4), C.magenta)
+	CapitalKit.paint(m, at(0, 0.03, -26), Vector3.new(44, 0.06, 0.4), C.courtLine) -- firing line
 
 	-- Traps (north-east): sand pit with five trap kits
 	station("Traps", 55, -38, 46, 40, 0)
@@ -259,9 +261,9 @@ function TrainingFacility.Build(parent: Instance, origin: CFrame): Info
 	for i = 0, 7 do
 		local a = i / 8 * math.pi * 2
 		Build.part(m, ringC * CFrame.Angles(0, a, 0) * CFrame.new(0, 1, 7.4), Vector3.new(6.4, 2, 1), lacquer)
-		CapitalKit.chrome(m, ringC * CFrame.Angles(0, a + math.pi / 8, 0) * CFrame.new(0, 3.5, 8), Vector3.new(0.5, 3, 0.5))
+		CapitalKit.brass(m, ringC * CFrame.Angles(0, a + math.pi / 8, 0) * CFrame.new(0, 3.5, 8), Vector3.new(0.5, 3, 0.5))
 		for _, y in { 3, 4.4 } do
-			Build.part(m, ringC * CFrame.Angles(0, a, 0) * CFrame.new(0, y, 7.6), Vector3.new(6.2, 0.15, 0.15), { Material = Enum.Material.Fabric, Color = if y < 4 then C.magenta else C.lime, CanCollide = false })
+			Build.part(m, ringC * CFrame.Angles(0, a, 0) * CFrame.new(0, y, 7.6), Vector3.new(6.2, 0.15, 0.15), { Material = Enum.Material.Fabric, Color = if y < 4 then C.velvet else C.ivory, CanCollide = false })
 		end
 	end
 	Build.vcyl(m, ringC * CFrame.new(0, 1.1, 0), 2.2, 15, { Material = Enum.Material.Fabric, Color = Color3.fromRGB(60, 50, 80) })
@@ -285,7 +287,7 @@ function TrainingFacility.Build(parent: Instance, origin: CFrame): Info
 	for i = 0, 5 do
 		local a = i / 6 * math.pi * 2
 		local p = Build.vcyl(m, chamber * CFrame.new(math.sin(a) * 8, 2, math.cos(a) * 6), 4, 1.6, lacquer)
-		CapitalKit.neon(m, chamber * CFrame.new(math.sin(a) * 8, 4.1, math.cos(a) * 6), Vector3.new(1.4, 0.2, 1.4), C.mustard)
+		Build.vcyl(m, chamber * CFrame.new(math.sin(a) * 8, 4.1, math.cos(a) * 6), 0.2, 1.7, { Material = Enum.Material.Metal, Color = C.brass, Reflectance = 0.12 })
 		p:SetAttribute("Assessment", i + 1)
 		table.insert(assessment, p)
 	end
@@ -300,55 +302,63 @@ function TrainingFacility.Build(parent: Instance, origin: CFrame): Info
 	local seated = Library.Variants("Citizen", { pose = "seated" })
 	for k = 0, 4 do
 		local x = -10 + k * 5
-		Build.part(m, gallery * CFrame.new(x, 1.3, 1), Vector3.new(2.6, 1.6, 2), { Material = Enum.Material.SmoothPlastic, Color = C.magenta })
+		Build.part(m, gallery * CFrame.new(x, 1.3, 1), Vector3.new(2.6, 1.6, 2), { Material = Enum.Material.Leather, Color = C.velvet })
 		Library.Place("Citizen", seated[(k * 7) % #seated + 1], m, gallery * CFrame.new(x, 2.1, 1.2)) -- facing the chamber
 	end
 
-	-- Scout Report in the atrium: a holo-table with a miniature of the arena hovering over it
+	-- Scout Report in the atrium: an architect's scale model of the arena under a glass dome
 	local holo = at(-30, 0, 4)
-	Build.vcyl(m, holo * CFrame.new(0, 1.6, 0), 3.2, 10, lacquer)
-	local rim = Build.vcyl(m, holo * CFrame.new(0, 3.25, 0), 0.2, 10.6, { Material = Enum.Material.Metal, Color = C.gold })
+	Build.vcyl(m, holo * CFrame.new(0, 1.6, 0), 3.2, 10, { Material = Enum.Material.Wood, Color = Color3.fromRGB(78, 50, 32) })
+	local rim = Build.vcyl(m, holo * CFrame.new(0, 3.25, 0), 0.2, 10.6, { Material = Enum.Material.Metal, Color = C.brass })
 	rim.Name = "HoloRim"
-	local mini = Build.vcyl(m, holo * CFrame.new(0, 5.2, 0), 0.15, 8, { Material = Enum.Material.Neon, Color = C.teal, Transparency = 0.55, CanCollide = false })
+	local mini = Build.vcyl(m, holo * CFrame.new(0, 3.45, 0), 0.2, 8.4, { Material = Enum.Material.Grass, Color = Color3.fromRGB(86, 110, 60), CanCollide = false })
 	mini.Name = "HoloArena"
-	for i = 0, 11 do -- the Vault's pillars in miniature
+	for i = 0, 11 do -- the Vault's pillars in miniature, carved stone
 		local a = i / 12 * math.pi * 2
-		CapitalKit.neon(m, holo * CFrame.new(math.sin(a) * 1.2, 5.6, math.cos(a) * 1.2), Vector3.new(0.15, 0.7, 0.15), C.teal, 0.3)
+		Build.part(m, holo * CFrame.new(math.sin(a) * 1.2, 3.9, math.cos(a) * 1.2), Vector3.new(0.18, 0.7, 0.18), { Material = Enum.Material.Limestone, Color = C.travertine, CanCollide = false })
 	end
 	local rng = Random.new(3)
-	for _ = 1, 16 do -- forest blips
+	for _ = 1, 16 do -- model trees
 		local a = rng:NextNumber(0, math.pi * 2)
 		local r = rng:NextNumber(2, 3.8)
-		CapitalKit.neon(m, holo * CFrame.new(math.sin(a) * r, 5.5, math.cos(a) * r), Vector3.new(0.3, 0.5, 0.3), C.lime, 0.3)
+		Build.ball(m, holo * CFrame.new(math.sin(a) * r, 3.85, math.cos(a) * r), rng:NextNumber(0.4, 0.7), { Material = Enum.Material.Grass, Color = Color3.fromRGB(52, 84, 46), CanCollide = false, CastShadow = false })
 	end
-	local scoutLight = Build.part(m, holo * CFrame.new(0, 6, 0), Vector3.new(1, 1, 1), { Transparency = 1, CanCollide = false })
-	Build.light(scoutLight, "PointLight", { Range = 16, Brightness = 1.4, Color = C.teal })
-	local scoutSign = Build.part(m, holo * CFrame.new(0, 9, -3), Vector3.new(10, 2, 0.3), lacquer)
-	Build.sign(scoutSign, Enum.NormalId.Back, "SCOUT REPORT", { TextColor3 = C.teal, Font = Enum.Font.Michroma }).LightInfluence = 0
+	CapitalKit.bulb(m, holo * CFrame.new(0, 3.35, 0), Vector3.new(9, 5, 9), { Material = Enum.Material.Glass, Color = Color3.fromRGB(230, 236, 240), Transparency = 0.8, CanCollide = false, CastShadow = false })
+	CapitalKit.pendant(m, holo * CFrame.new(0, H, 0), H - 10, 2, true)
+	local scoutSign = Build.part(m, holo * CFrame.new(0, 2.2, 5.05), Vector3.new(4, 0.8, 0.1), { Material = Enum.Material.Metal, Color = C.brass, CanCollide = false })
+	Build.sign(scoutSign, Enum.NormalId.Back, "SCOUT REPORT", { TextColor3 = Color3.fromRGB(40, 28, 18), Font = Enum.Font.Bodoni })
 	local report = Build.part(m, holo * CFrame.new(0, 3.5, 5.6), Vector3.new(0.2, 0.2, 0.2), { Transparency = 1, CanCollide = false, Name = "ScoutReport", tags = { "ScoutReport" } })
 
-	-- Atrium: spawn ring, hanging timer screens and a lime halo
+	-- Atrium: spawn ring, hanging timer screens and a ring chandelier
 	local spawnC = at(0, 0, 10)
 	CapitalKit.ovalDisc(m, spawnC * CFrame.new(0, 0.05, 0), 18, 0.1, 18, { Material = Enum.Material.Marble, Color = Color3.fromRGB(230, 224, 214), CanCollide = false })
-	CapitalKit.ovalDisc(m, spawnC * CFrame.new(0, 0.08, 0), 19, 0.04, 19, { Material = Enum.Material.Neon, Color = C.lime, CanCollide = false })
+	CapitalKit.ovalDisc(m, spawnC * CFrame.new(0, 0.04, 0), 19, 0.04, 19, { Material = Enum.Material.Metal, Color = C.brass, Reflectance = 0.12, CanCollide = false })
 	local screens: { BasePart } = {}
 	for i = 0, 3 do
 		local face = spawnC * CFrame.Angles(0, i * math.pi / 2, 0) * CFrame.new(0, 16, 6)
 		local scr = Build.part(m, face, Vector3.new(10, 5, 0.4), { Color = Color3.fromRGB(8, 8, 12), Name = "TrainingScreen", tags = { "TrainingScreen" } })
-		local g, label = Build.sign(scr, Enum.NormalId.Back, "TRAINING", { Name = "Text", TextColor3 = C.lime, Font = Enum.Font.Michroma })
+		local g, label = Build.sign(scr, Enum.NormalId.Back, "TRAINING", { Name = "Text", TextColor3 = C.ivory, Font = Enum.Font.Bodoni })
 		g.LightInfluence = 0
 		g.Brightness = 1.6
-		label.TextStrokeColor3 = C.magenta
-		label.TextStrokeTransparency = 0.4
+		label.TextStrokeTransparency = 1
 		table.insert(screens, scr)
 	end
-	CapitalKit.chrome(m, spawnC * CFrame.new(0, 22, 0), Vector3.new(1, 12, 1))
+	-- ring chandelier: a brass hoop on four rods carrying eight opal globes
+	Build.part(m, spawnC * CFrame.new(0, 22, 0), Vector3.new(0.6, 12, 0.6), { Material = Enum.Material.Metal, Color = Color3.fromRGB(30, 30, 32) })
 	for i = 0, 23 do
 		local a = i / 24 * math.pi * 2
-		CapitalKit.neon(m, spawnC * CFrame.new(0, 19.5, 0) * CFrame.Angles(0, a, 0) * CFrame.new(0, 0, 8), Vector3.new(2.3, 0.4, 0.4), C.lime)
+		CapitalKit.brass(m, spawnC * CFrame.new(0, 19.5, 0) * CFrame.Angles(0, a, 0) * CFrame.new(0, 0, 8), Vector3.new(2.2, 0.35, 0.35))
+	end
+	for i = 0, 3 do
+		local a = i / 4 * math.pi * 2
+		Build.strut(m, (spawnC * CFrame.new(0, 26, 0)).Position, (spawnC * CFrame.Angles(0, a, 0) * CFrame.new(0, 19.5, 8)).Position, 0.1, { Material = Enum.Material.Metal, Color = C.brass, CastShadow = false })
+	end
+	for i = 0, 7 do
+		local a = (i + 0.5) / 8 * math.pi * 2
+		CapitalKit.pendant(m, spawnC * CFrame.Angles(0, a, 0) * CFrame.new(0, 19.3, 8), 0.6, 1.6, false)
 	end
 	local atriumLight = Build.part(m, spawnC * CFrame.new(0, 18, 0), Vector3.new(1, 1, 1), { Transparency = 1, CanCollide = false })
-	Build.light(atriumLight, "PointLight", { Range = 40, Brightness = 1.4, Color = Color3.fromRGB(255, 246, 236) })
+	Build.light(atriumLight, "PointLight", { Range = 40, Brightness = 1.4, Color = C.warmLight })
 	-- Topiary and potted plants dress the atrium edges (from the library)
 	local topiary = Library.Variants("Bush", { type = "topiary" })
 	local potted = Library.Variants("Plant", { type = "potted" })

@@ -18,8 +18,8 @@ local player = Players.LocalPlayer
 
 local PrepController = {}
 
-local LIME = Color3.fromRGB(170, 255, 40)
-local MAGENTA = Color3.fromRGB(255, 50, 180)
+local LIME = Color3.fromRGB(236, 214, 160) -- warm ivory-gold (capital accent)
+local MAGENTA = Color3.fromRGB(196, 70, 64) -- muted red (warnings)
 local GOLD = Color3.fromRGB(226, 190, 90)
 
 local RECRUIT_ORDER = { "Blades", "Bows", "Survival", "Traps", "Climbing" }
