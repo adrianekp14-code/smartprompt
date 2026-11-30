@@ -7,6 +7,7 @@ local CollectionService = game:GetService("CollectionService")
 local Workspace = game:GetService("Workspace")
 
 local Theme = require(game:GetService("ReplicatedStorage").Shared.Theme)
+local TexturePack = require(game:GetService("ReplicatedStorage").Shared.TexturePack)
 
 export type Props = { [string]: any }
 export type At = (x: number, y: number, z: number, ry: number?) -> CFrame
@@ -47,6 +48,9 @@ local function base(inst: BasePart, parent: Instance, cf: CFrame, size: Vector3,
 	inst.CFrame = cf
 	inst.Material = Enum.Material.SmoothPlastic
 	apply(inst, props)
+	if TexturePack.Active then
+		inst.Color = TexturePack.Tint(inst.Material, inst.Color)
+	end
 	inst.Parent = parent
 	return inst
 end
@@ -69,6 +73,9 @@ function Build.truss(parent: Instance, cf: CFrame, height: number, props: Props?
 	t.Size = Vector3.new(2, math.max(2, math.floor(height / 2) * 2), 2)
 	t.CFrame = cf
 	apply(t, props)
+	if TexturePack.Active then
+		t.Color = TexturePack.Tint(t.Material, t.Color)
+	end
 	t.Parent = parent
 	return t
 end
@@ -238,6 +245,11 @@ end
 -- Repaint the top layer of the ground (paths, patches) without changing its height.
 function Build.paint(cf: CFrame, size: Vector3, material: Enum.Material)
 	terrain:FillBlock(cf * CFrame.new(0, -2, 0), Vector3.new(size.X, 4, size.Z), material)
+end
+
+-- Recolour an existing part, keeping the texture-pack tint rule.
+function Build.setColor(part: BasePart, color: Color3)
+	part.Color = if TexturePack.Active then TexturePack.Tint(part.Material, color) else color
 end
 
 function Build.palette(): Theme.Palette

@@ -45,79 +45,126 @@ local function laundryLine(m: Instance, a: Vector3, b: Vector3, colors: { Color3
 	end
 end
 
+-- Rectangle helper in local coordinates: x0..x1, z0..z1.
+local function rect(at: At, x0: number, x1: number, z0: number, z1: number): (CFrame, number, number)
+	return at((x0 + x1) / 2, 0, (z0 + z1) / 2), x1 - x0, z1 - z0
+end
+
+-- The Calling pens: barrier units (6 studs) and raised standing plates, all on one grid.
+-- Pens span x ±4..±46 and z -18..36 (7 x 9 units).
+local function pens(m: Instance, at: At)
+	local p = Build.model(m, "CallingPens")
+	local y = 0.85
+	for _, s in { -1, 1 } do
+		local inner, outer = s * 4, s * 46
+		local x0 = math.min(inner, outer)
+		Arch.Run(p, "Barrier", at(x0, y, -18), 7) -- front rail
+		Arch.Run(p, "Barrier", at(inner, y, -18, -90), 9) -- aisle side
+		Arch.Run(p, "Barrier", at(outer, y, -18, -90), 9) -- outer side
+		for c = 0, 6 do
+			for r = 0, 8 do
+				Build.part(p, at(s * (7 + c * 6), y + 0.05, -15 + r * 6), Vector3.new(1.4, 0.1, 1.4), {
+					Material = Enum.Material.Plastic,
+					Color = Color3.fromRGB(104, 90, 54),
+					CastShadow = false,
+					CanCollide = false,
+				})
+			end
+		end
+	end
+end
+
 function Town.Build(m: Model, at: At, hold: HoldInfo)
 	local accent = HoldKit.dim(hold.accent, 0.85)
 	local streets = Build.model(m, "Streets")
 
-	-- Paving
-	Arch.Plaza(streets, at(0, 0, -1.5), 100, 95)
+	-- Paving: exact, non-overlapping rectangles (roads top 0.25, sidewalks/plaza top 0.85)
+	Arch.Plaza(streets, rect(at, -50, 50, -49, 46))
 	for _, s in { -1, 1 } do
-		Arch.Road(streets, at(s * 55, 0, -15), 10, 150)
-		Arch.Sidewalk(streets, at(s * 63, 0, -15), 6, 150)
-		Arch.Sidewalk(streets, at(s * 38, 0, 60), 56, 4)
-		Arch.Sidewalk(streets, at(s * 8, 0, 137), 4, 154)
+		local function sx(a: number, b: number): (number, number)
+			return math.min(s * a, s * b), math.max(s * a, s * b)
+		end
+		local a0, a1 = sx(50, 60)
+		Arch.Road(streets, rect(at, a0, a1, -90, 46))
+		local b0, b1 = sx(60, 66)
+		Arch.Sidewalk(streets, rect(at, b0, b1, -90, 58))
+		local c0, c1 = sx(40, 50)
+		Arch.Sidewalk(streets, rect(at, c0, c1, -90, -49))
+		local d0, d1 = sx(6, 66)
+		Arch.Sidewalk(streets, rect(at, d0, d1, 58, 62))
+		local e0, e1 = sx(6, 10)
+		Arch.Sidewalk(streets, rect(at, e0, e1, 62, 214))
 	end
-	Arch.Road(streets, at(0, 0, 52), 132, 12)
-	-- Paving seams: the square was laid in great concrete-edged bays
-	local seam = { Material = Enum.Material.Concrete, Color = Color3.fromRGB(70, 68, 65), CastShadow = false, CanCollide = false }
-	for x = -40, 40, 20 do
-		Build.part(streets, at(x, 0.86, -1.5), Vector3.new(0.6, 0.04, 95), seam)
-	end
-	for z = -30, 40, 14 do
-		Build.part(streets, at(0, 0.86, z), Vector3.new(100, 0.04, 0.6), seam)
-	end
-	Build.part(streets, at(0, 0.86, -1.5), Vector3.new(101, 0.03, 96), {
-		Material = Enum.Material.Concrete, Color = Color3.fromRGB(80, 78, 74), Transparency = 0.85, CastShadow = false, CanCollide = false,
-	})
-	Arch.Road(streets, at(0, 0, 136), 12, 156)
+	Arch.Road(streets, rect(at, -60, 60, 46, 58))
+	Arch.Road(streets, rect(at, -6, 6, 58, 214))
 
 	-- Hold Authority hall and the Calling stage in front of it
 	Arch.Hall(m, at(0, 0, -69), accent, hold.name:upper() .. " HOLD AUTHORITY")
 	HoldKit.CallingStage(m, at(0, 0.85, -28), hold, false)
-	HoldKit.Pens(m, at(0, 0.1, 0), 44, -18, 34, 4)
+	pens(m, at)
 
 	-- Tenement frontage around the square
 	local n = 0
-	local function tenement(cf: CFrame, o: Arch.TenementOptions, signs: { [string]: string }?)
+	local function tenement(cf: CFrame, o: Arch.TenementOptions, signs: { [string]: string }?, banners: boolean?)
 		n += 1
 		local s: { [string]: string } = signs or {}
 		s.Block = s.Block or tostring(n)
 		s.Number = s.Number or tostring(n)
-		return Arch.Tenement(m, cf, o, accent, hold.index * 100 + n, s)
+		local t = Arch.Tenement(m, cf, o, accent, hold.index * 100 + n, s)
+		local W = o.bays * Arch.BAY
+		local front = (o.depth or 12) / 2
+		local top = Arch.PLINTH + o.floors * Arch.STOREY
+		if banners then
+			for _, b in { 2, o.bays - 2 } do
+				Arch.Banner(m, cf * CFrame.new(-W / 2 + b * Arch.BAY, top - 0.6, front))
+			end
+		end
+		-- Surveillance on both front corners, angled across the street
+		for _, sgn in { -1, 1 } do
+			Arch.Camera(m, cf * CFrame.new(sgn * (W / 2 - 0.6), Arch.PLINTH + Arch.STOREY + 3, front + Arch.Layers.PILASTER) * CFrame.Angles(0, math.rad(-sgn * 30), 0))
+		end
+		return t
 	end
 	tenement(at(-72, 0, -22, 90), {
 		bays = 8, floors = 4, wall = "brick", variant = 1,
-		ground = { "window", "shop", "door", "window", "shut", "shop", "door", "window" },
-	}, { Shop2 = "TAILOR · MENDING", Shop6 = "RATION OFFICE" })
+		ground = { "window", "shop", "door", "poster", "shut", "shop", "door", "window" },
+	}, { Shop2 = "TAILOR · MENDING", Shop6 = "RATION OFFICE" }, true)
 	tenement(at(-72, 0, 26, 90), {
 		bays = 6, floors = 3, wall = "render", variant = 2,
-		ground = { "window", "door", "shop", "shut", "door", "window" },
+		ground = { "window", "door", "shop", "shut", "door", "poster" },
 	}, { Shop3 = "INFIRMARY" })
 	tenement(at(72, 0, -22, -90), {
 		bays = 8, floors = 4, wall = "brick", variant = 3,
-		ground = { "window", "shop", "door", "window", "shut", "shop", "door", "window" },
-	}, { Shop2 = "TELEGRAPH", Shop6 = "WORK ASSIGNMENTS" })
+		ground = { "window", "shop", "door", "window", "poster", "shop", "door", "window" },
+	}, { Shop2 = "TELEGRAPH", Shop6 = "WORK ASSIGNMENTS" }, true)
 	tenement(at(72, 0, 26, -90), {
 		bays = 6, floors = 3, wall = "brick", variant = 4,
-		ground = { "window", "door", "shut", "shop", "door", "window" },
+		ground = { "poster", "door", "shut", "shop", "door", "window" },
 	}, { Shop4 = "COMMISSARY" })
 	for _, s in { -1, 1 } do
 		tenement(at(s * 34, 0, 68, 180), {
 			bays = 8, floors = 3, wall = if s < 0 then "render" else "brick", variant = 5 + (s + 1) / 2,
-			ground = { "window", "door", "window", "shop", "shut", "window", "door", "window" },
+			ground = { "window", "door", "poster", "shop", "shut", "window", "door", "window" },
 		}, { Shop4 = if s < 0 then "BAKERY · BY CARD" else "BOOTS · REPAIRS" })
 		tenement(at(s * 16, 0, 100, if s < 0 then 90 else -90), {
 			bays = 8, floors = 3, wall = "brick", variant = 7 + (s + 1) / 2,
-			ground = { "door", "window", "window", "door", "window", "window", "door", "window" },
+			ground = { "door", "window", "poster", "door", "window", "window", "door", "window" },
 		})
 	end
 
 	-- Viewing screen on the roof of the east block, looking over the square
-	HoldKit.ViewingScreen(m, at(70, Arch.PLINTH + 4 * Arch.STOREY + 1.05, -22, -90), hold)
+	HoldKit.ViewingScreen(m, at(70, Arch.TenementHeight(4), -22, -90), hold)
 
-	-- Ration queue on the sidewalk outside the ration office
-	HoldKit.CrowdBarrier(m, at(-63.5, 0.85, -16).Position, at(-63.5, 0.85, 0).Position)
-	HoldKit.CrowdBarrier(m, at(-61, 0.85, -16).Position, at(-61, 0.85, 0).Position)
+	-- Ration queue lanes on the sidewalk outside the ration office
+	Arch.Run(m, "Barrier", at(-64.4, 0.85, -37, -90), 2)
+	Arch.Run(m, "Barrier", at(-61.8, 0.85, -37, -90), 2)
+
+	-- Concrete barriers fence the square off from the side streets (one gap each side)
+	for _, s in { -1, 1 } do
+		Arch.Run(m, "Jersey", at(s * 48.9, 0.85, -34, -90), 2)
+		Arch.Run(m, "Jersey", at(s * 48.9, 0.85, -14, -90), 8)
+		Arch.Booth(m, at(s * 46, 0.85, 41, if s < 0 then 90 else -90))
+	end
 
 	-- Laundry strung across the avenue and the alleys: the only colour the Hold owns
 	local cloth = {
@@ -128,27 +175,22 @@ function Town.Build(m: Model, at: At, hold: HoldInfo)
 		local y = Arch.PLINTH + (if i % 2 == 0 then 2 else 1) * Arch.STOREY + 3
 		laundryLine(m, at(-9.7, y, z).Position, at(9.7, y, z).Position, cloth, hold.index * 10 + i)
 	end
-	for _, s in { -1, 1 } do
-		laundryLine(m, at(s * 70, 24, 2.2).Position, at(s * 72, 26, 7.8).Position, cloth, hold.index + s)
-	end
 
 	-- Square furniture
-	HoldKit.PactStone(m, at(40, 0.85, 40, -130), hold)
+	HoldKit.PactStone(m, at(36, 0.85, 41, -150), hold)
 	HoldKit.VictorsPlinth(m, at(-28, 0.85, 41, 180), hold)
-	HoldKit.Watchtower(m, at(-45, 0.85, 41), 40)
-	HoldKit.NoticeBoard(m, at(46, 0.85, -42, -120), hold)
-	for _, p in { { 48, -46 }, { -48, -46 }, { 48, 44 } } do
+	HoldKit.Watchtower(m, at(-45, 0.85, -42), 40)
+	HoldKit.NoticeBoard(m, at(44, 0.85, -44, -120), hold)
+	for _, p in { { 46, -48 }, { -36, -47 } } do
 		HoldKit.Speaker(m, at(p[1], 0.85, p[2]), 18)
 	end
-	for _, x in { -14, 14, 26 } do
+	for _, x in { -14, 14 } do
 		Arch.Bench(m, at(x, 0.85, 44.2, 180))
 	end
-	HoldKit.FireBarrel(m, at(-20, 0.85, 64.5))
-	HoldKit.FireBarrel(m, at(52, 0.85, 64.5))
-	HoldKit.Puddle(m, at(22, 0.85, 20), 6, 3.5)
-	HoldKit.Puddle(m, at(-56, 0.25, 30), 5, 9)
+	HoldKit.FireBarrel(m, at(-20, 0.85, 60))
+	HoldKit.FireBarrel(m, at(52, 0.85, 60))
 
-	-- Sodium lamps along every street
+	-- Sodium lamps along every street, on the curb line
 	for i, z in { -76, -52, -28, -4, 20, 42 } do
 		Arch.Lamp(m, at(-60.6, 0.85, z, 90), i == 4)
 		Arch.Lamp(m, at(60.6, 0.85, z, -90), i == 2)

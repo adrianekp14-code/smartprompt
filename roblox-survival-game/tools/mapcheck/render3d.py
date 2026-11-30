@@ -96,6 +96,54 @@ MATERIAL_TINT = {
 }
 
 
+# ---------------------------------------------------------------- textures
+
+import os as _os
+_TEX_DIR = _os.path.abspath(_os.path.join(_os.path.dirname(__file__), "..", "..", "textures"))
+TEXTURES_ON = False
+_MAT_NAMES: list[str] = []
+_TEX: dict[int, tuple[np.ndarray, float]] = {}
+
+
+def material_id(name: str) -> int:
+    if name not in _MAT_NAMES:
+        _MAT_NAMES.append(name)
+    return _MAT_NAMES.index(name)
+
+
+def enable_textures():
+    """Load the generated texture pack, keyed by the Roblox base material it overrides."""
+    global TEXTURES_ON
+    import sys as _sys
+    _sys.path.insert(0, _os.path.join(_os.path.dirname(__file__), "..", "textures"))
+    from make_textures import MATERIALS
+    for name, (_gen, base, studs, _st) in MATERIALS.items():
+        path = _os.path.join(_TEX_DIR, f"{name}_color.png")
+        if _os.path.exists(path):
+            img = np.asarray(Image.open(path).convert("RGB")).astype(np.float64) / 255
+            _TEX[material_id(base)] = (srgb_to_lin(img), float(studs))
+    TEXTURES_ON = True
+
+
+def apply_textures(albedo, mats, world, N):
+    out = albedo.copy()
+    ax = np.abs(N)
+    dom = np.argmax(ax, axis=-1)
+    for mid, (tex, studs) in _TEX.items():
+        mask = mats == mid
+        if not mask.any():
+            continue
+        w = world[mask]
+        d = dom[mask]
+        u = np.where(d == 1, w[:, 0], np.where(d == 0, w[:, 2], w[:, 0]))
+        v = np.where(d == 1, w[:, 2], -w[:, 1])
+        h, wd = tex.shape[:2]
+        ui = ((u / studs) % 1 * wd).astype(int) % wd
+        vi = ((v / studs) % 1 * h).astype(int) % h
+        out[mask] = albedo[mask] * tex[vi, ui]
+    return out
+
+
 def vec(s):
     return tuple(float(x) for x in s.split(","))
 
@@ -112,9 +160,10 @@ class Scene:
         self.col = []
         self.emit = []
         self.alpha = []
+        self.mat = []
         self.lights = []
 
-    def add_part(self, shape, p, ax, ay, az, color, transparency, material):
+    def add_part(self, shape, p, ax, ay, az, color, transparency, material, matid=-1):
         v, t = SHAPE_TRIS[shape]
         m = np.array([ax, ay, az])  # rows are axis vectors
         world = v @ m + np.array(p)
@@ -128,6 +177,7 @@ class Scene:
         self.col.append(np.repeat(c[None], n, 0))
         self.emit.append(np.full(n, emissive))
         self.alpha.append(np.full(n, 1.0 - transparency))
+        self.mat.append(np.full(n, matid))
 
     def add_terrain(self, ops, half, step=4.0):
         xs = np.arange(-half, half + step, step)
@@ -161,7 +211,7 @@ class Scene:
                     H[upd] = np.maximum(H[upd], top)
                     M[upd] = mat
         rng = np.random.default_rng(3)
-        tris, cols = [], []
+        tris, cols, mats = [], [], []
         ny, nx = H.shape
         for i in range(ny - 1):
             for j in range(nx - 1):
@@ -177,18 +227,23 @@ class Scene:
                 tris.append((a, d, cc))
                 cols.append(c)
                 cols.append(c)
+                mid = material_id(mat)
+                mats.append(mid)
+                mats.append(mid)
         if tris:
             t = np.array(tris)
             self.tri.append(t)
             self.col.append(np.array(cols))
             self.emit.append(np.zeros(len(t), bool))
             self.alpha.append(np.ones(len(t)))
+            self.mat.append(np.array(mats))
 
     def finalize(self):
         self.T = np.concatenate(self.tri)
         self.C = srgb_to_lin(np.concatenate(self.col))
         self.E = np.concatenate(self.emit)
         self.A = np.concatenate(self.alpha)
+        self.M = np.concatenate(self.mat).astype(int)
         n = np.cross(self.T[:, 1] - self.T[:, 0], self.T[:, 2] - self.T[:, 0])
         ln = np.linalg.norm(n, axis=1, keepdims=True)
         self.N = n / np.maximum(ln, 1e-9)
@@ -215,7 +270,7 @@ def load_scene(lines, hold, terrain_half=460):
                 kind = "cyl"
             elif "Ball" in shape:
                 kind = "ball"
-            s.add_part(kind, vec(f[4]), vec(f[5]), vec(f[6]), vec(f[7]), (float(f[8]), float(f[9]), float(f[10])), transp, mat)
+            s.add_part(kind, vec(f[4]), vec(f[5]), vec(f[6]), vec(f[7]), (float(f[8]), float(f[9]), float(f[10])), transp, mat, material_id(mat))
         elif f[0] == "L":
             s.lights.append((vec(f[3]), float(f[4]), float(f[5]), (float(f[6]), float(f[7]), float(f[8])), f[2]))
         elif f[0] == "T":
@@ -351,6 +406,9 @@ def render(scene: Scene, pos, target, out_path, W=1280, H=720, fov=60, tint=(0.6
     N = np.where(flip, -N, N)
     albedo = scene.C[ids]
     emissive = scene.E[ids]
+    if TEXTURES_ON:
+        mats = np.where(hit, scene.M[ids], -1)
+        albedo = apply_textures(albedo, mats, world, N)
 
     # Shadow map (orthographic from the sun)
     sr, su, sf = look_basis(np.zeros(3), -SUN_DIR)

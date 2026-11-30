@@ -1,6 +1,6 @@
-# THE TITHE: Game Design Document (v0.2)
+# THE TITHE: Game Design Document (v0.3)
 
-> v0.2 locks in the owner's decisions (see the "Decisions log" at the bottom). Technical and platform notes are in `RESEARCH.md`.
+> v0.3: Aurelion is a run of four stages, not a city (see section 2b). v0.2 locked in the owner's decisions (see the "Decisions log" at the bottom). Technical and platform notes are in `RESEARCH.md`.
 
 ## 0. The pitch
 
@@ -37,21 +37,32 @@ Roblox lets one game have several **places** (separate worlds), and players can 
 
 | Place | What's in it | Server type |
 |---|---|---|
-| **The Realm** (start place) | All 12 Holds + Aurelion + the rail network | Normal public servers (~30 players) |
-| **The Arena** | Champions' Training Center + Showcase stage + the arena map + launch lifts | **Reserved private server**, one per Tithe, created on demand |
+| **The Realm** (start place) | All 12 Holds (each with its town centre, where its Calling happens) + the rail network | Normal public servers (~30 players) |
+| **The Arena** | Aurelion's four stages (Training Facility, Styling Suite, Send-off Stadium, Launch Hall) + the arena map | **Reserved private server**, one per Tithe, created on demand |
 
 **Why the Holds stay together in one place:** if each Hold were its own place, a quiet game would feel empty (two people in a Hold, alone), friends in different Holds couldn't meet, and the Calling couldn't happen everywhere at once. `StreamingEnabled` means a player only loads the area near them, so 12 spread-out Holds don't cost performance. Holds are placed far apart on the map and connected by rail, so they feel separated, which fits the lore. If performance ever needs it, individual Holds can later be split into their own places.
 
 **The trip:**
 1. The Calling happens in the Realm server.
 2. The Champions are teleported together into a new Arena server. We save their original server's ID first.
-3. Training → Showcase → lifts → the Tithe → Victor ceremony all happen there.
+3. Training → Styling → the Send-off → the Launch Hall → the Tithe → Victor ceremony all happen there.
 4. Everyone is teleported **back to their original Realm server**. If that server is full or has closed, they go to the server with the most of their friends, or a fresh one. Progress is always saved either way.
    - We also set Roblox's *Server Fill* setting to keep a few spare slots per server, so returns usually succeed.
 
 **Many Tithes at once:** every Calling makes a new Arena server, so a big game can have dozens of Tithes running at the same time. A Realm server can start its next Calling while its last Tithe is still finishing.
 
 **Spectating from the Realm:** the Arena server sends live updates (who's left, eliminations, a top-down map with player dots, sponsor drops, highlight cards) to the Realm screens. Players who want to see more can press **"Watch in person"** to teleport into the Arena server as an audience member in the sky-stands (no gameplay effect), and they return the same way.
+
+### 2b. Aurelion: four stages, not a city (v0.3)
+
+Nobody travels to a capital city. Each Hold's Calling happens in its own town centre (in front of its Hold Authority hall). Aurelion is only ever seen as a run of four staged spaces, all in the Arena place:
+
+1. **The Training Facility.** An indoor complex of halls and stations (blades, bows, traps, survival, climbing, sparring ring, assessment chamber). Section 6 still applies.
+2. **The Styling Suite.** A glossy dressing hall. Champions who have formed an alliance choose their outfits for the Tithe together (cosmetic, with an alliance colour/emblem). Solo Champions choose alone.
+3. **The Send-off.** A stadium packed with rich, garish Aurelian bots cheering and jeering. It's a show to them. Champions parade on a moving platform, take a bow in the spotlight, and their Rating is revealed. Realm spectators see it live.
+4. **The Launch Hall.** A dark concrete chamber under the arena. Each Champion stands on their own steel plate in a glass tube, and the plates rise together into the arena for the countdown.
+
+**Alliances, not teams.** Champions can ally (Pacts start allied), but there is only ever **one Victor**. Being drawn with others from your Hold doesn't make you a team, and alliances still break at 4 left.
 
 ---
 
@@ -281,9 +292,9 @@ A server-wide event that happens occasionally and breaks the routine.
 1. **Foundation code:** data saving, character creation (name, boy/girl, look), random Hold assignment, config, the two-place teleport system.
 2. **The Realm map, polished:**
    - **2a. The 12 Holds,** one at a time, each with a square, a Calling stage, workplaces, bunkhouses and its own look. These are built with code-driven construction so they can be tweaked and re-themed.
-   - **2b. Aurelion:** the future-rich capital, the rail network and the Grand Gate.
+   - **2b. The rail network** between Holds. (No Aurelion city: see section 2b.)
 3. **The Calling:** timer, draw rules, gender backups, Pacts, volunteering, fleeing chase, cutscenes.
-4. **Arena place:** Training Center, Showcase stage, lifts, and **The Hollow** (polished).
+4. **Arena place:** the four Aurelion stages (Training Facility, Styling Suite, Send-off Stadium with bot crowd, Launch Hall with rising plates) and **The Hollow** (polished).
 5. **Tithe gameplay:** loot, combat, survival, storm, Recall, bots, AI Director, Edicts.
 6. **Spectating & sponsoring** across servers.
 7. **Jobs & economy** (12 minigames), progression, Victors.
@@ -308,3 +319,7 @@ A server-wide event that happens occasionally and breaks the routine.
 | Art | Dark dystopia. Capital = garish future-rich |
 | Capital player jobs | Later (NPCs at launch) |
 | Uprising | **Yes**, approved |
+| Capital (v0.3) | **Not a city.** Four stages in the Arena place: Training Facility → Styling Suite (alliances pick outfits) → Send-off Stadium (rich bot crowd) → Launch Hall (plates rise into the arena) |
+| Where the Calling happens | In each Hold's own town centre, in front of its Hold Authority hall |
+| Teams | **None.** Alliances only, one Victor |
+| Visual priority | Full effort on what players actually see (town centres, the stages, the arena). Custom texture pack for every main material |

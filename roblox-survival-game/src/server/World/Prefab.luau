@@ -9,6 +9,8 @@
 --   * parts with Role = "Sign" get text from `signs[part.Name]`
 -- Change a template once and every copy in every Hold changes with it.
 
+local Build = require(script.Parent.Build)
+
 local Prefab = {}
 
 export type Builder = (model: Model) -> ()
@@ -16,6 +18,7 @@ export type Builder = (model: Model) -> ()
 export type PlaceOptions = {
 	accent: Color3?,
 	litChance: number?, -- 0..1, default 0.55
+	boardedChance: number?, -- 0..1 share of windows boarded up with planks
 	seed: number?,
 	signs: { [string]: string }?,
 	name: string?,
@@ -58,9 +61,14 @@ function Prefab.Place(key: string, builder: Builder, parent: Instance, cf: CFram
 		if d:IsA("BasePart") then
 			local role = d:GetAttribute("Role")
 			if role == "Accent" and o.accent then
-				d.Color = o.accent
+				Build.setColor(d, o.accent)
 			elseif role == "Window" then
-				if rng:NextNumber() < lit then
+				local roll = rng:NextNumber()
+				if roll < (o.boardedChance or 0) then
+					d.Material = Enum.Material.WoodPlanks
+					Build.setColor(d, Color3.fromRGB(78, 64, 50))
+					d.Transparency = 0
+				elseif rng:NextNumber() < lit then
 					d.Material = Enum.Material.Neon
 					-- slight variation in warmth, like different bulbs behind dirty glass
 					d.Color = WINDOW_LIT:Lerp(Color3.fromRGB(92, 82, 66), rng:NextNumber() * 0.5)

@@ -39,8 +39,10 @@ def module_name(filename: str) -> str:
     return name
 
 
-def bundle() -> str:
+def bundle(textures: bool = False) -> str:
     out: list[str] = []
+    if textures:
+        out.append("local _G = { __TEXTURE_PREVIEW = true }")
     mock = open(os.path.join(HERE, "RobloxMock.luau"), encoding="utf-8").read()
     out.append("local M = (function()\n" + mock + "\nend)()")
     out.append(
@@ -226,12 +228,13 @@ def main() -> int:
     ap.add_argument("--shots", default=None, help="directory to write 3D preview shots into")
     ap.add_argument("--only-shot", default=None, help="render just this shot name")
     ap.add_argument("--width", type=int, default=1280)
+    ap.add_argument("--textures", action="store_true", help="preview with the texture pack active")
     args = ap.parse_args()
 
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, "bundle.luau")
         with open(path, "w", encoding="utf-8") as fh:
-            fh.write(bundle())
+            fh.write(bundle(args.textures))
         proc = subprocess.run([args.luau, path], capture_output=True, text=True)
     lines = proc.stdout.splitlines()
     if proc.returncode != 0 or "DONE" not in lines:
@@ -258,7 +261,9 @@ def main() -> int:
         print("Rendered", args.out)
     if args.shots:
         sys.path.insert(0, HERE)
-        from render3d import load_scene, render as render_shot
+        from render3d import load_scene, render as render_shot, enable_textures
+        if args.textures:
+            enable_textures()
         from shots import SHOTS, DEFAULT
         os.makedirs(args.shots, exist_ok=True)
         scene = load_scene(lines, args.hold)
