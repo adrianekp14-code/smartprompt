@@ -107,8 +107,10 @@ The Tithe uses two places. The Realm (`default.project.json`) holds the Holds. T
    rojo serve arena.project.json --port 34873
    ```
    In the Arena place, use **Plugins → Rojo → Connect** to `localhost:34873`.
-3. Press **Play** in the Arena place to watch the whole show solo with 11 bot Champions:
-   the parade → each Champion's bow in the spotlight → descent to the Launch Hall → countdown → plates rise → countdown → GO.
+3. Press **Play** in the Arena place to run the whole Tithe lead-up solo, with 11 bot Champions:
+   - **Training** (5 min, 2.5 in Studio). Walk to a station and trigger its first target, then hit the highlighted targets in order. Your best station earns a **Starting Edge**. Take the **Assessment** in the glass chamber (6 pillars, 30 s) while the judges watch. Read the **Scout Report** at the holo-table. Walk up behind another Champion to **propose an alliance**. Press **READY** to skip once everyone is ready. You get your **Rating (1–12)** at the end.
+   - **Styling** (75 s, 45 in Studio). Your alliance gathers at a vanity booth and picks one of 12 outfits. Everyone also wears the alliance's colour band.
+   - **Send-off** (parade, then your bow in the spotlight with your Rating), then the **Launch Hall** → plates rise → GO.
 4. Publish the Arena place, copy its place id into `Config.Places.ArenaPlaceId` (in `src/shared/Config.luau`) and republish the Realm. From then on, Champions are teleported after every Calling. Teleports only work in a published game, not in Studio.
 
 To look at the stages in edit mode, run this in the Arena place's Command Bar:
@@ -144,9 +146,12 @@ src/server/  -> ServerScriptService.Server
   World/Materials            installs the texture pack as MaterialVariants + base-material overrides
   World/Library              the reusable asset library API (Place, Variants, Scatter, Showcase)
   World/Assets/*             generators: Trees, Bushes, Plants, Rocks, Garbage, Clutter, Citizens (+ Kit helpers)
-  World/Capital/*            capital stages: CapitalKit (style), Stadium, LaunchHall, ArenaWorld
-src/arena/                 Arena place server: ArenaMain + Flow (parade, spotlight, launch hall, rise)
-src/arenaclient/           Arena place client: StageController (banners, name cards, camera, confetti, crowd)
+  World/Capital/*            capital stages: CapitalKit (style), TrainingFacility, StylingSuite, OutfitGear,
+                             Stadium, LaunchHall, ArenaWorld
+src/arena/                 Arena place server: ArenaMain, Flow, Training (drills, assessment, rating,
+                             alliances, ready), Styling (alliance outfits), Bodies (positioning helpers)
+src/arenaclient/           Arena place client: StageController (show UI, camera, crowd), PrepController
+                             (training HUD, drill highlights, invites, rating, outfit picker)
 arena.project.json         Rojo project for the Arena place
   World/HoldKit              shared Hold set pieces (Calling stage, pens, Pact Stone, Viewing screen, station...)
   World/Holds/Ironvale       Hold I, fully built

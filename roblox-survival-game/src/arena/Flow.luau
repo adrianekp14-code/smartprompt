@@ -20,16 +20,20 @@ local ArenaWorld = require(World.Capital.ArenaWorld)
 local Stadium = require(World.Capital.Stadium)
 local LaunchHall = require(World.Capital.LaunchHall)
 
+local Bodies = require(script.Parent.Bodies)
+local Training = require(script.Parent.Training)
+local Styling = require(script.Parent.Styling)
+
 local Flow = {}
 
-export type Champion = {
-	name: string,
-	hold: string,
-	gender: string,
-	player: Player?,
-	bot: Model?,
-	userId: number?,
-}
+export type Champion = Bodies.Champion
+
+local function champion(name: string, hold: string, gender: string, player: Player?, userId: number?, tithes: number?): Champion
+	return {
+		name = name, hold = hold, gender = gender, player = player, userId = userId, tithes = tithes or 0,
+		rating = 0, edge = nil, alliance = 0, outfit = 7, drills = {}, assessment = 0,
+	}
+end
 
 local cfg = Config.Arena
 local rng = Random.new()
@@ -118,21 +122,22 @@ local function gatherRoster(): { Champion }
 	if type(data) == "table" and type(data.champions) == "table" then
 		for _, e in data.champions do
 			local player = if type(e.userId) == "number" then Players:GetPlayerByUserId(e.userId) else nil
-			table.insert(roster, {
-				name = tostring(e.name or "Champion"),
-				hold = if Holds.IsValid(e.hold) then e.hold else "Ironvale",
-				gender = tostring(e.gender or "Boy"),
-				player = player,
-				userId = e.userId,
-			})
+			table.insert(roster, champion(
+				tostring(e.name or "Champion"),
+				if Holds.IsValid(e.hold) then e.hold else "Ironvale",
+				tostring(e.gender or "Boy"),
+				player,
+				if type(e.userId) == "number" then e.userId else nil,
+				if type(e.tithes) == "number" then e.tithes else 0
+			))
 		end
 	else
 		-- Studio solo test: you plus bots from random Holds
 		for _, p in Players:GetPlayers() do
-			table.insert(roster, { name = p.DisplayName, hold = Holds.List[rng:NextInteger(1, 12)].id, gender = "Boy", player = p })
+			table.insert(roster, champion(p.DisplayName, Holds.List[rng:NextInteger(1, 12)].id, "Boy", p, p.UserId, 0))
 		end
 		for i = 1, cfg.StudioBotChampions do
-			table.insert(roster, { name = BOT_NAMES[(i - 1) % #BOT_NAMES + 1], hold = Holds.List[(i * 5) % 12 + 1].id, gender = if i % 2 == 0 then "Girl" else "Boy" })
+			table.insert(roster, champion(BOT_NAMES[(i - 1) % #BOT_NAMES + 1], Holds.List[(i * 5) % 12 + 1].id, if i % 2 == 0 then "Girl" else "Boy", nil, nil, 3))
 		end
 	end
 	return roster
@@ -227,8 +232,8 @@ local function spotlight(world: ArenaWorld.World, roster: { Champion })
 		hold(c, stadium.stage * CFrame.Angles(0, math.rad(180), 0))
 		local info = Holds.Get(c.hold)
 		local holdName = if info then info.name:upper() else c.hold
-		setScreens(stadium, ("%s\n%s"):format(c.name:upper(), holdName))
-		news({ phase = "Spotlight", name = c.name, hold = c.hold, index = i, total = #roster, userId = c.userId or (if c.player then c.player.UserId else nil) })
+		setScreens(stadium, ("%s\n%s · RATING %d"):format(c.name:upper(), holdName, c.rating))
+		news({ phase = "Spotlight", name = c.name, hold = c.hold, rating = c.rating, index = i, total = #roster, userId = c.userId or (if c.player then c.player.UserId else nil) })
 		task.wait(cfg.SpotlightSeconds)
 		-- step back off the mark so the next Champion has it
 		hold(c, stadium.stage * CFrame.new((i % 2 * 2 - 1) * 9, 0, -4 + (i % 4)))
@@ -293,10 +298,10 @@ end
 
 function Flow.Run(world: ArenaWorld.World)
 	local roster = gatherRoster()
-	-- Bodies: players spawn at the gate, bots are created there
-	local gate = world.stadium.path(world.stadium.gateT)
+	-- Bodies: players spawn in the Training Facility atrium, bots are created there
+	local gate = world.training.spawn
 	for i, c in roster do
-		local at = gate * CFrame.new((i % 4) * 2 - 3, 4, -math.floor(i / 4) * 3)
+		local at = gate * CFrame.new((i % 4) * 3 - 4.5, 4, -math.floor(i / 4) * 3)
 		if c.player then
 			pcall(function()
 				(c.player :: Player):LoadCharacterAsync()
@@ -308,6 +313,10 @@ function Flow.Run(world: ArenaWorld.World)
 	end
 	news({ phase = "Arrival", total = #roster })
 	task.wait(3)
+	Training.Run(world, roster)
+	Styling.Run(world, roster)
+	news({ phase = "ToStadium" })
+	task.wait(1.5)
 	parade(world, roster)
 	spotlight(world, roster)
 	launch(world, roster)

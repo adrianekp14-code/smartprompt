@@ -14,7 +14,7 @@ local Remotes = require(Shared.Remotes)
 
 local DataService = require(script.Parent.DataService)
 
-export type Entry = { name: string, hold: string, gender: string, userId: number?, bot: boolean }
+export type Entry = { name: string, hold: string, gender: string, userId: number?, bot: boolean, tithes: number? }
 
 local TitheTeleport = {}
 

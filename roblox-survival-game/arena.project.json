@@ -22,6 +22,7 @@
           "$className": "Folder",
           "Main": { "$path": "src/arenaclient/Main.client.luau" },
           "StageController": { "$path": "src/arenaclient/StageController.luau" },
+          "PrepController": { "$path": "src/arenaclient/PrepController.luau" },
           "Controllers": { "$path": "src/client/Controllers" },
           "UI": { "$path": "src/client/UI" }
         }

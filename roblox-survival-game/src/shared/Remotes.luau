@@ -11,6 +11,8 @@ local EVENTS = {
 	"CallingNews", -- server -> all: { kind, ... } ceremony updates
 	"Assigned", -- server -> client: { holdId } after registration
 	"StageNews", -- server -> all (Arena place): { phase, ... } show and launch updates
+	"PersonalNews", -- server -> one Champion (Arena place): drills, rating, alliance invites, outfit
+	"ArenaAction", -- client -> server (Arena place): { action = "ready" | "allyAccept" | "allyDecline" | "outfit", ... }
 }
 
 local FUNCTIONS = {

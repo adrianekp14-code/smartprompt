@@ -180,6 +180,11 @@ local function onNews(p: any)
 	if phase == "Arrival" then
 		show(banner, "AURELION WELCOMES ITS CHAMPIONS", 3)
 		show(sub, ("%d CHAMPIONS · ONE VICTOR"):format(p.total or 0), 3)
+	elseif phase == "ToStadium" then
+		TweenService:Create(fade, TweenInfo.new(0.8), { BackgroundTransparency = 0 }):Play()
+		task.delay(1.6, function()
+			TweenService:Create(fade, TweenInfo.new(1.2), { BackgroundTransparency = 1 }):Play()
+		end)
 	elseif phase == "Parade" then
 		cheering = true
 		setConfetti(true)
@@ -191,7 +196,7 @@ local function onNews(p: any)
 		local info = Holds.Get(p.hold)
 		card.Visible = true
 		cardName.Text = tostring(p.name):upper()
-		cardHold.Text = (if info then ("CHAMPION OF %s · HOLD %s"):format(info.name:upper(), info.numeral) else tostring(p.hold)) .. ("   %d / %d"):format(p.index or 0, p.total or 0)
+		cardHold.Text = (if info then ("CHAMPION OF %s · HOLD %s"):format(info.name:upper(), info.numeral) else tostring(p.hold)) .. ("   ·   RATING %d   ·   %d / %d"):format(p.rating or 0, p.index or 0, p.total or 0)
 		cardHold.TextColor3 = if info then info.accent:Lerp(Color3.new(1, 1, 1), 0.3) else GOLD
 		if p.userId == player.UserId then
 			show(banner, "THIS IS YOU", 2)

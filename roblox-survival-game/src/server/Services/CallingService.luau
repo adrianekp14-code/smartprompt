@@ -168,7 +168,7 @@ local function runDraw(isGrand: boolean): { Draw.Slot }
 			local profile = player and DataService.Get(player)
 			if profile then
 				table.insert(announced, { hold = slot.hold, name = profile.name, bot = false, onBehalfOf = slot.onBehalfOf })
-				table.insert(lastRoster, { name = profile.name, hold = slot.hold, gender = profile.gender, userId = player.UserId, bot = false })
+				table.insert(lastRoster, { name = profile.name, hold = slot.hold, gender = profile.gender, userId = player.UserId, bot = false, tithes = profile.stats.tithes })
 			end
 		elseif slot.kind == "Bot" then
 			botIndex += 1

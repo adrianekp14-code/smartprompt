@@ -15,17 +15,23 @@ local Prefab = require(script.Parent.Parent.Prefab)
 local Library = require(script.Parent.Parent.Library)
 local Stadium = require(script.Parent.Stadium)
 local LaunchHall = require(script.Parent.LaunchHall)
+local TrainingFacility = require(script.Parent.TrainingFacility)
+local StylingSuite = require(script.Parent.StylingSuite)
 
 local ArenaWorld = {}
 
 ArenaWorld.ArenaCenter = CFrame.new(0, 0, 1600)
 ArenaWorld.StadiumOrigin = CFrame.new(0, 0, 0)
+ArenaWorld.TrainingOrigin = CFrame.new(0, 0, -700)
+ArenaWorld.StylingOrigin = CFrame.new(320, 0, -700)
 
 export type World = {
 	model: Model,
 	stadium: Stadium.Info,
 	pods: { LaunchHall.Pod },
 	arenaCenter: CFrame,
+	training: TrainingFacility.Info,
+	styling: StylingSuite.Info,
 }
 
 local function surface(parent: Instance, center: CFrame)
@@ -85,7 +91,9 @@ function ArenaWorld.Build(): World
 	local hallOrigin = ArenaWorld.ArenaCenter * CFrame.new(0, -LaunchHall.RISE, 0)
 	local pods = LaunchHall.Build(root, hallOrigin)
 	surface(root, ArenaWorld.ArenaCenter)
-	return { model = root, stadium = stadium, pods = pods, arenaCenter = ArenaWorld.ArenaCenter }
+	local training = TrainingFacility.Build(root, ArenaWorld.TrainingOrigin)
+	local styling = StylingSuite.Build(root, ArenaWorld.StylingOrigin)
+	return { model = root, stadium = stadium, pods = pods, arenaCenter = ArenaWorld.ArenaCenter, training = training, styling = styling }
 end
 
 return ArenaWorld
