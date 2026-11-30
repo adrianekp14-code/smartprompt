@@ -4,6 +4,17 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 
 ---
 
+## 2026-11-30 (Monday) — Daily run + weekly screen
+- Owned (closes 11-30): VOO $672.84 (+0.5%), IESC $191.25 (+7.1%), AEIS $218.61 (+5.6%). No IESC/AEIS filings; cause of IESC move not identified (MISSING).
+- NVDA: 10-Q still not filed (re-review due when filed; deadline ≈ 12-04). Close $152.55.
+- Filings: UFPT 8-K 7.01 (investor presentation, immaterial); ESP/RDCM Form 144/4, PSIX Form 3 (not material).
+- Weekly HG screen → hg_screen_2026-11-30.csv (prices for 536 of 755 names due to rate limits — partial coverage). Hand-reviewed 14 new names: all rejected (decisions.json). No new watch/candidates.
+- Paper portfolio (marks 11-30): HG EW −2.6% vs −6.5% (3 of 4 ahead); CORE +0.9% vs −2.4% (3 of 5 ahead).
+- Monthly review is due next Monday (first Monday of December).
+- Notifications: none — threshold not met.
+
+---
+
 ## 2026-11-27 (half day) — Daily run
 - Owned (closes 11-27, 1 PM ET early close): VOO $669.79 (+1.7%), IESC $178.64 (+3.9%), AEIS $207.01 (+5.1%).
 - IESC S-3ASR (FACT): resale registration of the 430,974 shares issued to INNOVATE Corp. (DBM seller) under the 2026-08-07 Transaction Agreement; IESC sells nothing and receives no proceeds. Possible ~1% supply overhang; not dilution.

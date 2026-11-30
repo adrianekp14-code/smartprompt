@@ -682,5 +682,61 @@
  "GOGO": {
   "status": "rejected",
   "reason": "Growth from acquisition; leverage; revenue decelerating"
+ },
+ "LEGH": {
+  "status": "rejected",
+  "reason": "Manufactured homes + consumer/dealer lending; housing-cycle and credit exposure; growth from land/loan sales"
+ },
+ "SBC": {
+  "status": "rejected",
+  "reason": "Japan aesthetic-clinic franchisor; related-party revenue and governance concerns"
+ },
+ "MTSI": {
+  "status": "rejected",
+  "reason": "Well-followed RF/optical semis; ~15x EV/S prices in growth"
+ },
+ "COCO": {
+  "status": "rejected",
+  "reason": "Consumer beverage; outside infrastructure mandate"
+ },
+ "FA": {
+  "status": "rejected",
+  "reason": "Growth from Sterling acquisition; leverage"
+ },
+ "CHRW": {
+  "status": "rejected",
+  "reason": "Large freight broker; low margins; well-followed"
+ },
+ "ACU": {
+  "status": "rejected",
+  "reason": "Small consumer/industrial tools; low FCF; modest growth"
+ },
+ "LSTR": {
+  "status": "rejected",
+  "reason": "Asset-light trucking; cyclical, low margin"
+ },
+ "BDC": {
+  "status": "rejected",
+  "reason": "Networking/cable; low organic growth; net debt"
+ },
+ "FICO": {
+  "status": "rejected",
+  "reason": "Well-followed; premium valuation"
+ },
+ "HUBB": {
+  "status": "rejected",
+  "reason": "Large utility/electrical products; well-followed; fair valuation"
+ },
+ "PEN": {
+  "status": "rejected",
+  "reason": "Med-tech ~8x EV/S; fairly valued; slowing growth"
+ },
+ "SMTI": {
+  "status": "rejected",
+  "reason": "Tiny wound-care; FCF ~2%"
+ },
+ "VMD": {
+  "status": "rejected",
+  "reason": "Home respiratory services; reimbursement-driven; growth slowing"
  }
 }

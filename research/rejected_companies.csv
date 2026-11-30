@@ -63,9 +63,10 @@ SPSC,SPS COMMERCE INC,2903,Supply-chain EDI SaaS; growth decelerated to ~4%,2026
 APH,AMPHENOL CORP /DE/,184182,"Large/mega-cap ($184B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
 ALAB,"Astera Labs, Inc.",33333,"Large/mega-cap ($33B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
 DSGX,DESCARTES SYSTEMS GROUP INC,8085,Quality logistics SaaS; ~37x EV/EBIT,2026-11-08,Material change in fundamentals or >30% price move
+LEGH,Legacy Housing Corp,694,Manufactured homes + consumer/dealer lending; housing-cycle and credit exposure; growth from land/loan sales,2026-11-08,Material change in fundamentals or >30% price move
 ALNY,"ALNYLAM PHARMACEUTICALS, INC.",20886,Pharma/biotech: revenue tied to few drugs/licensing; needs clinical/patent analysis outside current screen; one-off license revenue distorts growth,2026-11-08,Material change in fundamentals or >30% price move
 GLBE,Global-E Online Ltd.,7264,Cross-border e-commerce; EV/EBIT ~97x,2026-11-08,Material change in fundamentals or >30% price move
-VMD,"VIEMED HEALTHCARE, INC.",346,Pharma/biotech: revenue tied to few drugs/licensing; needs clinical/patent analysis outside current screen; one-off license revenue distorts growth,2026-11-08,Material change in fundamentals or >30% price move
+VMD,"VIEMED HEALTHCARE, INC.",346,Home respiratory services; reimbursement-driven; growth slowing,2026-11-08,Material change in fundamentals or >30% price move
 INVX,"Innovex International, Inc.",1762,Oilfield equipment; merger-driven growth; commodity cycle,2026-11-08,Material change in fundamentals or >30% price move
 TGTX,"TG THERAPEUTICS, INC.",9157,Pharma/biotech: revenue tied to few drugs/licensing; needs clinical/patent analysis outside current screen; one-off license revenue distorts growth,2026-11-08,Material change in fundamentals or >30% price move
 PARR,"PAR PACIFIC HOLDINGS, INC.",3408,Commodity/shipping/energy-price driven earnings; growth reflects cycle not durable niche,2026-11-08,Material change in fundamentals or >30% price move
@@ -152,6 +153,7 @@ VSAT,VIASAT INC,8901,Share count +77% over 3y (or data artifact); dilution risk,
 CVLT,COMMVAULT SYSTEMS INC,6479,"Valuation already discounts strong growth (EV/S 4.5, EV/EBIT 75)",2026-11-08,Material change in fundamentals or >30% price move
 RDVT,"Red Violet, Inc.",1125,"Valuation already discounts strong growth (EV/S 9.8, EV/EBIT 78)",2026-11-08,Material change in fundamentals or >30% price move
 KEYS,"Keysight Technologies, Inc.",46329,"Large/mega-cap ($46B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
+FICO,FAIR ISAAC CORP,15064,Well-followed; premium valuation,2026-11-08,Material change in fundamentals or >30% price move
 SUPN,"Supernus, Inc.",3088,Pharma/biotech: revenue tied to few drugs/licensing; needs clinical/patent analysis outside current screen; one-off license revenue distorts growth,2026-11-08,Material change in fundamentals or >30% price move
 MGTX,MeiraGTx Holdings plc,864,Pharma/biotech: revenue tied to few drugs/licensing; needs clinical/patent analysis outside current screen; one-off license revenue distorts growth,2026-11-08,Material change in fundamentals or >30% price move
 AGYS,AGILYSYS INC,3417,"Valuation already discounts strong growth (EV/S 9.5, EV/EBIT 76)",2026-11-08,Material change in fundamentals or >30% price move
@@ -178,11 +180,11 @@ MAMA,"Mama's Creations, Inc.",632,"Valuation already discounts strong growth (EV
 CRON,Cronos Group Inc.,1323,Pharma/biotech: revenue tied to few drugs/licensing; needs clinical/patent analysis outside current screen; one-off license revenue distorts growth,2026-11-08,Material change in fundamentals or >30% price move
 VEEV,VEEVA SYSTEMS INC,49177,"Large/mega-cap ($49B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
 UBER,"Uber Technologies, Inc",140054,"Large/mega-cap ($140B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
-MTSI,"MACOM Technology Solutions Holdings, Inc.",16113,"Valuation already discounts strong growth (EV/S 14.2, EV/EBIT 122)",2026-11-08,Material change in fundamentals or >30% price move
+MTSI,"MACOM Technology Solutions Holdings, Inc.",16113,Well-followed RF/optical semis; ~15x EV/S prices in growth,2026-11-08,Material change in fundamentals or >30% price move
 EDU,New Oriental Education & Technology Group Inc.,85183,"Large/mega-cap ($85B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
 MANH,MANHATTAN ASSOCIATES INC,14677,"Valuation already discounts strong growth (EV/S 12.5, EV/EBIT 52)",2026-11-08,Material change in fundamentals or >30% price move
 ALKS,Alkermes plc.,7713,Pharma/biotech: revenue tied to few drugs/licensing; needs clinical/patent analysis outside current screen; one-off license revenue distorts growth,2026-11-08,Material change in fundamentals or >30% price move
-PEN,Penumbra Inc,12581,"Valuation already discounts strong growth (EV/S 7.9, EV/EBIT 65)",2026-11-08,Material change in fundamentals or >30% price move
+PEN,Penumbra Inc,12581,Med-tech ~8x EV/S; fairly valued; slowing growth,2026-11-08,Material change in fundamentals or >30% price move
 EW,Edwards Lifesciences Corp,58730,"Large/mega-cap ($59B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
 VIAV,VIAVI SOLUTIONS INC.,7001,Growth largely acquisition-driven (Spirent); op margin ~7%; integration risk,2026-11-08,Material change in fundamentals or >30% price move
 ROP,ROPER TECHNOLOGIES INC,47201,"Large/mega-cap ($47B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
@@ -203,6 +205,7 @@ AVPT,"AvePoint, Inc.",3477,"Valuation already discounts strong growth (EV/S 6.3,
 GWRE,"Guidewire Software, Inc.",13234,Well-followed insurance SaaS; ~8.5x EV/S,2026-11-08,Material change in fundamentals or >30% price move
 VAL,Valaris Ltd,5539,Commodity/shipping/energy-price driven earnings; growth reflects cycle not durable niche,2026-11-08,Material change in fundamentals or >30% price move
 PANL,Pangaea Logistics Solutions Ltd.,496,Commodity/shipping/energy-price driven earnings; growth reflects cycle not durable niche,2026-11-08,Material change in fundamentals or >30% price move
+COCO,"Vita Coco Company, Inc.",3564,Consumer beverage; outside infrastructure mandate,2026-11-08,Material change in fundamentals or >30% price move
 LNG,"Cheniere Energy, Inc.",56758,"Large/mega-cap ($57B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
 AMAT,APPLIED MATERIALS INC /DE,264042,"Large/mega-cap ($264B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
 AMD,ADVANCED MICRO DEVICES INC,736465,"Large/mega-cap ($736B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
@@ -238,7 +241,9 @@ MYRG,MYR GROUP INC.,4094,T&D contractor; thin margins,2026-11-08,Material change
 QTWO,"Q2 Holdings, Inc.",4567,"Valuation already discounts strong growth (EV/S 5.1, EV/EBIT 111)",2026-11-08,Material change in fundamentals or >30% price move
 CMG,CHIPOTLE MEXICAN GRILL INC,43553,"Large/mega-cap ($44B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
 EXPD,EXPEDITORS INTERNATIONAL OF WASHINGTON INC,23835,"Large/mega-cap ($24B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
+SMTI,Sanara MedTech Inc.,290,Tiny wound-care; FCF ~2%,2026-11-08,Material change in fundamentals or >30% price move
 ARQT,"Arcutis Biotherapeutics, Inc.",3231,Pharma/biotech: revenue tied to few drugs/licensing; needs clinical/patent analysis outside current screen; one-off license revenue distorts growth,2026-11-08,Material change in fundamentals or >30% price move
+LSTR,LANDSTAR SYSTEM INC,4832,"Asset-light trucking; cyclical, low margin",2026-11-08,Material change in fundamentals or >30% price move
 AMZN,AMAZON COM INC,2803847,"Large/mega-cap ($2804B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
 CDNS,CADENCE DESIGN SYSTEMS INC,87779,"Large/mega-cap ($88B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
 FTK,FLOTEK INDUSTRIES INC/CN/,887,Share count +191% over 3y (or data artifact); dilution risk,2026-11-08,Material change in fundamentals or >30% price move
@@ -289,14 +294,17 @@ XYL,Xylem Inc.,22436,"Large/mega-cap ($22B), widely followed; outside small/mid-
 ATI,ATI INC,23876,Large; ~37x EBIT,2026-11-08,Material change in fundamentals or >30% price move
 CAVA,"CAVA GROUP, INC.",6911,Share count +8806% over 3y (or data artifact); dilution risk,2026-11-08,Material change in fundamentals or >30% price move
 HP,"Helmerich & Payne, Inc.",3520,Commodity/shipping/energy-price driven earnings; growth reflects cycle not durable niche,2026-11-08,Material change in fundamentals or >30% price move
+CHRW,"C. H. ROBINSON WORLDWIDE, INC.",14531,Large freight broker; low margins; well-followed,2026-11-08,Material change in fundamentals or >30% price move
 TRMB,TRIMBLE INC.,12404,Flat revenue,2026-11-08,Material change in fundamentals or >30% price move
 TALO,TALOS ENERGY INC.,2460,Commodity/shipping/energy-price driven earnings; growth reflects cycle not durable niche,2026-11-08,Material change in fundamentals or >30% price move
+FA,FIRST ADVANTAGE CORP,4046,Growth from Sterling acquisition; leverage,2026-11-08,Material change in fundamentals or >30% price move
 MLAB,MESA LABORATORIES INC /CO/,718,~41x EBIT; low growth,2026-11-08,Material change in fundamentals or >30% price move
 FLUT,Flutter Entertainment plc,14205,"Valuation already discounts strong growth (EV/S 1.4, EV/EBIT 689)",2026-11-08,Material change in fundamentals or >30% price move
 NOVT,NOVANTA INC,5111,~49x EBIT; low growth,2026-11-08,Material change in fundamentals or >30% price move
 TDY,TELEDYNE TECHNOLOGIES INC,28478,Large-cap,2026-11-08,Material change in fundamentals or >30% price move
 PLPC,PREFORMED LINE PRODUCTS CO,1279,Low growth; ~24x EBIT,2026-11-08,Material change in fundamentals or >30% price move
 ARDX,"ARDELYX, INC.",724,Pharma/biotech: revenue tied to few drugs/licensing; needs clinical/patent analysis outside current screen; one-off license revenue distorts growth,2026-11-08,Material change in fundamentals or >30% price move
+BDC,BELDEN INC.,3825,Networking/cable; low organic growth; net debt,2026-11-08,Material change in fundamentals or >30% price move
 GKOS,GLAUKOS Corp,13284,"Valuation already discounts strong growth (EV/S 19.0, EV/EBIT 0)",2026-11-08,Material change in fundamentals or >30% price move
 PTEN,PATTERSON UTI ENERGY INC,3764,Commodity/shipping/energy-price driven earnings; growth reflects cycle not durable niche,2026-11-08,Material change in fundamentals or >30% price move
 AWK,"American Water Works Company, Inc.",29923,"Large/mega-cap ($30B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
@@ -314,7 +322,7 @@ NOG,"NORTHERN OIL & GAS, INC.",2419,Oil & gas,2026-11-08,Material change in fund
 U,Unity Software Inc.,22853,"Large/mega-cap ($23B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
 MSCI,MSCI Inc.,45832,"Large/mega-cap ($46B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
 SITM,SITIME Corp,12595,"Valuation already discounts strong growth (EV/S 18.4, EV/EBIT 0)",2026-11-08,Material change in fundamentals or >30% price move
-HUBB,HUBBELL INC,22690,"Large/mega-cap ($23B), widely followed; outside small/mid-cap mandate",2026-11-08,Material change in fundamentals or >30% price move
+HUBB,HUBBELL INC,22690,Large utility/electrical products; well-followed; fair valuation,2026-11-08,Material change in fundamentals or >30% price move
 OKE,ONEOK INC /NEW/,53708,Commodity/shipping/energy-price driven earnings; growth reflects cycle not durable niche,2026-11-08,Material change in fundamentals or >30% price move
 CDRE,"Cadre Holdings, Inc.",1399,Safety equipment roll-up; share count +20%/3y,2026-11-08,Material change in fundamentals or >30% price move
 ALNT,ALLIENT INC,1383,~35x EBIT; low growth,2026-11-08,Material change in fundamentals or >30% price move
