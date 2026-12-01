@@ -48,6 +48,8 @@ DBM segment margin disclosed. Invalidation: C&I margins back to ~10%, RPO declin
 | 9 | Close 2026-11-20 $156.06 (−6.5% day; VOO −3.4%, SMH −10.6%); ≈40M shares → mkt cap ≈ $6.2B; ≈10–11x FY26 EBIT before DBM and its $525M borrowing | FACT (price) / ASSUMPTION (multiple) | Yahoo |
 **Send criteria:** C&I Q4 margin ≥ 13% → met (27.0%, partly one-off per management); RPO ≥ $2.8B → met ($3.48B); positive CFO → met ($364.5M); DBM economics disclosed → **not met (MISSING until ~Feb 2027)**. Also required before any send: final adversarial disproof review with verdict "survives". **Held.**
 
+**IESC valuation note 2026-12-01:** close $204.33 (FACT) is now above the base-case value (~$199, FY2028, ASSUMPTION). Stock verdict moves from "possibly attractive" to **"fair"** at this price; no thesis-break trigger has fired (business checkpoints met on 2026-11-20). Consequence: do not add at current prices; holding remains consistent with the thesis. Cause of the +14% two-day move (11-30, 12-01): MISSING — no IESC filings, no dated news found.
+
 ---
 
 ## POWL — Powell Industries (Nasdaq) — status: WATCHLIST (valuation not compelling on adjusted cash)

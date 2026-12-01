@@ -4,6 +4,15 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 
 ---
 
+## 2026-12-01 — Daily run
+- Owned (closes 12-01): VOO $679.33 (+1.0%), IESC $204.33 (+6.8%; above base-case ~$199 → stock verdict "fair", don't add), AEIS $233.03 (+6.6%). No IESC/AEIS filings; cause of moves MISSING.
+- PSIX 8-K 5.02 (FACT): Chairman Jiwen (James) Zhang (Weichai designee) resigning from the board effective 12-01 with his resignation from Weichai America — third senior change in weeks (CEO earlier in 2026, CFO 11-27). Watchlist unchanged; governance score stays 1.
+- NVDA: 10-Q still not filed (close $156.67). NSSC DEFA14A, MKSI/POWL/RDCM Form 144/4 — not material.
+- Paper portfolio (marks 12-01): HG EW +1.5% vs −4.0% (3 of 4 ahead); CORE +8.0% vs −1.2% (4 of 5 ahead). ~3 weeks of data: still not meaningful.
+- Notifications: none — threshold not met.
+
+---
+
 ## 2026-11-30 (Monday) — Daily run + weekly screen
 - Owned (closes 11-30): VOO $672.84 (+0.5%), IESC $191.25 (+7.1%), AEIS $218.61 (+5.6%). No IESC/AEIS filings; cause of IESC move not identified (MISSING).
 - NVDA: 10-Q still not filed (re-review due when filed; deadline ≈ 12-04). Close $152.55.
