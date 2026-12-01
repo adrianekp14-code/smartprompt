@@ -188,7 +188,8 @@ function LaunchHall.Build(parent: Instance, origin: CFrame): ({ Pod }, Model)
 		end
 		local plate = pod:FindFirstChild("Plate") :: Model
 		local disc = plate:FindFirstChild("Disc") :: BasePart
-		table.insert(pods, { index = i, model = pod, plate = plate, stand = disc.CFrame * CFrame.new(0, 0.3, 0) })
+		-- The disc is a cylinder rolled 90 degrees; undo that so `stand` is upright.
+		table.insert(pods, { index = i, model = pod, plate = plate, stand = disc.CFrame * CFrame.Angles(0, 0, math.rad(-90)) * CFrame.new(0, 0.3, 0) })
 		-- guide line on the floor
 		local mid = pos.Unit * ((R - 4 + 12) / 2)
 		CapitalKit.paint(m, origin * CFrame.lookAt(mid + Vector3.new(0, 0.03, 0), pos + Vector3.new(0, 0.03, 0)), Vector3.new(0.3, 0.05, R - 4 - 12), C.safetyYellow)

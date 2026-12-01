@@ -276,7 +276,7 @@ local function launch(world: ArenaWorld.World, roster: { Champion })
 		local e = t * t * (3 - 2 * t)
 		local y = e * LaunchHall.RISE
 		for i, a in assigned do
-			a.pod.plate:PivotTo(bases[i] * CFrame.new(0, y, 0))
+			a.pod.plate:PivotTo(bases[i] + Vector3.new(0, y, 0)) -- world up: the plate pivot is rolled
 			hold(a.c, a.pod.stand * CFrame.new(0, y, 0) * CFrame.Angles(0, math.pi, 0))
 		end
 		if t >= 1 then

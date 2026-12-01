@@ -2,7 +2,6 @@
 -- The Tithe · Arena place entry point (a reserved server per Tithe).
 -- Builds (or reuses) the stadium, Launch Hall and arena, then runs the show for the Champions.
 
-local Workspace = game:GetService("Workspace")
 local Players = game:GetService("Players")
 
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
@@ -24,4 +23,3 @@ task.spawn(function()
 	Flow.Run(world)
 end)
 
-Workspace.FallenPartsDestroyHeight = -200

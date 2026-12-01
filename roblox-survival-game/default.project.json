@@ -39,26 +39,26 @@
     "Lighting": {
       "$properties": {
         "Technology": "Future",
-        "Ambient": [0.17, 0.16, 0.16],
-        "OutdoorAmbient": [0.36, 0.35, 0.34],
-        "Brightness": 1.6,
+        "Ambient": [0.306, 0.29, 0.275],
+        "OutdoorAmbient": [0.502, 0.471, 0.439],
+        "Brightness": 2.4,
         "ClockTime": 16.9,
         "GeographicLatitude": 41,
         "EnvironmentDiffuseScale": 0.45,
         "EnvironmentSpecularScale": 0.6,
-        "ExposureCompensation": -0.05,
+        "ExposureCompensation": 0.35,
         "GlobalShadows": true,
         "ShadowSoftness": 0.35
       },
       "Atmosphere": {
         "$className": "Atmosphere",
         "$properties": {
-          "Density": 0.4,
+          "Density": 0.3,
           "Offset": 0.18,
           "Color": [0.56, 0.53, 0.5],
           "Decay": [0.38, 0.32, 0.28],
           "Glare": 0.25,
-          "Haze": 2.1
+          "Haze": 1.5
         }
       },
       "Grade": {

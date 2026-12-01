@@ -33,6 +33,7 @@ export type Options = { only: string? }
 function RealmBuilder.Build(opts: Options?): Model
 	local only = opts and opts.only
 	local started = os.clock()
+	local failed = false
 
 	local existing = Workspace:FindFirstChild("Realm")
 	if existing then
@@ -45,7 +46,6 @@ function RealmBuilder.Build(opts: Options?): Model
 
 	local realm = Instance.new("Model")
 	realm.Name = "Realm"
-	realm:SetAttribute("BuildVersion", Config.World.BuildVersion)
 	realm.Parent = Workspace
 
 	Intake.Build(realm, Layout.IntakeOrigin)
@@ -66,10 +66,16 @@ function RealmBuilder.Build(opts: Options?): Model
 				end
 			end)
 			if not ok then
+				failed = true
 				warn(("[RealmBuilder] %s failed: %s"):format(hold.id, tostring(err)))
 			end
 			task.wait() -- yield between Holds so the server stays responsive
 		end
+	end
+
+	-- Only a complete, error-free map may be reused by the server (not a one-Hold preview).
+	if only == nil and not failed then
+		realm:SetAttribute("BuildVersion", Config.World.BuildVersion)
 	end
 
 	local parts = 0

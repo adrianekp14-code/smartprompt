@@ -1,7 +1,7 @@
 --!strict
 -- The Tithe · client entry point. Controllers are cosmetic/UI only; the server decides everything.
 
-local Controllers = script:WaitForChild("Controllers")
+local Controllers = script.Parent:WaitForChild("Controllers")
 
 for _, name in { "AmbienceController", "HudController", "CreatorController" } do
 	local module = Controllers:FindFirstChild(name)

@@ -225,26 +225,29 @@ end
 
 ------------------------------------------------------------------------
 -- Terrain
+-- Roblox smooths terrain so a fill topped at y = 0 renders about 2 studs high.
+-- Every fill is sunk to compensate, keeping paving and roads above the ground.
+local SURFACE_FIX = Vector3.new(0, -2, 0)
 
 function Build.terrainBlock(cf: CFrame, size: Vector3, material: Enum.Material)
-	terrain:FillBlock(cf, size, material)
+	terrain:FillBlock(cf + SURFACE_FIX, size, material)
 end
 
 function Build.terrainBall(center: Vector3, radius: number, material: Enum.Material)
-	terrain:FillBall(center, radius, material)
+	terrain:FillBall(center + SURFACE_FIX, radius, material)
 end
 
 function Build.terrainCylinder(cf: CFrame, height: number, radius: number, material: Enum.Material)
-	terrain:FillCylinder(cf, height, radius, material)
+	terrain:FillCylinder(cf + SURFACE_FIX, height, radius, material)
 end
 
 function Build.terrainWedge(cf: CFrame, size: Vector3, material: Enum.Material)
-	terrain:FillWedge(cf, size, material)
+	terrain:FillWedge(cf + SURFACE_FIX, size, material)
 end
 
 -- Repaint the top layer of the ground (paths, patches) without changing its height.
 function Build.paint(cf: CFrame, size: Vector3, material: Enum.Material)
-	terrain:FillBlock(cf * CFrame.new(0, -2, 0), Vector3.new(size.X, 4, size.Z), material)
+	terrain:FillBlock(cf * CFrame.new(0, -2, 0) + SURFACE_FIX, Vector3.new(size.X, 4, size.Z), material)
 end
 
 -- Recolour an existing part, keeping the texture-pack tint rule.

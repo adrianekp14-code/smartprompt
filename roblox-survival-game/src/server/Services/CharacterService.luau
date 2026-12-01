@@ -8,7 +8,6 @@
 
 local Players = game:GetService("Players")
 local TextService = game:GetService("TextService")
-local Workspace = game:GetService("Workspace")
 
 local Shared = game:GetService("ReplicatedStorage").Shared
 local Config = require(Shared.Config)
@@ -515,8 +514,6 @@ function CharacterService.Start()
 		submitLimiter:Forget(player)
 	end)
 
-	-- Keep the void from eating anyone who slips off the map.
-	Workspace.FallenPartsDestroyHeight = -400
 end
 
 return CharacterService
