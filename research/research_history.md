@@ -4,6 +4,16 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 
 ---
 
+## 2026-12-02 — Daily run
+- Owned (closes 12-02): VOO $679.17 (0.0%), IESC $204.90 (+0.3%), AEIS $227.36 (−2.4%).
+- IESC Form 4 (FACT): director John L. Fouts bought 2,000+500 = 2,500 sh at $194.19 on 11-30 (open market, ~$0.49M). Third insider purchase in a week (D. Gendell, CEO). Modest positive; stock verdict stays "fair" above base value.
+- POWL Form 4: controller sold 600 sh @ $181.84 (immaterial). MKSI/RDCM Form 4/144 (not material).
+- NVDA: 10-Q still not filed (deadline ≈ 12-04); close $151.72.
+- Paper portfolio: HG EW −0.9% vs −5.6%; CORE +8.0% vs −0.7%.
+- Notifications: none — threshold not met.
+
+---
+
 ## 2026-12-01 — Daily run
 - Owned (closes 12-01): VOO $679.33 (+1.0%), IESC $204.33 (+6.8%; above base-case ~$199 → stock verdict "fair", don't add), AEIS $233.03 (+6.6%). No IESC/AEIS filings; cause of moves MISSING.
 - PSIX 8-K 5.02 (FACT): Chairman Jiwen (James) Zhang (Weichai designee) resigning from the board effective 12-01 with his resignation from Weichai America — third senior change in weeks (CEO earlier in 2026, CFO 11-27). Watchlist unchanged; governance score stays 1.
