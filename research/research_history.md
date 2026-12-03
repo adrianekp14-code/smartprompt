@@ -4,6 +4,16 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 
 ---
 
+## 2026-12-03 — Daily run
+- Owned (closes 12-03): VOO $679.48 (0.0%), IESC $203.25 (−0.8%), AEIS $236.24 (+3.9%). No IESC/AEIS filings.
+- AGX Q3 FY27 8-K + 10-Q (FACT, Ex. 99.1): revenue $412.9M (+64%), GM 19.5%, NI $61.4M (EPS $4.35, ~2x), adj. EBITDA margin 18.9%; 9M revenue $1,087.8M (+59%); cash+investments $1,182.6M (vs $895.0M Jan-26; customer-advance share NOT yet checked — MISSING). Queued for full deep research + disproof review next run (shortlist name).
+- ELMD (6), LMAT (9) Form 4s — likely annual grants/vesting (not read); ESP/RDCM Form 4/144; RDCM 6-K (not read).
+- NVDA: 10-Q still not filed; close $150.57.
+- Paper portfolio: HG EW +0.7% vs −3.9%; CORE +7.5% vs −0.4%.
+- Notifications: none — threshold not met.
+
+---
+
 ## 2026-12-02 — Daily run
 - Owned (closes 12-02): VOO $679.17 (0.0%), IESC $204.90 (+0.3%), AEIS $227.36 (−2.4%).
 - IESC Form 4 (FACT): director John L. Fouts bought 2,000+500 = 2,500 sh at $194.19 on 11-30 (open market, ~$0.49M). Third insider purchase in a week (D. Gendell, CEO). Modest positive; stock verdict stays "fair" above base value.
