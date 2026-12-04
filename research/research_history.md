@@ -4,6 +4,15 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 
 ---
 
+## 2026-12-04 — Daily run
+- Market: chip selloff — SMH −6.0%, NVDA −7.8% ($138.81), AEIS −6.2% ($221.64), IESC −4.8% ($193.52), VOO −1.5% ($669.37). No IESC/AEIS filings; IESC back below base-case value (~$199).
+- **NVDA NT 10-Q (FACT):** board investigation scope disclosed (Megaspeed relationship, export-control review, employee relationships, former EVP Puri/Super Micro); material weaknesses in ICFR. See research/reviews/2026-11-18-NVDA.md update. Verdict unchanged: does not pass.
+- AGX deep research (queued 12-03) deferred to Monday 12-07 with the monthly review. AGX close $314.64.
+- Paper portfolio: 3 HG positions unmarked (rate limits); CORE EW +2.9% vs −1.0%.
+- Notifications: none (no candidate). Owner informed of NVDA filing (relevant to their dad).
+
+---
+
 ## 2026-12-03 — Daily run
 - Owned (closes 12-03): VOO $679.48 (0.0%), IESC $203.25 (−0.8%), AEIS $236.24 (+3.9%). No IESC/AEIS filings.
 - AGX Q3 FY27 8-K + 10-Q (FACT, Ex. 99.1): revenue $412.9M (+64%), GM 19.5%, NI $61.4M (EPS $4.35, ~2x), adj. EBITDA margin 18.9%; 9M revenue $1,087.8M (+59%); cash+investments $1,182.6M (vs $895.0M Jan-26; customer-advance share NOT yet checked — MISSING). Queued for full deep research + disproof review next run (shortlist name).
