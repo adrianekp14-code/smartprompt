@@ -20,8 +20,9 @@
   "reason": "Gas/diesel engines & gensets incl. data center; ~5x EV/annualized Q3 EBIT BUT 9M-26 sales -9% y/y, Weichai 46% control, securities class action, prior accounting fraud history"
  },
  "AGX": {
-  "status": "shortlist",
-  "reason": "Gas-fired power plant EPC; net cash ~$0.5B; Jul-26 qtr rev +62% y/y; ~18x EV/TTM EBIT after -65% drawdown; project lumpiness, few large contracts"
+  "status": "watch",
+  "reason": "Deep research + disproof 2026-12-07: survives with major caveats \u2014 backlog $2.225B (from $2.929B), Q3 additions $118M (B/B ~0.3), cash flow advance-driven, peak-cycle EPC earnings; see research/reviews/2026-12-07-AGX.md",
+  "revisit": "Quarter with book-to-bill > 1 / backlog >= $2.5B"
  },
  "LMB": {
   "status": "shortlist",
