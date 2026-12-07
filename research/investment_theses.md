@@ -115,5 +115,5 @@ Weichai 46% + board majority, collaboration agreement expired 2026-03-20; securi
 | 2026-11-08 | IESC | Q4 FY26 C&I op margin ≥ 13% | FY26 10-K | 27.0% (8-K 2026-11-20); mgmt cites one-off quick-turn projects | met |
 | 2026-11-08 | POWL | Q4 FY26 gross margin ≥ 29%, book-to-bill ≥ 1.0 | ~2026-11-17 | GM 34.9%; B/B 1.8x | met |
 | 2026-11-08 | MPTI | Backlog ≥ $84M at 2026-09-30 | ~2026-11-12 | $84.9M; GM 44.5% (REPORTED, 2026-11-13 run) | met |
-| 2026-11-08 | BKTI | 2026 revenue guidance ≥ $85M after roof collapse | Q3 report | — | pending |
+| 2026-11-08 | BKTI | 2026 revenue guidance ≥ $85M after roof collapse | Q3 report | ~$85M; GAAP EPS guide $2.40 (REPORTED, 2026-11-13 run) | met at boundary |
 | 2026-11-08 | PSIX | Q4-26 gross margin ex-refund ≥ 25% | Mar 2027 | — | pending |

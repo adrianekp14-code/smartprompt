@@ -1,10 +1,10 @@
 ticker,strategy,entry_date,entry_price,mark_date,mark_price,total_return_net,benchmark,benchmark_return,excess,status,vs_bear,vs_base,vs_bull,note
-AEIS,HG,,,,,,,,,,,,,price fetch failed (rate limit?) - status NOT changed; retry next run
+AEIS,HG,2026-11-09,219.3,2026-12-07,211.2,-0.0384,SMH,-0.1315,0.0931,active,85,246,396,
 CAMT,HG,,,,,,,,,,,,,price fetch failed (rate limit?) - status NOT changed; retry next run
-TMDX,HG,2026-11-09,93.79,2026-12-04,98.37,0.0467,IHI,-0.0309,0.0776,active,52,124,270,
-KLIC,HG,,,,,,,,,,,,,price fetch failed (rate limit?) - status NOT changed; retry next run
-IESC,CORE,2026-11-09,173.92,2026-12-04,193.52,0.1105,XLI,0.0104,0.1001,active,75,199,322,
-POWL,CORE,2026-11-09,141.65,2026-12-04,168.85,0.1903,XLI,0.0104,0.1799,active,44,110,197,
-MPTI,CORE,2026-11-09,63.95,2026-12-04,66.37,0.0275,IWM,-0.0238,0.0512,active,40,70,117,
-BKTI,CORE,2026-11-09,69.36,2026-12-04,59.55,-0.15,IWM,-0.0238,-0.1262,active,32,76,150,
-PSIX,CORE,2026-11-09,37.72,2026-12-04,36.79,-0.0344,IWM,-0.0238,-0.0106,active,18,45,72,
+TMDX,HG,2026-11-09,93.79,2026-12-07,94.46,0.0051,IHI,-0.0256,0.0307,active,52,124,270,
+KLIC,HG,2026-11-09,68.97,2026-12-07,58.76,-0.1497,SMH,-0.1315,-0.0182,active,26,52,101,
+IESC,CORE,2026-11-09,173.92,2026-12-07,183.39,0.0523,XLI,-0.0117,0.0641,active,75,199,322,
+POWL,CORE,2026-11-09,141.65,2026-12-07,162.57,0.1461,XLI,-0.0117,0.1578,active,44,110,197,
+MPTI,CORE,2026-11-09,63.95,2026-12-07,63.04,-0.0241,IWM,-0.0392,0.0151,active,40,70,117,
+BKTI,CORE,2026-11-09,69.36,2026-12-07,58.12,-0.1704,IWM,-0.0392,-0.1312,active,32,76,150,
+PSIX,CORE,2026-11-09,37.72,2026-12-07,35.71,-0.0627,IWM,-0.0392,-0.0235,active,18,45,72,
