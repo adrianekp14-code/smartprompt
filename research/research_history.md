@@ -4,6 +4,15 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 
 ---
 
+## 2026-12-08 — Daily run
+- Session moved to a new cloud container; gitignored data_cache was lost (incl. the unfinished 12-07 weekly HG screen). Rebuilt tickers.json; full frames + screen re-run started in background, to be reviewed next run.
+- Owned (closes 12-08): VOO $665.88 (+0.5%), IESC $183.97 (+0.3%), AEIS $209.42 (−0.8%). No IESC/AEIS filings.
+- NVDA: 10-Q still not filed (extension ends ≈ 12-09); close $129.86.
+- ESP Form 4s only. Paper portfolio: 3 HG positions unmarked (rate limits); CORE EW −0.5% vs −3.1%.
+- Notifications: none — threshold not met.
+
+---
+
 ## 2026-12-04 — Daily run
 - Market: chip selloff — SMH −6.0%, NVDA −7.8% ($138.81), AEIS −6.2% ($221.64), IESC −4.8% ($193.52), VOO −1.5% ($669.37). No IESC/AEIS filings; IESC back below base-case value (~$199).
 - **NVDA NT 10-Q (FACT):** board investigation scope disclosed (Megaspeed relationship, export-control review, employee relationships, former EVP Puri/Super Micro); material weaknesses in ICFR. See research/reviews/2026-11-18-NVDA.md update. Verdict unchanged: does not pass.
