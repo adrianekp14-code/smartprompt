@@ -4,6 +4,7 @@ Every time evidence contradicted something I had stated, it is logged here. Newe
 
 | Date | Ticker | What I said | What is true | Source | Impact |
 |---|---|---|---|---|---|
+| 2026-12-09 | NVDA | On 12-04 called Huang the "former CEO"; Nov-23 +31% move left unexplained to owner | Board reinstated Huang as CEO on 2026-11-22 (8-K filed 11-23) — the cause of the +31% move | NVDA 8-K 2026-11-23 | NVDA review updated; process fix: any ticker the owner is following (not only watchlist) is in the daily EDGAR scan |
 | 2026-12-04 | NVDA | Resignation reason and China link were REPORTED only (news) in the 11-18 review | NT 10-Q confirms investigation of the CEO's relationship with a former Megaspeed International executive, an export-control review, and material weaknesses in ICFR | NVDA NT 10-Q 2026-12-04 | Claims upgraded to FACT where stated; verdict unchanged (does not pass) |
 | 2026-11-19 | (tool) | paper_portfolio.py marked 8 positions "data-ended — investigate" | Yahoo HTTP 429 rate limits; tickers trade normally. Same bug fixed on 11-13 in a run whose push was rejected, so the fix was lost | Direct re-fetch | Tool now retries with backoff and never changes status on fetch failure; bad status changes discarded |
 | 2026-11-18 | NVDA | Told owner NVIDIA's dividend is "about a penny per share each quarter" (from memory, not verified) | Dividend is $0.25/share, payable 2026-12-23 | Q3 FY27 press release (8-K 2026-11-17) | Owner told; rule reinforced: no figures from memory |

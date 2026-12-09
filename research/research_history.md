@@ -4,6 +4,15 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 
 ---
 
+## 2026-12-09 — Daily run
+- Owned (closes 12-09): VOO $666.08 (0.0%), AEIS $210.93 (+0.7%); IESC price fetch failed (rate limit). IESC Form 4s (FACT): director John L. Fouts bought 2,500 sh @ $187.39 (12-07, his second purchase); CEO Simmes code F (tax withholding, 24,091 sh) — no red flag.
+- **NVDA:** 10-Q filed; CEO Huang reinstated 11-22 (missed earlier — correction logged); DOJ/Commerce/state investigations; material weaknesses; derivative suits. Verdict unchanged: does not pass. Close $132.82.
+- PLAB 8-K 2.02 (Q4 FY26 results), PPIH 10-Q + 8-K 2.02 (Q3 results), POWL Form 4s (7) — not read in detail this run; queued.
+- Weekly HG screen (restarted 12-08) still enriching prices — to review next run.
+- Notifications: none — threshold not met.
+
+---
+
 ## 2026-12-08 — Daily run
 - Session moved to a new cloud container; gitignored data_cache was lost (incl. the unfinished 12-07 weekly HG screen). Rebuilt tickers.json; full frames + screen re-run started in background, to be reviewed next run.
 - Owned (closes 12-08): VOO $665.88 (+0.5%), IESC $183.97 (+0.3%), AEIS $209.42 (−0.8%). No IESC/AEIS filings.
