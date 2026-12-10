@@ -10,7 +10,7 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 - USLM 8-K 5.02 (FACT): Tyler G. Jones (Grant Thornton partner since 2014) appointed VP & COO effective 12-09. Routine.
 - LMB 8-K 5.02, TGLS 8-K 8.01, NVDA Form 4/144s, LMAT/OSPN/RDCM Form 4/144 — not read in detail.
 - Owner indicated they may sell IESC (impatience with small gain; not a thesis break). Research view unchanged (story intact; hold is consistent with thesis); decision is theirs.
-- Weekly HG screen background process died when the session idled; restarted as a tracked job.
+- Weekly HG screen completed (hg_screen_2026-12-10.csv; prices for 563 of 751). Hand-reviewed 12 new names: all rejected (decisions.json).
 - Notifications: none — threshold not met.
 
 ---

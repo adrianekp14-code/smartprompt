@@ -739,5 +739,53 @@
  "VMD": {
   "status": "rejected",
   "reason": "Home respiratory services; reimbursement-driven; growth slowing"
+ },
+ "WDFC": {
+  "status": "rejected",
+  "reason": "Consumer/industrial maintenance products; mid-single-digit organic growth; outside mandate"
+ },
+ "GPN": {
+  "status": "rejected",
+  "reason": "Growth from Worldpay merger; leverage; payments mega-cap"
+ },
+ "PRG": {
+  "status": "rejected",
+  "reason": "Lease-to-own consumer credit; credit-cycle exposure"
+ },
+ "NXST": {
+  "status": "rejected",
+  "reason": "Broadcast TV; merger-driven growth; secular decline"
+ },
+ "VECO": {
+  "status": "rejected",
+  "reason": "Semicap; ~5% op margin; cyclical; merger integration"
+ },
+ "LXU": {
+  "status": "rejected",
+  "reason": "Nitrogen chemicals: commodity-price driven"
+ },
+ "TPB": {
+  "status": "rejected",
+  "reason": "Tobacco/nicotine; outside mandate"
+ },
+ "PRDO": {
+  "status": "rejected",
+  "reason": "For-profit education; regulatory risk"
+ },
+ "TATT": {
+  "status": "rejected",
+  "reason": "Aircraft MRO; share count +38%/3y; FCF ~2%"
+ },
+ "LRN": {
+  "status": "rejected",
+  "reason": "Online education; government-funding dependent"
+ },
+ "SGI": {
+  "status": "rejected",
+  "reason": "Mattress maker; growth from Mattress Firm acquisition"
+ },
+ "NTNX": {
+  "status": "rejected",
+  "reason": "Share count +33%/3y; well-followed software"
  }
 }
