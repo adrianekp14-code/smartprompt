@@ -4,6 +4,17 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 
 ---
 
+## 2026-12-10 — Daily run
+- Market down: VOO $646.73 (−2.9%), IESC $178.05 (−5.4%), AEIS $206.33 (−2.2%), NVDA $125.57 (−5.5%). No IESC/AEIS filings; cause of market move not researched (MISSING).
+- AGX 8-K 8.01 (FACT): quarterly dividend $0.70; buyback authorization raised $200M → $300M. No new award (book-to-bill concern unchanged).
+- USLM 8-K 5.02 (FACT): Tyler G. Jones (Grant Thornton partner since 2014) appointed VP & COO effective 12-09. Routine.
+- LMB 8-K 5.02, TGLS 8-K 8.01, NVDA Form 4/144s, LMAT/OSPN/RDCM Form 4/144 — not read in detail.
+- Owner indicated they may sell IESC (impatience with small gain; not a thesis break). Research view unchanged (story intact; hold is consistent with thesis); decision is theirs.
+- Weekly HG screen background process died when the session idled; restarted as a tracked job.
+- Notifications: none — threshold not met.
+
+---
+
 ## 2026-12-09 — Daily run
 - Owned (closes 12-09): VOO $666.08 (0.0%), AEIS $210.93 (+0.7%); IESC price fetch failed (rate limit). IESC Form 4s (FACT): director John L. Fouts bought 2,500 sh @ $187.39 (12-07, his second purchase); CEO Simmes code F (tax withholding, 24,091 sh) — no red flag.
 - **NVDA:** 10-Q filed; CEO Huang reinstated 11-22 (missed earlier — correction logged); DOJ/Commerce/state investigations; material weaknesses; derivative suits. Verdict unchanged: does not pass. Close $132.82.
