@@ -4,6 +4,16 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 
 ---
 
+## 2026-12-14 (Monday) — Daily run (also covers the incomplete 12-11 run)
+- 12-11 (FACT): AEIS Form 144 — officer Elizabeth K. Vonne, 333 sh (~$69k) from vested restricted stock; immaterial. NSSC 8-K 5.07 (vote results); PSIX/NVDA Form 4s. Closes 12-11: VOO $648.43, IESC $175.86, AEIS $209.96.
+- 12-14 closes: VOO $641.02 (−1.1%), IESC $174.09 (−1.0%), AEIS $207.34 (−1.2%), NVDA $123.62 (−3.1%). No IESC/AEIS material filings.
+- PSIX 8-K 5.02 (FACT): director Fuzhang Yu resigning (follow-up to the 12-07 8-K) — continued Weichai-side board turnover. ELMD 8-K 1.01/2.03 (new debt/credit agreement; not read in detail).
+- Weekly screen: skipped — full screen ran 12-10 (4 days ago, same fundamentals data); next full run 12-21.
+- Paper portfolio: rate limits left 4 positions unmarked.
+- Notifications: none — threshold not met.
+
+---
+
 ## 2026-12-10 — Daily run
 - Market down: VOO $646.73 (−2.9%), IESC $178.05 (−5.4%), AEIS $206.33 (−2.2%), NVDA $125.57 (−5.5%). No IESC/AEIS filings; cause of market move not researched (MISSING).
 - AGX 8-K 8.01 (FACT): quarterly dividend $0.70; buyback authorization raised $200M → $300M. No new award (book-to-bill concern unchanged).
