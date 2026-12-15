@@ -4,6 +4,14 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 
 ---
 
+## 2026-12-15 — Daily run
+- Closes: VOO $633.02 (−1.2%), IESC $171.08 (−1.7%), AEIS $208.54 (+0.6%), NVDA $119.22 (−3.6%). No IESC/AEIS filings. VOO down ~5.5% from its 12-03 close ($679.48) — broad market decline; cause not researched (MISSING).
+- Filings: ESP Form 4, LMB Form 144 — immaterial.
+- Paper portfolio: 4 positions unmarked (rate limits).
+- Notifications: none — threshold not met.
+
+---
+
 ## 2026-12-14 (Monday) — Daily run (also covers the incomplete 12-11 run)
 - 12-11 (FACT): AEIS Form 144 — officer Elizabeth K. Vonne, 333 sh (~$69k) from vested restricted stock; immaterial. NSSC 8-K 5.07 (vote results); PSIX/NVDA Form 4s. Closes 12-11: VOO $648.43, IESC $175.86, AEIS $209.96.
 - 12-14 closes: VOO $641.02 (−1.1%), IESC $174.09 (−1.0%), AEIS $207.34 (−1.2%), NVDA $123.62 (−3.1%). No IESC/AEIS material filings.
