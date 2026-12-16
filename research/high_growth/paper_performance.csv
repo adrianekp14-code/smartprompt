@@ -1,10 +1,10 @@
 ticker,strategy,entry_date,entry_price,mark_date,mark_price,total_return_net,benchmark,benchmark_return,excess,status,vs_bear,vs_base,vs_bull,note
-AEIS,HG,,,,,,,,,,,,,price fetch failed (rate limit?) - status NOT changed; retry next run
-CAMT,HG,,,,,,,,,,,,,price fetch failed (rate limit?) - status NOT changed; retry next run
-TMDX,HG,2026-11-09,93.79,2026-12-15,93.89,-0.0009,IHI,-0.0557,0.0547,active,52,124,270,
-KLIC,HG,2026-11-09,68.97,2026-12-15,55.57,-0.1959,SMH,-0.1597,-0.0362,active,26,52,101,
-IESC,CORE,2026-11-09,173.92,2026-12-15,171.08,-0.0183,XLI,-0.0574,0.0391,active,75,199,322,
-POWL,CORE,2026-11-09,141.65,2026-12-15,146.06,0.0297,XLI,-0.0574,0.0871,active,44,110,197,
-MPTI,CORE,,,,,,,,,,,,,price fetch failed (rate limit?) - status NOT changed; retry next run
-BKTI,CORE,,,,,,,,,,,,,price fetch failed (rate limit?) - status NOT changed; retry next run
-PSIX,CORE,2026-11-09,37.72,2026-12-15,32.2,-0.1549,IWM,-0.0918,-0.063,active,18,45,72,
+AEIS,HG,2026-11-09,219.3,2026-12-16,219.28,-0.0016,SMH,-0.1131,0.1115,active,85,246,396,
+CAMT,HG,2026-11-09,105.04,2026-12-16,86.65,-0.1767,SMH,-0.1131,-0.0636,active,50,113,197,
+TMDX,HG,,,,,,,,,,,,,price fetch failed (rate limit?) - status NOT changed; retry next run
+KLIC,HG,2026-11-09,68.97,2026-12-16,59.41,-0.1403,SMH,-0.1131,-0.0272,active,26,52,101,
+IESC,CORE,2026-11-09,173.92,2026-12-16,177.79,0.0202,XLI,-0.0519,0.0721,active,75,199,322,
+POWL,CORE,2026-11-09,141.65,2026-12-16,158.31,0.116,XLI,-0.0519,0.168,active,44,110,197,
+MPTI,CORE,2026-11-09,63.95,2026-12-16,63.6,-0.0154,IWM,-0.0811,0.0657,active,40,70,117,
+BKTI,CORE,2026-11-09,69.36,2026-12-16,56.57,-0.1925,IWM,-0.0811,-0.1114,active,32,76,150,
+PSIX,CORE,2026-11-09,37.72,2026-12-16,33.61,-0.1178,IWM,-0.0811,-0.0367,active,18,45,72,

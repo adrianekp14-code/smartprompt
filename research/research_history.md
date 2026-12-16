@@ -4,6 +4,14 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 
 ---
 
+## 2026-12-16 — Daily run
+- Rebound: VOO $639.83 (+1.1%), IESC $177.79 (+3.9%), AEIS $219.28 (+5.2%), NVDA $123.28 (+3.4%). No IESC/AEIS filings.
+- Filings: AGX Form 4s (4, not read in detail), KLIC Form 144, LMAT/NVDA Form 4 — immaterial pending review.
+- Paper portfolio (8 of 9 marked): CORE EW −3.8% vs −6.9%; HG EW −10.6% vs −11.3%.
+- Notifications: none — threshold not met.
+
+---
+
 ## 2026-12-15 — Daily run
 - Closes: VOO $633.02 (−1.2%), IESC $171.08 (−1.7%), AEIS $208.54 (+0.6%), NVDA $119.22 (−3.6%). No IESC/AEIS filings. VOO down ~5.5% from its 12-03 close ($679.48) — broad market decline; cause not researched (MISSING).
 - Filings: ESP Form 4, LMB Form 144 — immaterial.
