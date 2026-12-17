@@ -4,7 +4,7 @@ Every prepared notification is listed here with its delivery status. "Delivered"
 
 | Date | Ticker | File | Research status | Channel | Delivery |
 |---|---|---|---|---|---|
-| 2026-11-08 | IESC | notifications/2026-11-08-IESC.md | Prepared; HELD pending FY26 10-K (send criteria in file) | — | NOT SENT (held by quality control) |
+| 2026-11-08 | IESC | notifications/2026-11-08-IESC.md | Prepared; HELD pending FY26 10-K → **CLOSED 2026-12-17, not sent**: DBM margin criterion borderline (7.0% 9M / ~6.6% TTM); final disproof review "survives with major caveats" | — | NOT SENT |
 
 ## Re-notification rule
 A company is re-notified only if its research status changes materially (e.g., held → passed, thesis invalidated, or valuation moves through a scenario boundary).
