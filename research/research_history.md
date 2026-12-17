@@ -4,6 +4,14 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 
 ---
 
+## 2026-12-17 — Daily run
+- Big up day: VOO $660.95 (+3.3%), IESC $183.33 (+3.1%), AEIS $232.56 (+6.1%), NVDA $137.77 (+11.8%). Cause not researched (MISSING).
+- **IESC (FACT):** 8-K/A with DBM audited FY25 + 9M-26 financials and pro forma (DBM op margin 4.7% FY25, 7.0% 9M-26); 10-K/A only to fix the EY consent; two new independent directors. Held-notification criterion 4 borderline; final disproof review launched.
+- LMAT 8-K 7.01 (presentation), PLAB 10-K — not read in detail.
+- Paper portfolio fully marked: CORE EW +0.3% vs −4.8%; HG −4.4% vs −4.1%.
+
+---
+
 ## 2026-12-16 — Daily run
 - Rebound: VOO $639.83 (+1.1%), IESC $177.79 (+3.9%), AEIS $219.28 (+5.2%), NVDA $123.28 (+3.4%). No IESC/AEIS filings.
 - Filings: AGX Form 4s (4, not read in detail), KLIC Form 144, LMAT/NVDA Form 4 — immaterial pending review.

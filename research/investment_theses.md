@@ -50,6 +50,16 @@ DBM segment margin disclosed. Invalidation: C&I margins back to ~10%, RPO declin
 
 **IESC valuation note 2026-12-01:** close $204.33 (FACT) is now above the base-case value (~$199, FY2028, ASSUMPTION). Stock verdict moves from "possibly attractive" to **"fair"** at this price; no thesis-break trigger has fired (business checkpoints met on 2026-11-20). Consequence: do not add at current prices; holding remains consistent with the thesis. Cause of the +14% two-day move (11-30, 12-01): MISSING — no IESC filings, no dated news found.
 
+### IESC update 2026-12-17 — DBM economics disclosed (8-K/A); 10-K/A; new directors
+| # | Claim | Type | Source |
+|---|---|---|---|
+| 1 | DBM FY ended 2026-01-03: revenue $1,210.3M, op income $56.8M (4.7%); prior year $1,071.7M / $65.5M (6.1%) | FACT | 8-K/A Ex. 99.1 https://www.sec.gov/Archives/edgar/data/1048268/000104826826000217/dbmfy25financialstatemen.htm |
+| 2 | DBM 9M to 2026-10-03: revenue $1,262.5M (+51%), op income $88.6M (7.0%); Q3 $490.6M / $32.9M (6.7%) | FACT | 8-K/A Ex. 99.2 https://www.sec.gov/Archives/edgar/data/1048268/000104826826000217/ex992dbmglobalincannualr.htm |
+| 3 | DBM TTM op income ≈ $108.5M on ≈ $1,636M revenue (≈6.6%); purchase price ~$691M ≈ 6.4x TTM EBIT | ASSUMPTION (my arithmetic on FACTs) | — |
+| 4 | 10-K/A filed solely to correct the auditor's (EY) consent (omitted S-3ASR reference); no financial changes | FACT | https://www.sec.gov/Archives/edgar/data/1048268/000104826826000215/iesc-20260930.htm |
+| 5 | Board expanded 8 → 10; George H. Vincent and Charles E. Young elected as independent directors (Young to Audit Committee), 2026-12-16 | FACT | 8-K https://www.sec.gov/Archives/edgar/data/1048268/000104826826000219/iesc-20261216.htm |
+**Send criterion 4 (DBM economics consistent with high-single-digit margin): borderline** — 7.0% (9M) / ~6.6% TTM / 4.7% FY25, i.e., mid-single-digit, at the low edge of the assumption. Criteria 1–3 met (2026-11-20). Final adversarial disproof review launched 2026-12-17 (required before any notification). Close 2026-12-17: $183.33.
+
 ---
 
 ## POWL — Powell Industries (Nasdaq) — status: WATCHLIST (valuation not compelling on adjusted cash)
