@@ -4,6 +4,13 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 
 ---
 
+## 2026-12-18 — Daily run
+- Closes: VOO $670.70 (+1.5%), IESC $184.00 (paper-tracker mark), AEIS $232.27 (−0.1%), NVDA $141.22 (+2.5%).
+- IESC Form 4 (FACT): director John L. Fouts bought another 2,500 sh @ $177.98 on 12-16 (third purchase). KLIC/LMAT/LMB Form 4s — immaterial.
+- Notifications: none — threshold not met.
+
+---
+
 ## 2026-12-17 — Daily run
 - Big up day: VOO $660.95 (+3.3%), IESC $183.33 (+3.1%), AEIS $232.56 (+6.1%), NVDA $137.77 (+11.8%). Cause not researched (MISSING).
 - **IESC (FACT):** 8-K/A with DBM audited FY25 + 9M-26 financials and pro forma (DBM op margin 4.7% FY25, 7.0% 9M-26); 10-K/A only to fix the EY consent; two new independent directors. Held-notification criterion 4 borderline; final disproof review → "survives with major caveats"; held notification CLOSED (not sent). Pro forma EBIT corrected to $672.6M.
