@@ -4,6 +4,15 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 
 ---
 
+## 2026-12-21 (Monday) — Daily run + weekly screen
+- Closes: VOO $672.50 (+0.3%), IESC $182.88 (−0.6%), AEIS $231.38 (−0.4%), NVDA $141.44 (+0.2%).
+- Filings since 12-18 (FACT): IESC Form 4 = the Fouts 2,500 sh @ $177.98 purchase already logged 12-18; TMDX Form 4 = CEO gift of 32,126 sh between his own annuity trusts (code G, $0) — immaterial; KLIC/LMAT/LMB Form 4s — immaterial pending review.
+- Paper portfolio: 6 of 9 marked (AEIS/CAMT/KLIC price fetch failed — status unchanged). POWL +18.7% vs XLI −1.3%; BKTI −13.9% vs IWM −4.9%.
+- Weekly HG screen (frames refreshed): 751 stage-A names, but only 416 priced (Yahoo rate limits) — coverage incomplete; several prior top-25 names (MU, APH, MRVL, AEHR…) dropped out for missing prices, not fundamentals. New top-25 names, all rejected at triage: HTFL, FLY, ADPT, AMBQ (negative FCF, cash-burning); CRON (FCF ≈0%, cannabis); MXL (op margin −27%, FCF 1.5%); LPG, GPOR (commodity cyclicals — excluded by STRATEGY). Output: research/high_growth/hg_screen_2026-12-21.csv.
+- Notifications: none — threshold not met.
+
+---
+
 ## 2026-12-18 — Daily run
 - Closes: VOO $670.70 (+1.5%), IESC $184.00 (paper-tracker mark), AEIS $232.27 (−0.1%), NVDA $141.22 (+2.5%).
 - IESC Form 4 (FACT): director John L. Fouts bought another 2,500 sh @ $177.98 on 12-16 (third purchase). KLIC/LMAT/LMB Form 4s — immaterial.
