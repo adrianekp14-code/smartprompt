@@ -4,6 +4,14 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 
 ---
 
+## 2026-12-22 — Daily run
+- Closes: VOO $669.94 (−0.4%), IESC $174.91 (−4.4%), AEIS $221.27 (−4.4%), NVDA $134.93 (−4.6%). SMH −4.7%, SPY −0.4%, XLI −0.2% (FACT, Yahoo). AEIS/NVDA fall matches the semiconductor sector move; IESC's −4.4% vs XLI −0.2% is not explained by its sector benchmark — no IESC filing besides Form 3s; cause MISSING. Not a thesis break (price-only, no new fundamental information).
+- Filings since 12-21 (FACT): IESC two Form 3s = initial ownership reports of the new independent directors Charles E. Young (Smart Sand) and George H. Vincent (Kroger) announced 12-17 — immaterial. UFPT 8-K (1.01/2.03): Fourth A&R credit agreement 12-16 with BofA, facilities raised from $275M to $650M ($300M revolver + $350M delayed-draw term loan available through 2028-03-31, maturity 2031-12-16, SOFR +1.00–2.00%, max net leverage 3.25x); term loans "may be used to finance permitted acquisitions". ASSUMPTION: signals capacity for larger M&A; no acquisition announced. Watchlist note only.
+- Paper portfolio: 3 of 9 marked (Yahoo rate limits; statuses unchanged).
+- Notifications: none — threshold not met.
+
+---
+
 ## 2026-12-21 (Monday) — Daily run + weekly screen
 - Closes: VOO $672.50 (+0.3%), IESC $182.88 (−0.6%), AEIS $231.38 (−0.4%), NVDA $141.44 (+0.2%).
 - Filings since 12-18 (FACT): IESC Form 4 = the Fouts 2,500 sh @ $177.98 purchase already logged 12-18; TMDX Form 4 = CEO gift of 32,126 sh between his own annuity trusts (code G, $0) — immaterial; KLIC/LMAT/LMB Form 4s — immaterial pending review.
