@@ -1,10 +1,10 @@
 ticker,strategy,entry_date,entry_price,mark_date,mark_price,total_return_net,benchmark,benchmark_return,excess,status,vs_bear,vs_base,vs_bull,note
 AEIS,HG,,,,,,,,,,,,,price fetch failed (rate limit?) - status NOT changed; retry next run
 CAMT,HG,,,,,,,,,,,,,price fetch failed (rate limit?) - status NOT changed; retry next run
-TMDX,HG,2026-11-09,93.79,2026-12-22,96.42,0.026,IHI,-0.0308,0.0568,active,52,124,270,
+TMDX,HG,,,,,,,,,,,,,price fetch failed (rate limit?) - status NOT changed; retry next run
 KLIC,HG,,,,,,,,,,,,,price fetch failed (rate limit?) - status NOT changed; retry next run
 IESC,CORE,,,,,,,,,,,,,price fetch failed (rate limit?) - status NOT changed; retry next run
 POWL,CORE,,,,,,,,,,,,,price fetch failed (rate limit?) - status NOT changed; retry next run
-MPTI,CORE,2026-11-09,63.95,2026-12-22,64.96,0.0057,IWM,-0.0561,0.0618,active,40,70,117,
+MPTI,CORE,,,,,,,,,,,,,price fetch failed (rate limit?) - status NOT changed; retry next run
 BKTI,CORE,,,,,,,,,,,,,price fetch failed (rate limit?) - status NOT changed; retry next run
-PSIX,CORE,2026-11-09,37.72,2026-12-22,34.52,-0.094,IWM,-0.0561,-0.0379,active,18,45,72,
+PSIX,CORE,,,,,,,,,,,,,price fetch failed (rate limit?) - status NOT changed; retry next run

@@ -4,6 +4,15 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 
 ---
 
+## 2026-12-23 — Daily run
+- Closes (FACT, Yahoo): VOO $675.39 (+0.8%), IESC $181.42 (+3.7%), AEIS $222.03 (+0.3%), NVDA $140.81 (+4.4%). Day changes computed vs the 12-22 closes recorded yesterday — today's Yahoo response returned a null 12-22 row (data-hygiene note: "last two non-null closes" silently skipped a day; always check dates).
+- **IESC Schedule 13D (FACT)** — filed BY IESC on Ranger Energy Services (RNGR): IESC owns 2,119,660 Class A shares (8.9%), bought in the open market since 2025-06-04 for ~$31.0M from working capital; previously a passive 13G. On 12-21 IESC decided to engage RNGR management and will recommend "a materially expanded and accelerated share repurchase program". Relevance to IESC thesis: small (~$31M vs IESC's multi-$B size) but confirms IESC management allocates capital to outside public equities and now to activism — a capital-allocation-discipline item to track (ASSUMPTION: immaterial to IESC earnings). Added to the IESC watch items.
+- ESP, MPTI Form 4s — immaterial pending review.
+- Paper portfolio: 0 of 9 marked (Yahoo rate limits; statuses unchanged).
+- Notifications: none — threshold not met.
+
+---
+
 ## 2026-12-22 — Daily run
 - Closes: VOO $669.94 (−0.4%), IESC $174.91 (−4.4%), AEIS $221.27 (−4.4%), NVDA $134.93 (−4.6%). SMH −4.7%, SPY −0.4%, XLI −0.2% (FACT, Yahoo). AEIS/NVDA fall matches the semiconductor sector move; IESC's −4.4% vs XLI −0.2% is not explained by its sector benchmark — no IESC filing besides Form 3s; cause MISSING. Not a thesis break (price-only, no new fundamental information).
 - Filings since 12-21 (FACT): IESC two Form 3s = initial ownership reports of the new independent directors Charles E. Young (Smart Sand) and George H. Vincent (Kroger) announced 12-17 — immaterial. UFPT 8-K (1.01/2.03): Fourth A&R credit agreement 12-16 with BofA, facilities raised from $275M to $650M ($300M revolver + $350M delayed-draw term loan available through 2028-03-31, maturity 2031-12-16, SOFR +1.00–2.00%, max net leverage 3.25x); term loans "may be used to finance permitted acquisitions". ASSUMPTION: signals capacity for larger M&A; no acquisition announced. Watchlist note only.
