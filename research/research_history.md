@@ -4,6 +4,14 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 
 ---
 
+## 2026-12-24 — Daily run (half-day session)
+- Closes (FACT, Yahoo; 12-22/12-23 rows checked present): VOO $680.68 (+0.8%), IESC $178.02 (−1.9%), AEIS $218.76 (−1.5%), NVDA $141.83 (+0.7%). VOO at a new high vs the 12-03 close ($679.48).
+- Filings since 12-23: none on watchlist / paper / NPKI / MKSI / NVDA.
+- Paper portfolio: 4 of 9 marked (rate limits; statuses unchanged).
+- Notifications: none — threshold not met.
+
+---
+
 ## 2026-12-23 — Daily run
 - Closes (FACT, Yahoo): VOO $675.39 (+0.8%), IESC $181.42 (+3.7%), AEIS $222.03 (+0.3%), NVDA $140.81 (+4.4%). Day changes computed vs the 12-22 closes recorded yesterday — today's Yahoo response returned a null 12-22 row (data-hygiene note: "last two non-null closes" silently skipped a day; always check dates).
 - **IESC Schedule 13D (FACT)** — filed BY IESC on Ranger Energy Services (RNGR): IESC owns 2,119,660 Class A shares (8.9%), bought in the open market since 2025-06-04 for ~$31.0M from working capital; previously a passive 13G. On 12-21 IESC decided to engage RNGR management and will recommend "a materially expanded and accelerated share repurchase program". Relevance to IESC thesis: small (~$31M vs IESC's multi-$B size) but confirms IESC management allocates capital to outside public equities and now to activism — a capital-allocation-discipline item to track (ASSUMPTION: immaterial to IESC earnings). Added to the IESC watch items.
