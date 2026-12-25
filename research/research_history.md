@@ -4,6 +4,12 @@ Log of every research run: what was done, what changed, and what was learned. Ne
 
 ---
 
+## 2026-12-25 — Daily run (market holiday)
+- US markets and SEC EDGAR closed (Christmas). No new filings on watchlist / paper / NPKI / MKSI / NVDA since 12-24. No price changes; paper portfolio not re-marked.
+- Notifications: none.
+
+---
+
 ## 2026-12-24 — Daily run (half-day session)
 - Closes (FACT, Yahoo; 12-22/12-23 rows checked present): VOO $680.68 (+0.8%), IESC $178.02 (−1.9%), AEIS $218.76 (−1.5%), NVDA $141.83 (+0.7%). VOO at a new high vs the 12-03 close ($679.48).
 - Filings since 12-23: none on watchlist / paper / NPKI / MKSI / NVDA.
